@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Klartext-HTTP ist für ein Netzwerk-Diagnosewerkzeug Pflicht: eSCL-Scanner im LAN sprechen fast
+  immer nur HTTP, und der HTTP-Check bzw. Sicherheits-Check prüft gerade, ob ein Server auf Port 80
+  antwortet und auf HTTPS weiterleitet. Private IP-Bereiche lassen sich per Domain-Allow-List nicht
+  vorab erfassen. Die Zertifikatsprüfung für HTTPS wird dadurch NICHT abgeschwächt.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fisi_home_title">FiSi-Werkzeuge</string>
+
+    <string name="fisi_category_diagnose">Diagnose</string>
+    <string name="fisi_category_security">DNS, TLS &amp; Sicherheit</string>
+    <string name="fisi_category_wlan">WLAN &amp; Netzwerk-Analyse</string>
+    <string name="fisi_category_misc">Zeit &amp; Fernsteuerung</string>
+    <string name="fisi_category_reference">Referenz</string>
+
+    <string name="fisi_tool_ping_title">Ping</string>
+    <string name="fisi_tool_ping_subtitle">Erreichbarkeit und Laufzeit prüfen</string>
+    <string name="fisi_tool_portscan_title">Port-Scan</string>
+    <string name="fisi_tool_portscan_subtitle">Offene Ports auf einem Ziel finden</string>
+    <string name="fisi_tool_dns_title">DNS-Lookup</string>
+    <string name="fisi_tool_dns_subtitle">Name auflösen oder Adresse zurückübersetzen</string>
+    <string name="fisi_tool_wifi_title">WLAN-Info</string>
+    <string name="fisi_tool_wifi_subtitle">Verbindungsdetails des aktuellen Netzwerks</string>
+    <string name="fisi_tool_commands_title">Windows/Linux-Befehle</string>
+    <string name="fisi_tool_commands_subtitle">Nachschlagewerk mit Suchfunktion</string>
+
+    <string name="fisi_commands_search_hint">Befehl, Zweck oder Kategorie suchen…</string>
+    <string name="fisi_commands_filter_all">Alle</string>
+    <string name="fisi_commands_filter_windows">Windows</string>
+    <string name="fisi_commands_filter_linux">Linux</string>
+    <string name="fisi_commands_syntax_label">Syntax</string>
+    <string name="fisi_commands_example_label">Beispiel</string>
+    <string name="fisi_commands_empty">Keine Befehle gefunden</string>
+
+    <string name="fisi_host_label">Host oder IP-Adresse</string>
+    <string name="fisi_action_start">Start</string>
+    <string name="fisi_action_cancel">Abbrechen</string>
+    <string name="fisi_saved_targets_add">Als Favorit speichern</string>
+    <string name="fisi_report_export_pdf">Als PDF exportieren</string>
+    <string name="fisi_action_refresh">Aktualisieren</string>
+    <string name="fisi_action_save">Speichern</string>
+
+    <string name="fisi_tool_passwordgen_title">Passwort-Generator</string>
+    <string name="fisi_tool_passwordgen_subtitle">Sichere Passwörter erzeugen und verschlüsselt speichern</string>
+    <string name="fisi_tool_vault_title">Passwort-Vault</string>
+    <string name="fisi_tool_vault_subtitle">Gespeicherte Zugangsdaten einsehen und verwalten</string>
+    <string name="fisi_passwordgen_regenerate">Neu erzeugen</string>
+    <string name="fisi_passwordgen_copy">Kopieren</string>
+    <string name="fisi_passwordgen_length">Länge</string>
+    <string name="fisi_passwordgen_uppercase">Großbuchstaben</string>
+    <string name="fisi_passwordgen_lowercase">Kleinbuchstaben</string>
+    <string name="fisi_passwordgen_digits">Zahlen</string>
+    <string name="fisi_passwordgen_symbols">Sonderzeichen</string>
+    <string name="fisi_passwordgen_save_to_vault">In Vault speichern</string>
+    <string name="fisi_vault_label">Bezeichnung</string>
+    <string name="fisi_vault_username">Benutzername</string>
+    <string name="fisi_vault_empty">Noch keine gespeicherten Passwörter</string>
+    <string name="fisi_vault_reveal">Anzeigen</string>
+    <string name="fisi_vault_delete_title">Eintrag löschen?</string>
+    <string name="fisi_vault_delete_message">Dieser Vorgang kann nicht rückgängig gemacht werden.</string>
+    <string name="fisi_vault_delete_confirm">Löschen</string>
+    <string name="fisi_vault_edit_title">Eintrag bearbeiten</string>
+    <string name="fisi_vault_edit_password_hint">Neues Passwort (leer lassen = unverändert)</string>
+    <string name="fisi_vault_backup_export">Sichern</string>
+    <string name="fisi_vault_backup_import">Wiederherstellen</string>
+    <string name="fisi_vault_backup_passphrase">Passphrase</string>
+    <string name="fisi_vault_backup_imported_count">%d Einträge wiederhergestellt.</string>
+    <string name="fisi_vault_backup_error_title">Fehler bei der Sicherung</string>
+
+    <string name="fisi_tool_certgen_title">Zertifikat-Generator</string>
+    <string name="fisi_tool_certgen_subtitle">Selbstsigniertes Zertifikat + Schlüssel erzeugen</string>
+    <string name="fisi_certgen_common_name">Common Name (z. B. server.local)</string>
+    <string name="fisi_certgen_sans">Alternative Namen (SANs, mit Komma getrennt)</string>
+    <string name="fisi_certgen_validity_days">Gültigkeitsdauer (Tage)</string>
+    <string name="fisi_certgen_key_algorithm">Schlüsseltyp</string>
+    <string name="fisi_certgen_generate">Erzeugen</string>
+    <string name="fisi_certgen_notice">Selbstsigniert, keine echte CA — Browser warnen erwartungsgemäß. Nur für interne Testserver/Homelab gedacht.</string>
+    <string name="fisi_certgen_cert_label">Zertifikat (.crt)</string>
+    <string name="fisi_certgen_key_label">Privater Schlüssel (.key)</string>
+    <string name="fisi_certgen_share_cert">Zertifikat teilen</string>
+    <string name="fisi_certgen_share_key">Schlüssel teilen</string>
+    <string name="fisi_certgen_export_p12">Als PKCS#12 exportieren</string>
+    <string name="fisi_certgen_p12_password_title">PKCS#12-Passwort</string>
+    <string name="fisi_certgen_p12_password_label">Passwort</string>
+    <string name="fisi_certgen_ca_title">Eigene Root-CA</string>
+    <string name="fisi_certgen_ca_name">Name der Root-CA</string>
+    <string name="fisi_certgen_ca_create">Root-CA erstellen</string>
+    <string name="fisi_certgen_ca_sign_toggle">Mit dieser CA signieren</string>
+    <string name="fisi_certgen_ca_export">Root-CA exportieren</string>
+    <string name="fisi_certgen_ca_delete">Root-CA löschen</string>
+
+    <string name="fisi_ping_running">Ping läuft…</string>
+
+    <string name="fisi_portscan_ports_label">Ports (z. B. 22,80,1000-1010)</string>
+    <string name="fisi_portscan_open">offen</string>
+    <string name="fisi_portscan_closed">geschlossen</string>
+    <string name="fisi_portscan_scanning">Scanne…</string>
+
+    <string name="fisi_dns_input_label">Hostname oder IP-Adresse</string>
+    <string name="fisi_dns_forward_result">Adressen</string>
+    <string name="fisi_dns_reverse_result">Hostname</string>
+
+    <string name="fisi_wifi_permission_rationale">Für SSID und weitere WLAN-Details verlangt Android den Standortzugriff.</string>
+    <string name="fisi_wifi_permission_action">Zugriff erlauben</string>
+    <string name="fisi_wifi_not_connected">Nicht mit einem WLAN verbunden</string>
+    <string name="fisi_wifi_label_ssid">SSID</string>
+    <string name="fisi_wifi_label_bssid">BSSID</string>
+    <string name="fisi_wifi_label_signal">Signal</string>
+    <string name="fisi_wifi_label_speed">Verbindungsgeschwindigkeit</string>
+    <string name="fisi_wifi_label_frequency">Frequenz</string>
+    <string name="fisi_wifi_label_ip">IP-Adresse</string>
+    <string name="fisi_wifi_value_unknown">–</string>
+    <string name="fisi_wifi_refresh_action">Aktualisieren</string>
+    <string name="fisi_wifi_connection_title">Aktuelle Verbindung</string>
+    <string name="fisi_wifi_sort_label">Sortieren:</string>
+    <string name="fisi_wifi_sort_signal">Signal</string>
+    <string name="fisi_wifi_sort_frequency">Frequenz</string>
+    <string name="fisi_wifi_networks_title">Netzwerke in Reichweite</string>
+    <string name="fisi_wifi_no_networks">Keine Netzwerke gefunden</string>
+
+    <string name="fisi_tool_interfaces_title">Netzwerkschnittstellen</string>
+    <string name="fisi_tool_interfaces_subtitle">Lokale Schnittstellen und IP-Adressen</string>
+    <string name="fisi_interfaces_status_up">Aktiv</string>
+    <string name="fisi_interfaces_status_down">Inaktiv</string>
+    <string name="fisi_interfaces_no_address">Keine Adresse</string>
+
+    <string name="fisi_tool_subnet_title">Subnetzrechner</string>
+    <string name="fisi_tool_subnet_subtitle">Netz, Broadcast und Host-Bereich berechnen</string>
+    <string name="fisi_subnet_ip_label">IP-Adresse</string>
+    <string name="fisi_subnet_prefix_label">Präfix (CIDR, 0-32)</string>
+    <string name="fisi_subnet_invalid">Ungültige IP-Adresse oder Präfixlänge</string>
+    <string name="fisi_subnet_network">Netzadresse</string>
+    <string name="fisi_subnet_broadcast">Broadcast-Adresse</string>
+    <string name="fisi_subnet_mask">Subnetzmaske</string>
+    <string name="fisi_subnet_wildcard">Wildcard-Maske</string>
+    <string name="fisi_subnet_range">Host-Bereich</string>
+    <string name="fisi_subnet_host_count">Nutzbare Hosts</string>
+
+    <string name="fisi_tool_wifiqr_title">WLAN-QR-Code</string>
+    <string name="fisi_tool_wifiqr_subtitle">QR-Code zum schnellen WLAN-Beitritt erzeugen</string>
+    <string name="fisi_wifiqr_ssid">Netzwerkname (SSID)</string>
+    <string name="fisi_wifiqr_password">Passwort</string>
+    <string name="fisi_wifiqr_share">QR-Code teilen</string>
+
+    <string name="fisi_tool_vlsm_title">VLSM-Planer</string>
+    <string name="fisi_tool_vlsm_subtitle">Basisnetz nach Bedarf in Subnetze aufteilen</string>
+    <string name="fisi_vlsm_base_ip">Basis-Netzadresse</string>
+    <string name="fisi_vlsm_base_prefix">Basis-Präfix</string>
+    <string name="fisi_vlsm_requirements">Benötigte Hosts je Netz (Komma-getrennt)</string>
+
+    <string name="fisi_tool_subnettrainer_title">Subnetting-Trainer</string>
+    <string name="fisi_tool_subnettrainer_subtitle">Übungsaufgaben zum Subnetting mit Sofort-Feedback</string>
+    <string name="fisi_subnettrainer_score">Punkte: %1$d / %2$d</string>
+    <string name="fisi_subnettrainer_answer">Antwort</string>
+    <string name="fisi_subnettrainer_check">Prüfen</string>
+    <string name="fisi_subnettrainer_next">Nächste Frage</string>
+    <string name="fisi_subnettrainer_correct">Richtig!</string>
+    <string name="fisi_subnettrainer_incorrect">Falsch — richtige Antwort: %1$s</string>
+
+    <string name="fisi_tool_traceroute_title">Traceroute</string>
+    <string name="fisi_tool_traceroute_subtitle">Route zu einem Ziel verfolgen</string>
+    <string name="fisi_traceroute_timeout">Zeitüberschreitung</string>
+    <string name="fisi_traceroute_destination_reached">Ziel erreicht</string>
+
+    <string name="fisi_tool_httpcheck_title">HTTP/TLS-Check</string>
+    <string name="fisi_tool_httpcheck_subtitle">Erreichbarkeit, Weiterleitungen und Zertifikat prüfen</string>
+    <string name="fisi_httpcheck_url_label">URL</string>
+    <string name="fisi_httpcheck_response_time">Antwortzeit</string>
+    <string name="fisi_httpcheck_redirect_chain">Weiterleitungen</string>
+    <string name="fisi_httpcheck_tls_title">TLS-Zertifikat</string>
+    <string name="fisi_httpcheck_tls_subject">Aussteller für</string>
+    <string name="fisi_httpcheck_tls_issuer">Ausgestellt von</string>
+    <string name="fisi_httpcheck_tls_valid_from">Gültig ab</string>
+    <string name="fisi_httpcheck_tls_valid_until">Gültig bis</string>
+    <string name="fisi_httpcheck_error">Fehler</string>
+
+    <string name="fisi_tool_bandwidth_title">Bandbreitentest</string>
+    <string name="fisi_tool_bandwidth_subtitle">Download-Durchsatz einer URL messen</string>
+    <string name="fisi_tool_bandwidth_subtitle_disabled">Vorübergehend deaktiviert (Provider-seitige Störungen bei Speedtest-Mustern)</string>
+    <string name="fisi_bandwidth_url_label">URL einer Datei (z. B. eigener Server)</string>
+    <string name="fisi_bandwidth_current">Aktuell</string>
+    <string name="fisi_bandwidth_average">Durchschnitt</string>
+    <string name="fisi_bandwidth_transferred">Übertragen</string>
+    <string name="fisi_bandwidth_duration">Dauer</string>
+
+    <string name="fisi_tool_domaincheck_title">DNS/TLS-Suite</string>
+    <string name="fisi_tool_domaincheck_subtitle">Einzeln wählbare DNS-, SPF/DMARC- und TLS-Prüfungen zur Fehlersuche</string>
+    <string name="fisi_domaincheck_domain_label">Domain</string>
+    <string name="fisi_domaincheck_checks_header">Prüfungen auswählen</string>
+    <string name="fisi_domaincheck_no_selection_hint">Bitte mindestens eine Prüfung auswählen</string>
+    <string name="fisi_domaincheck_section_a">A-Einträge</string>
+    <string name="fisi_domaincheck_section_aaaa">AAAA-Einträge</string>
+    <string name="fisi_domaincheck_section_mx">MX-Einträge</string>
+    <string name="fisi_domaincheck_section_ns">NS-Einträge</string>
+    <string name="fisi_domaincheck_section_txt">TXT-Einträge</string>
+    <string name="fisi_domaincheck_section_caa">CAA-Einträge</string>
+    <string name="fisi_domaincheck_section_soa">SOA-Eintrag</string>
+    <string name="fisi_domaincheck_section_spf">SPF</string>
+    <string name="fisi_domaincheck_spf_missing">Kein SPF-Eintrag gefunden</string>
+    <string name="fisi_domaincheck_section_dmarc">DMARC</string>
+    <string name="fisi_domaincheck_dmarc_missing">Kein DMARC-Eintrag gefunden</string>
+    <string name="fisi_domaincheck_dmarc_policy">Richtlinie</string>
+    <string name="fisi_domaincheck_dmarc_subdomain_policy">Subdomain-Richtlinie</string>
+    <string name="fisi_domaincheck_dmarc_percentage">Anteil</string>
+    <string name="fisi_domaincheck_dmarc_report_uri">Report-Adresse</string>
+    <string name="fisi_domaincheck_no_records">Keine Einträge gefunden</string>
+    <string name="fisi_domaincheck_ttl_suffix">TTL</string>
+    <string name="fisi_domaincheck_ms_suffix">ms</string>
+    <string name="fisi_domaincheck_status_nxdomain">Domain existiert nicht (NXDOMAIN)</string>
+    <string name="fisi_domaincheck_status_servfail">Server-Fehler beim Resolver (SERVFAIL)</string>
+    <string name="fisi_domaincheck_status_refused">Anfrage vom Resolver abgelehnt (REFUSED)</string>
+    <string name="fisi_domaincheck_status_notimp">Vom Resolver nicht implementiert (NOTIMP)</string>
+    <string name="fisi_domaincheck_status_formerr">Fehlerhafte Anfrage (FORMERR)</string>
+    <string name="fisi_domaincheck_status_timeout">Zeitüberschreitung beim Resolver</string>
+    <string name="fisi_domaincheck_status_error">Anfrage fehlgeschlagen</string>
+
+    <string name="fisi_domaincheck_check_tls_chain">TLS-Zertifikatskette</string>
+    <string name="fisi_domaincheck_check_tls_protocols">TLS-Protokolle</string>
+    <string name="fisi_domaincheck_check_resolver_compare">Resolver-Vergleich</string>
+    <string name="fisi_domaincheck_resolver_compare_type_label">Vergleichstyp</string>
+    <string name="fisi_domaincheck_section_resolver_compare">Resolver-Vergleich</string>
+
+    <string name="fisi_domaincheck_section_tls">TLS-Zertifikatskette</string>
+    <string name="fisi_domaincheck_tls_error">TLS-Fehler</string>
+    <string name="fisi_domaincheck_tls_connection">Verbindung</string>
+    <string name="fisi_domaincheck_tls_trusted">Vertrauenswürdig (Systemvertrauensspeicher)</string>
+    <string name="fisi_domaincheck_tls_untrusted">Nicht vertrauenswürdig</string>
+    <string name="fisi_domaincheck_tls_hostname_match">Hostname passt zum Zertifikat</string>
+    <string name="fisi_domaincheck_tls_hostname_mismatch">Hostname passt NICHT zum Zertifikat</string>
+    <string name="fisi_domaincheck_cert_valid_from">Gültig ab</string>
+    <string name="fisi_domaincheck_cert_valid_until">Gültig bis</string>
+    <string name="fisi_domaincheck_cert_valid">Gültig</string>
+    <string name="fisi_domaincheck_cert_expired">Abgelaufen</string>
+    <string name="fisi_domaincheck_cert_expiring_soon">Läuft bald ab</string>
+    <string name="fisi_domaincheck_cert_san">Alternative Namen (SAN)</string>
+    <string name="fisi_domaincheck_cert_pubkey">Öffentlicher Schlüssel</string>
+    <string name="fisi_domaincheck_cert_sigalg">Signaturalgorithmus</string>
+
+    <string name="fisi_domaincheck_section_tls_protocols">Unterstützte TLS-Protokolle</string>
+    <string name="fisi_domaincheck_protocol_supported">unterstützt</string>
+    <string name="fisi_domaincheck_protocol_unsupported">nicht unterstützt</string>
+
+    <string name="fisi_tool_scanner_title">Netzwerk-Scanner</string>
+    <string name="fisi_tool_scanner_subtitle">Erreichbare Geräte im eigenen Subnetz finden</string>
+    <string name="fisi_scanner_own_ip">Eigene IP</string>
+    <string name="fisi_scanner_range">Bereich</string>
+    <string name="fisi_scanner_no_subnet">Kein aktives Netzwerk gefunden</string>
+    <string name="fisi_scanner_too_large">Subnetz zu groß zum Scannen</string>
+    <string name="fisi_scanner_found_count">Gefundene Geräte</string>
+    <string name="fisi_scanner_new_since_last">Neu seit letztem Scan</string>
+    <string name="fisi_scanner_vanished_since_last">Seit letztem Scan verschwunden</string>
+    <string name="fisi_scanner_scanning">Scanne…</string>
+    <string name="fisi_scanner_view_list">Listenansicht</string>
+    <string name="fisi_scanner_view_diagram">Topologie-Diagramm</string>
+
+    <string name="fisi_tool_ntp_title">NTP-Zeitcheck</string>
+    <string name="fisi_tool_ntp_subtitle">Systemzeit gegen einen NTP-Server vergleichen</string>
+    <string name="fisi_ntp_server_label">NTP-Server</string>
+    <string name="fisi_ntp_offset">Abweichung</string>
+    <string name="fisi_ntp_round_trip">Laufzeit</string>
+    <string name="fisi_ntp_server_time">Serverzeit</string>
+    <string name="fisi_ntp_failed">Keine Antwort vom Server</string>
+
+    <string name="fisi_tool_whois_title">Whois-Lookup</string>
+    <string name="fisi_tool_whois_subtitle">Domain-Registrierungsdaten abfragen</string>
+    <string name="fisi_whois_domain_label">Domain</string>
+    <string name="fisi_whois_failed">Keine Whois-Antwort erhalten</string>
+
+    <string name="fisi_tool_mtu_title">Path-MTU-Discovery</string>
+    <string name="fisi_tool_mtu_subtitle">Maximale unfragmentierte Paketgröße ermitteln</string>
+    <string name="fisi_mtu_result">Ermittelte Path-MTU</string>
+    <string name="fisi_mtu_testing">Teste Größe %1$d…</string>
+    <string name="fisi_mtu_unsupported">Gerät unterstützt kein "Don\'t Fragment"-Ping</string>
+    <string name="fisi_mtu_failed">Keine MTU ermittelbar</string>
+
+    <string name="fisi_tool_wol_title">Wake-on-LAN</string>
+    <string name="fisi_tool_wol_subtitle">Magic Packet an eine MAC-Adresse senden</string>
+    <string name="fisi_wol_mac_label">MAC-Adresse (z. B. AA:BB:CC:DD:EE:FF)</string>
+    <string name="fisi_wol_send_action">Senden</string>
+    <string name="fisi_wol_sent">Magic Packet gesendet</string>
+    <string name="fisi_wol_invalid_mac">Ungültige MAC-Adresse</string>
+
+    <string name="fisi_tool_networkconfig_title">Netzwerk-Konfiguration</string>
+    <string name="fisi_tool_networkconfig_subtitle">Gateway, DNS-Server und DHCP-Infos</string>
+    <string name="fisi_networkconfig_no_network">Kein aktives Netzwerk gefunden</string>
+    <string name="fisi_networkconfig_label_interface">Schnittstelle</string>
+    <string name="fisi_networkconfig_label_ip">IP-Adresse(n)</string>
+    <string name="fisi_networkconfig_label_gateway">Gateway</string>
+    <string name="fisi_networkconfig_label_dns">DNS-Server</string>
+    <string name="fisi_networkconfig_label_domains">Suchdomains</string>
+    <string name="fisi_networkconfig_label_private_dns">Privates DNS</string>
+    <string name="fisi_networkconfig_value_active">Aktiv</string>
+    <string name="fisi_networkconfig_value_inactive">Inaktiv</string>
+    <string name="fisi_networkconfig_label_dhcp_server">DHCP-Server</string>
+    <string name="fisi_networkconfig_label_dhcp_lease">DHCP-Lease-Dauer</string>
+
+    <string name="fisi_tool_pingmonitor_title">Ping-Monitoring</string>
+    <string name="fisi_tool_pingmonitor_subtitle">Dauerlauf mit Latenz-Verlauf und Paketverlust</string>
+    <string name="fisi_pingmonitor_sent">Gesendet</string>
+    <string name="fisi_pingmonitor_lost">Verloren</string>
+    <string name="fisi_pingmonitor_min">Minimum</string>
+    <string name="fisi_pingmonitor_avg">Durchschnitt</string>
+    <string name="fisi_pingmonitor_max">Maximum</string>
+
+    <string name="fisi_tool_lanthroughput_title">LAN-Durchsatztest</string>
+    <string name="fisi_tool_lanthroughput_subtitle">Durchsatz zwischen zwei Geräten im eigenen Netz messen</string>
+    <string name="fisi_lanthroughput_role_server">Server</string>
+    <string name="fisi_lanthroughput_role_client">Client</string>
+    <string name="fisi_lanthroughput_own_address">Erreichbar unter</string>
+    <string name="fisi_lanthroughput_host_label">IP-Adresse des Server-Geräts</string>
+    <string name="fisi_lanthroughput_port_label">Port</string>
+    <string name="fisi_lanthroughput_mode_download">Download</string>
+    <string name="fisi_lanthroughput_mode_upload">Upload</string>
+    <string name="fisi_lanthroughput_duration_label">Dauer (Sekunden)</string>
+    <string name="fisi_lanthroughput_client_connected">Client verbunden</string>
+
+</resources>

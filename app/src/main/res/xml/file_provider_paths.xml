@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Einziger FileProvider der App (${applicationId}.fileprovider). Nur Cache-Unterordner für
+     Exporte und die Seitenbilder des Scanners – nie die Datenbank oder die Logs direkt. -->
+<paths>
+    <cache-path name="share" path="share/" />
+    <cache-path name="certs" path="fisi-certs/" />
+    <cache-path name="vault_backups" path="fisi-vault-backups/" />
+    <cache-path name="qr" path="fisi-qr/" />
+    <cache-path name="reports" path="fisi-reports/" />
+    <cache-path name="scanner_pdf_exports" path="scanner-exports/" />
+    <files-path name="scanner_pages" path="scanner-pages/" />
+</paths>

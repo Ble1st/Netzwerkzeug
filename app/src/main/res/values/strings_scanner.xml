@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_home_title">Dokumentenscanner</string>
+    <string name="scanner_home_new_scan_title">Neuer Scan</string>
+    <string name="scanner_home_new_scan_subtitle">Dokument über die Kamera scannen</string>
+    <string name="scanner_home_network_scan_title">Drucker-Scan</string>
+    <string name="scanner_home_network_scan_subtitle">Über einen Netzwerk-Scanner/Drucker einlesen</string>
+    <string name="scanner_home_history_title">Verlauf</string>
+    <string name="scanner_home_history_subtitle">Bereits gescannte Dokumente ansehen</string>
+    <string name="scanner_home_settings">Einstellungen</string>
+    <string name="scanner_home_ocr_language">OCR-Sprache</string>
+
+    <string name="scanner_capture_title">Dokument scannen</string>
+    <string name="scanner_camera_permission_rationale">Für das Scannen von Dokumenten benötigt die App Zugriff auf die Kamera.</string>
+    <string name="scanner_camera_permission_action">Zugriff erlauben</string>
+    <string name="scanner_capture_shutter">Aufnehmen</string>
+
+    <string name="scanner_corner_adjust_title">Ecken anpassen</string>
+    <string name="scanner_corner_adjust_confirm">Übernehmen</string>
+
+    <string name="scanner_filter_title">Filter wählen</string>
+    <string name="scanner_filter_confirm">Übernehmen</string>
+    <string name="scanner_filter_photo">Foto</string>
+    <string name="scanner_filter_document">Dokument</string>
+    <string name="scanner_filter_grayscale">Graustufen</string>
+    <string name="scanner_filter_whiteboard">Tafel</string>
+
+    <string name="scanner_pagelist_title">%1$d Seiten</string>
+    <string name="scanner_pagelist_finish">Fertig</string>
+    <string name="scanner_pagelist_saving">Wird gespeichert…</string>
+    <string name="scanner_pagelist_empty">Noch keine Seiten aufgenommen</string>
+    <string name="scanner_pagelist_add_page">Weitere Seite aufnehmen</string>
+    <string name="scanner_pagelist_add_network_scan">Über Netzwerk-Scanner hinzufügen</string>
+    <string name="scanner_pagelist_rotate">Drehen</string>
+    <string name="scanner_pagelist_quality_title">Dateigröße</string>
+    <string name="scanner_pagelist_quality_high">Groß</string>
+    <string name="scanner_pagelist_quality_medium">Mittel</string>
+    <string name="scanner_pagelist_quality_small">Klein</string>
+    <string name="scanner_pagelist_page_number">Seite %1$d</string>
+    <string name="scanner_pagelist_move_up">Nach oben</string>
+    <string name="scanner_pagelist_move_down">Nach unten</string>
+    <string name="scanner_pagelist_delete">Löschen</string>
+
+    <string name="scanner_history_title">Verlauf</string>
+    <string name="scanner_history_empty">Noch keine gescannten Dokumente</string>
+    <string name="scanner_history_no_results">Keine Treffer</string>
+    <string name="scanner_history_search_hint">Suche in Titel und erkanntem Text</string>
+    <string name="scanner_history_subtitle">%1$d Seiten · %2$s</string>
+
+    <string name="scanner_detail_rename">Umbenennen</string>
+    <string name="scanner_detail_run_ocr">Text erkennen (OCR)</string>
+    <string name="scanner_detail_print">Drucken</string>
+    <string name="scanner_detail_share">Teilen</string>
+    <string name="scanner_detail_share_chooser_title">Dokument teilen</string>
+    <string name="scanner_detail_delete">Löschen</string>
+    <string name="scanner_detail_delete_confirm_title">Dokument löschen?</string>
+    <string name="scanner_detail_delete_confirm_message">Das Dokument und alle seine Seiten werden dauerhaft gelöscht.</string>
+    <string name="scanner_detail_add_pages">Seiten hinzufügen</string>
+    <string name="scanner_detail_share_page">Seite teilen</string>
+    <string name="scanner_detail_delete_page_confirm_title">Seite löschen?</string>
+    <string name="scanner_detail_delete_page_confirm_message">Diese Seite wird dauerhaft aus dem Dokument entfernt.</string>
+    <string name="scanner_action_cancel">Abbrechen</string>
+    <string name="scanner_action_confirm">Übernehmen</string>
+
+    <string name="scanner_network_title">Netzwerk-Scanner</string>
+    <string name="scanner_network_searching">Suche im Netzwerk…</string>
+    <string name="scanner_network_search_again">Erneut suchen</string>
+    <string name="scanner_network_empty">Kein Scanner gefunden</string>
+    <string name="scanner_network_manual_ip_hint">IP-Adresse eingeben</string>
+    <string name="scanner_network_manual_port_hint">Port</string>
+    <string name="scanner_network_manual_add">Hinzufügen</string>
+    <string name="scanner_network_source_flatbed">Flachbett</string>
+    <string name="scanner_network_source_feeder">Einzug</string>
+    <string name="scanner_network_color_color">Farbe</string>
+    <string name="scanner_network_color_grayscale">Graustufen</string>
+    <string name="scanner_network_color_bw">S/W</string>
+    <string name="scanner_network_start_scan">Scannen starten</string>
+    <string name="scanner_network_scanning_progress">%1$d Seite(n) empfangen…</string>
+    <string name="scanner_network_cancelling">Abbruch – warte, bis die Mechanik steht…</string>
+    <string name="scanner_network_feeder_cancel_warning">Ein Abbruch während des Einzugs kann zu einem Papierstau führen. Der Auftrag wird erst beendet, wenn das Blatt den Transportweg verlassen hat.</string>
+    <string name="scanner_network_loading_capabilities">Geräteinformationen werden geladen…</string>
+    <string name="scanner_network_change_device">Anderes Gerät wählen</string>
+</resources>

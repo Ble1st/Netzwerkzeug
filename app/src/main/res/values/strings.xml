@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Netzwerkzeug</string>
+
+    <string name="action_back">Zurück</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_more">Mehr</string>
+
+    <!-- Startseite -->
+    <string name="home_category_devices">Geräte &amp; Sicherheit</string>
+    <string name="home_category_documents">Dokumente</string>
+    <string name="home_scanner_title">Dokumentenscanner</string>
+    <string name="home_scanner_subtitle">Mit der Kamera oder über Drucker/MFP (eSCL) scannen, OCR, PDF</string>
+
+    <!-- Geräte im LAN -->
+    <string name="devices_gateway">Gateway</string>
+    <string name="devices_label_gateway">Router</string>
+    <string name="devices_label_self">Dieses Gerät</string>
+    <string name="devices_guess">Einordnung</string>
+    <string name="devices_guess_hint">Nur ein Hinweis aus offenen Ports und Namen – keine sichere Erkennung.</string>
+    <string name="devices_ports">Offene Ports</string>
+    <string name="devices_no_open_ports">Keiner der geprüften Ports ist offen.</string>
+    <string name="devices_rescan">Ports neu prüfen</string>
+    <string name="devices_ping">Ping</string>
+    <string name="devices_open_security_check">Sicherheits-Check für dieses Gerät …</string>
+    <string name="devices_public_ip_hint">Öffentliche IP und Provider – fragt ipify und RDAP (rdap.org) an</string>
+    <string name="devices_public_ip_load">Abfragen</string>
+
+    <!-- Sicherheits-Check -->
+    <string name="audit_title">Sicherheits-Check</string>
+    <string name="audit_subtitle">Offene Ports und TLS eines eigenen Servers bewerten – nur mit Erlaubnis</string>
+    <string name="audit_notice">Nur Systeme prüfen, die dir gehören oder für die du eine schriftliche Erlaubnis hast. Unerlaubtes Prüfen fremder Systeme kann strafbar sein (§§ 202a–c StGB). Der Check verbindet sich nur mit Ports und liest Zertifikate – er greift nichts an.</string>
+    <string name="audit_target">Ziel (Host oder IP)</string>
+    <string name="audit_port_profile">Port-Profil</string>
+    <string name="audit_custom_ports">Ports</string>
+    <string name="audit_start">Prüfung starten</string>
+    <string name="audit_history">Frühere Berichte</string>
+    <string name="audit_delete">Bericht löschen</string>
+    <string name="audit_export_pdf">Als PDF teilen</string>
+    <string name="audit_close_report">Bericht schließen</string>
+    <string name="audit_auth_title">Erlaubnis bestätigen</string>
+    <string name="audit_auth_body">Ziel: %1$s\n\nAuf welcher Grundlage prüfst du dieses System?</string>
+    <string name="audit_auth_owner">Ich bin Eigentümer/Administrator</string>
+    <string name="audit_auth_written">Schriftliche Erlaubnis liegt vor</string>
+    <string name="audit_auth_from">Erlaubnis von (Name/Firma)</string>
+    <string name="audit_auth_confirm">Ich bestätige, dass ich dieses Ziel prüfen darf. Ziel, Grundlage und Zeitpunkt werden protokolliert.</string>
+
+    <!-- Protokoll (aus Telefon übernommen) -->
+    <string name="logs_title">Protokoll</string>
+    <string name="logs_share">Logs teilen</string>
+    <string name="logs_export_failed">Export fehlgeschlagen: %1$s</string>
+    <string name="logs_marker_set">Marker setzen</string>
+    <string name="logs_marker_confirm">Setzen</string>
+    <string name="logs_marker_explanation">Wird als USER MARK ins Log geschrieben, z. B. „Jetzt kommt der Drucker-Scan“. Passwörter im Text werden geschwärzt.</string>
+    <string name="logs_recording_level">Aufzeichnungs-Level</string>
+    <string name="logs_crash_tests">Absturz-Tests</string>
+    <string name="logs_crash_confirm">Abstürzen lassen</string>
+    <string name="logs_crash_confirm_body">%1$s\n\nDie App wird dabei beendet. Danach neu starten und das Log prüfen.</string>
+    <string name="logs_crash_confirm_title">%1$s auslösen?</string>
+    <string name="logs_file_entry">%1$s  (%2$d KiB)</string>
+    <string name="logs_file_entry_current">%1$s  • aktuell</string>
+    <string name="logs_filter_level_description">Mindest-Level: %1$s</string>
+    <string name="logs_filter_level_from">ab %1$s</string>
+    <string name="logs_filter_module">Modul</string>
+    <string name="logs_filter_search">Suche</string>
+    <string name="logs_follow">Live mitlaufen</string>
+    <string name="logs_no_file">Keine Log-Datei</string>
+    <string name="logs_no_matching_lines">Keine passenden Zeilen</string>
+    <string name="crash_kotlin_label">Kotlin-Absturz</string>
+    <string name="crash_kotlin_explanation">Wirft eine Exception auf dem Main-Thread. Erwartet: UNCAUGHT EXCEPTION im Log, beim nächsten Start Prozessende CRASH.</string>
+</resources>
