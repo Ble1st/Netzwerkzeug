@@ -21,5 +21,5 @@ Netzwerkzeug ist eine FOSS-Werkzeugkiste für Fachinformatiker Systemintegration
 
 - `./gradlew :app:assembleDebug`, dann `:app:installDebug`
 - `./gradlew :app:testDebugUnitTest` für die JVM-Tests in `app/src/test`
-- `./gradlew :app:lintDebug`
+- `./gradlew :app:lintDebug`. Akzeptiert sind nur die AGP/Gradle-Versionshinweise, die im Gleichschritt mit der Suite bleiben. Bewusste Ausnahmen stehen in `app/lint.xml` bzw. als `@SuppressLint` mit Begründung.
 - Release braucht `NETZWERKZEUG_KEYSTORE_PATH/_PASSWORD` und `NETZWERKZEUG_KEY_ALIAS/_PASSWORD` (oder `app/keystore.properties`). Zum Prüfen von R8 ohne Signatur: `./gradlew :app:assembleRelease -x checkReleaseSigning`

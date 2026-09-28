@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger
  * TCP-Connect-Scan mit begrenzter Parallelität und passivem Banner-Lesen: Nach dem Verbindungsaufbau
  * wird nur gelesen, was der Dienst von sich aus schickt (SSH, FTP, SMTP, POP3, IMAP, MySQL …) –
  * es wird nichts gesendet. Dienste, die zuerst auf den Client warten (HTTP, TLS), liefern keinen
- * Banner; die prüfen [HttpAuditCheck] bzw. [TlsAuditCheck].
+ * Banner; TLS-Ports bewertet [TlsAuditCheck].
  */
 class PortServiceCheck {
 

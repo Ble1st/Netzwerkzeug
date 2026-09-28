@@ -110,7 +110,7 @@ android {
     }
 }
 
-val checkReleaseSigning by tasks.registering {
+val checkReleaseSigning = tasks.register("checkReleaseSigning") {
     val secretsPresent = hasReleaseSigningSecrets
     doLast {
         if (!secretsPresent) {

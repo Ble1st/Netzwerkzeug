@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.ui
 
+import androidx.compose.runtime.mutableIntStateOf
 import de.ble1st.netzwerkzeug.ui.appViewModel
 
 import android.graphics.Bitmap
@@ -93,7 +94,7 @@ fun CornerAdjustContent(
     modifier: Modifier = Modifier,
 ) {
     var corners by remember(bitmap) { mutableStateOf<List<PointF>?>(null) }
-    var draggedIndex by remember { mutableStateOf(-1) }
+    var draggedIndex by remember { mutableIntStateOf(-1) }
     val debugContext = LocalContext.current
 
     LaunchedEffect(bitmap) {

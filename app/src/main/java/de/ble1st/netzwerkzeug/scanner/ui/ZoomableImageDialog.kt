@@ -35,7 +35,7 @@ fun ZoomableImageDialog(bitmap: Bitmap, onDismiss: () -> Unit) {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         var scale by remember { mutableFloatStateOf(1f) }
         var offset by remember { mutableStateOf(Offset.Zero) }
-        val transformState = rememberTransformableState { zoomChange, offsetChange, _ ->
+        val transformState = rememberTransformableState { _, zoomChange, offsetChange, _ ->
             scale = (scale * zoomChange).coerceIn(1f, 6f)
             offset += offsetChange
         }

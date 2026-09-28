@@ -1,5 +1,7 @@
 package de.ble1st.netzwerkzeug.tools.net
 
+import androidx.core.graphics.set
+import androidx.core.graphics.createBitmap
 import android.graphics.Bitmap
 import android.graphics.Color
 import com.google.zxing.BarcodeFormat
@@ -17,10 +19,10 @@ class QrCodeGenerator {
             EncodeHintType.MARGIN to 1,
         )
         val matrix = QRCodeWriter().encode(content, BarcodeFormat.QR_CODE, sizePx, sizePx, hints)
-        val bitmap = Bitmap.createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
+        val bitmap = createBitmap(sizePx, sizePx, Bitmap.Config.RGB_565)
         for (x in 0 until sizePx) {
             for (y in 0 until sizePx) {
-                bitmap.setPixel(x, y, if (matrix.get(x, y)) Color.BLACK else Color.WHITE)
+                bitmap[x, y] = if (matrix.get(x, y)) Color.BLACK else Color.WHITE
             }
         }
         return bitmap

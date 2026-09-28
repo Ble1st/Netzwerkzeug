@@ -31,6 +31,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.ble1st.netzwerkzeug.R
@@ -113,8 +114,9 @@ private fun DocumentRow(entry: DocumentWithPages, onClick: () -> Unit) {
             Column(modifier = Modifier.padding(start = 16.dp)) {
                 Text(entry.document.title, style = MaterialTheme.typography.titleMedium)
                 Text(
-                    stringResource(
-                        R.string.scanner_history_subtitle,
+                    pluralStringResource(
+                        R.plurals.scanner_history_subtitle,
+                        entry.document.pageCount,
                         entry.document.pageCount,
                         DateFormat.getDateTimeInstance().format(Date(entry.document.createdAtMillis)),
                     ),

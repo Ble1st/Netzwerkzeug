@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.network
 
+import de.ble1st.netzwerkzeug.tools.net.NsdResolveSession
 import android.content.Context
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -42,6 +43,7 @@ class EsclDiscovery constructor(
         }
 
         val activeListeners = mutableListOf<NsdManager.DiscoveryListener>()
+        val resolver = NsdResolveSession(nsdManager, LOG_TAG)
 
         fun startFor(serviceType: String, useTls: Boolean) {
             val listener = object : NsdManager.DiscoveryListener {
@@ -51,23 +53,10 @@ class EsclDiscovery constructor(
 
                 override fun onServiceFound(serviceInfo: NsdServiceInfo) {
                     TLog.d(LOG_TAG, "eSCL-Gerät gefunden: ${serviceInfo.serviceName}")
-                    nsdManager.resolveService(
-                        serviceInfo,
-                        object : NsdManager.ResolveListener {
-                            override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) {
-                                TLog.w(LOG_TAG, "eSCL-Auflösung fehlgeschlagen für ${info.serviceName}: Fehlercode $errorCode")
-                            }
-
-                            override fun onServiceResolved(info: NsdServiceInfo) {
-                                val host = info.host
-                                if (host == null) {
-                                    TLog.w(LOG_TAG, "eSCL-Gerät ${info.serviceName} ohne Host-Adresse aufgelöst")
-                                    return
-                                }
-                                trySend(DiscoveredScanner(info.serviceName, host, info.port, useTls))
-                            }
-                        },
-                    )
+                    resolver.resolve(serviceInfo) { info, host ->
+                        TLog.i(LOG_TAG, "eSCL-Gerät aufgelöst: ${info.serviceName} → ${host.hostAddress}:${info.port} (TLS=$useTls)")
+                        trySend(DiscoveredScanner(info.serviceName, host, info.port, useTls))
+                    }
                 }
 
                 override fun onServiceLost(serviceInfo: NsdServiceInfo) {
@@ -101,6 +90,7 @@ class EsclDiscovery constructor(
 
         awaitClose {
             timeoutJob.cancel()
+            resolver.close()
             activeListeners.forEach { listener ->
                 runCatching { nsdManager.stopServiceDiscovery(listener) }
                     .onFailure { TLog.w(LOG_TAG, "Fehler beim Stoppen der eSCL-Discovery", it) }

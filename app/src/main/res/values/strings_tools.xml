@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="fisi_home_title">FiSi-Werkzeuge</string>
 
     <string name="fisi_category_diagnose">Diagnose</string>
     <string name="fisi_category_security">DNS, TLS &amp; Sicherheit</string>
@@ -59,7 +58,6 @@
     <string name="fisi_vault_backup_export">Sichern</string>
     <string name="fisi_vault_backup_import">Wiederherstellen</string>
     <string name="fisi_vault_backup_passphrase">Passphrase</string>
-    <string name="fisi_vault_backup_imported_count">%d Einträge wiederhergestellt.</string>
     <string name="fisi_vault_backup_error_title">Fehler bei der Sicherung</string>
 
     <string name="fisi_tool_certgen_title">Zertifikat-Generator</string>
@@ -84,12 +82,9 @@
     <string name="fisi_certgen_ca_export">Root-CA exportieren</string>
     <string name="fisi_certgen_ca_delete">Root-CA löschen</string>
 
-    <string name="fisi_ping_running">Ping läuft…</string>
-
-    <string name="fisi_portscan_ports_label">Ports (z. B. 22,80,1000-1010)</string>
+    <string name="fisi_portscan_ports_label">Ports (z. B. 22,80,1000–1010)</string>
     <string name="fisi_portscan_open">offen</string>
     <string name="fisi_portscan_closed">geschlossen</string>
-    <string name="fisi_portscan_scanning">Scanne…</string>
 
     <string name="fisi_dns_input_label">Hostname oder IP-Adresse</string>
     <string name="fisi_dns_forward_result">Adressen</string>
@@ -99,12 +94,8 @@
     <string name="fisi_wifi_permission_action">Zugriff erlauben</string>
     <string name="fisi_wifi_not_connected">Nicht mit einem WLAN verbunden</string>
     <string name="fisi_wifi_label_ssid">SSID</string>
-    <string name="fisi_wifi_label_bssid">BSSID</string>
     <string name="fisi_wifi_label_signal">Signal</string>
-    <string name="fisi_wifi_label_speed">Verbindungsgeschwindigkeit</string>
-    <string name="fisi_wifi_label_frequency">Frequenz</string>
     <string name="fisi_wifi_label_ip">IP-Adresse</string>
-    <string name="fisi_wifi_value_unknown">–</string>
     <string name="fisi_wifi_refresh_action">Aktualisieren</string>
     <string name="fisi_wifi_connection_title">Aktuelle Verbindung</string>
     <string name="fisi_wifi_sort_label">Sortieren:</string>
@@ -122,7 +113,7 @@
     <string name="fisi_tool_subnet_title">Subnetzrechner</string>
     <string name="fisi_tool_subnet_subtitle">Netz, Broadcast und Host-Bereich berechnen</string>
     <string name="fisi_subnet_ip_label">IP-Adresse</string>
-    <string name="fisi_subnet_prefix_label">Präfix (CIDR, 0-32)</string>
+    <string name="fisi_subnet_prefix_label">Präfix (CIDR, 0–32)</string>
     <string name="fisi_subnet_invalid">Ungültige IP-Adresse oder Präfixlänge</string>
     <string name="fisi_subnet_network">Netzadresse</string>
     <string name="fisi_subnet_broadcast">Broadcast-Adresse</string>
@@ -154,8 +145,6 @@
 
     <string name="fisi_tool_traceroute_title">Traceroute</string>
     <string name="fisi_tool_traceroute_subtitle">Route zu einem Ziel verfolgen</string>
-    <string name="fisi_traceroute_timeout">Zeitüberschreitung</string>
-    <string name="fisi_traceroute_destination_reached">Ziel erreicht</string>
 
     <string name="fisi_tool_httpcheck_title">HTTP/TLS-Check</string>
     <string name="fisi_tool_httpcheck_subtitle">Erreichbarkeit, Weiterleitungen und Zertifikat prüfen</string>
@@ -170,7 +159,6 @@
     <string name="fisi_httpcheck_error">Fehler</string>
 
     <string name="fisi_tool_bandwidth_title">Bandbreitentest</string>
-    <string name="fisi_tool_bandwidth_subtitle">Download-Durchsatz einer URL messen</string>
     <string name="fisi_tool_bandwidth_subtitle_disabled">Vorübergehend deaktiviert (Provider-seitige Störungen bei Speedtest-Mustern)</string>
     <string name="fisi_bandwidth_url_label">URL einer Datei (z. B. eigener Server)</string>
     <string name="fisi_bandwidth_current">Aktuell</string>
@@ -265,7 +253,6 @@
     <string name="fisi_tool_mtu_subtitle">Maximale unfragmentierte Paketgröße ermitteln</string>
     <string name="fisi_mtu_result">Ermittelte Path-MTU</string>
     <string name="fisi_mtu_testing">Teste Größe %1$d…</string>
-    <string name="fisi_mtu_unsupported">Gerät unterstützt kein "Don\'t Fragment"-Ping</string>
     <string name="fisi_mtu_failed">Keine MTU ermittelbar</string>
 
     <string name="fisi_tool_wol_title">Wake-on-LAN</string>

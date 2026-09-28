@@ -51,6 +51,7 @@ fun WhoisScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Whois ${uiState.domain}", enabled = uiState.result.isNotBlank()) { whoisReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

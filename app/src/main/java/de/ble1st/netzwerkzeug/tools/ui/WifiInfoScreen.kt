@@ -78,6 +78,7 @@ fun WifiInfoScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("WLAN", enabled = uiState.connectionInfo != null || uiState.networks.isNotEmpty()) { wifiReportLines(uiState) }
                     if (uiState.hasPermission) {
                         IconButton(onClick = viewModel::refreshScan) {
                             Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.fisi_wifi_refresh_action))

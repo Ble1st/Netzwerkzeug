@@ -22,7 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.PictureAsPdf
-import androidx.compose.material.icons.filled.ViewList
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -78,7 +78,7 @@ fun NetworkScannerScreen(
                     }
                     IconButton(onClick = { viewModel.setViewMode(TopologyViewMode.LIST) }) {
                         Icon(
-                            Icons.Filled.ViewList,
+                            Icons.AutoMirrored.Filled.ViewList,
                             contentDescription = stringResource(R.string.fisi_scanner_view_list),
                             tint = if (uiState.viewMode == TopologyViewMode.LIST) {
                                 MaterialTheme.colorScheme.primary

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<lint>
+    <!-- Bewusst nur arm64-v8a (OpenCV/Tesseract), ChromeOS/x86_64 ist kein Ziel. -->
+    <issue id="ChromeOsAbiSupport" severity="ignore" />
+    <!-- Meldung stammt aus der BouncyCastle-JAR (bcpkix), nicht aus eigenem Code. -->
+    <issue id="TrustAllX509TrustManager">
+        <ignore path="**/bcpkix-jdk18on-*.jar" />
+    </issue>
+</lint>

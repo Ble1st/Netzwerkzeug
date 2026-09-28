@@ -1,0 +1,1 @@
+Erste Version (0.1): Netzwerk-Diagnose, Geräte-Scan, Sicherheits-Check (Ports & TLS), Rechner, Vault, Zertifikate und Dokumentenscanner (Kamera und Drucker) mit OCR. PDF-Berichte für alle Werkzeuge.

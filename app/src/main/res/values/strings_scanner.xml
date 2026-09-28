@@ -24,8 +24,6 @@
     <string name="scanner_filter_document">Dokument</string>
     <string name="scanner_filter_grayscale">Graustufen</string>
     <string name="scanner_filter_whiteboard">Tafel</string>
-
-    <string name="scanner_pagelist_title">%1$d Seiten</string>
     <string name="scanner_pagelist_finish">Fertig</string>
     <string name="scanner_pagelist_saving">Wird gespeichert…</string>
     <string name="scanner_pagelist_empty">Noch keine Seiten aufgenommen</string>
@@ -45,7 +43,6 @@
     <string name="scanner_history_empty">Noch keine gescannten Dokumente</string>
     <string name="scanner_history_no_results">Keine Treffer</string>
     <string name="scanner_history_search_hint">Suche in Titel und erkanntem Text</string>
-    <string name="scanner_history_subtitle">%1$d Seiten · %2$s</string>
 
     <string name="scanner_detail_rename">Umbenennen</string>
     <string name="scanner_detail_run_ocr">Text erkennen (OCR)</string>
@@ -75,9 +72,7 @@
     <string name="scanner_network_color_grayscale">Graustufen</string>
     <string name="scanner_network_color_bw">S/W</string>
     <string name="scanner_network_start_scan">Scannen starten</string>
-    <string name="scanner_network_scanning_progress">%1$d Seite(n) empfangen…</string>
     <string name="scanner_network_cancelling">Abbruch – warte, bis die Mechanik steht…</string>
     <string name="scanner_network_feeder_cancel_warning">Ein Abbruch während des Einzugs kann zu einem Papierstau führen. Der Auftrag wird erst beendet, wenn das Blatt den Transportweg verlassen hat.</string>
     <string name="scanner_network_loading_capabilities">Geräteinformationen werden geladen…</string>
-    <string name="scanner_network_change_device">Anderes Gerät wählen</string>
 </resources>

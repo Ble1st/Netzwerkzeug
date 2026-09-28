@@ -1,0 +1,45 @@
+Netzwerkzeug ist eine freie Werkzeugkiste für Fachinformatiker Systemintegration und alle, die Netzwerke betreuen. Die App ist komplett Open Source: keine Google-Play-Dienste, kein Tracking, keine Werbung.
+
+<b>Netzwerk-Diagnose</b>
+<ul>
+<li>Ping, Ping-Monitoring mit Latenzverlauf, Traceroute, Path-MTU</li>
+<li>Port-Scan, DNS-Lookup, DNS/TLS-Suite (SPF, DMARC, CAA, SOA, Resolver-Vergleich, Zertifikatskette, TLS-Versionen)</li>
+<li>HTTP/TLS-Check, Whois, NTP-Zeitcheck, Wake-on-LAN</li>
+<li>LAN-Durchsatztest zwischen zwei Geräten, Schnittstellen, Gateway/DNS/DHCP, WLAN mit Spektrum-Diagramm</li>
+</ul>
+
+<b>Geräte im Netzwerk</b>
+<ul>
+<li>Findet Geräte im eigenen Subnetz (Ping, TCP, mDNS), markiert Router und eigenes Gerät</li>
+<li>Geräte-Detail mit offenen Ports und grober Einordnung (Drucker, NAS, Windows, …)</li>
+<li>Verlauf: neue und verschwundene Geräte seit dem letzten Scan</li>
+<li>Öffentliche IP und Provider auf Knopfdruck (ipify + RDAP)</li>
+</ul>
+
+<b>Sicherheits-Check für eigene Server</b>
+<ul>
+<li>Offene Ports mit Einordnung nach LAN oder Internet</li>
+<li>TLS: Zertifikat, Kette, Hostname, Schlüssellänge, Cipher, Protokollversionen</li>
+<li>Nur mit bestätigter Erlaubnis (Eigentümer oder schriftliche Erlaubnis). Der Check liest nur und greift nichts an.</li>
+</ul>
+
+<b>Rechner & Referenz</b>
+<ul>
+<li>Subnetzrechner IPv4/IPv6, VLSM-Planer, Subnetting-Trainer</li>
+<li>Windows/Linux-Befehlsreferenz, WLAN-QR-Code</li>
+</ul>
+
+<b>Zugangsdaten & Zertifikate</b>
+<ul>
+<li>Passwort-Generator und Passwort-Vault (Android Keystore, verschlüsselte Datenbank, Backup mit Passphrase)</li>
+<li>Zertifikat-Generator mit eigener Root-CA, SANs und PKCS#12-Export</li>
+</ul>
+
+<b>Dokumentenscanner</b>
+<ul>
+<li>Mit der Kamera: Kantenerkennung, Ecken anpassen, Filter</li>
+<li>Über Drucker/Multifunktionsgeräte im WLAN (eSCL/AirScan), Flachbett und Einzug</li>
+<li>Texterkennung auf dem Gerät (Tesseract) und durchsuchbare PDFs, Drucken, Teilen</li>
+</ul>
+
+Alle Ergebnisse lassen sich als PDF-Bericht teilen. Für die Diagnose führt die App ein ausführliches Protokoll, das sich exportieren lässt. Passwörter und Schlüssel werden darin geschwärzt.

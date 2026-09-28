@@ -56,6 +56,7 @@ fun PingScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Ping ${uiState.host}", enabled = uiState.output.isNotEmpty() && !uiState.isRunning) { pingReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

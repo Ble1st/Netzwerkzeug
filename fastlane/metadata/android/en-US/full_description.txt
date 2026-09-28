@@ -1,0 +1,45 @@
+Netzwerkzeug is a free toolbox for network and system administrators. It is fully open source: no Google Play Services, no tracking, no ads. The user interface is in German.
+
+<b>Network diagnostics</b>
+<ul>
+<li>Ping, ping monitor with latency chart, traceroute, path MTU</li>
+<li>Port scan, DNS lookup, DNS/TLS suite (SPF, DMARC, CAA, SOA, resolver comparison, certificate chain, TLS versions)</li>
+<li>HTTP/TLS check, whois, NTP time check, Wake-on-LAN</li>
+<li>LAN throughput between two devices, interfaces, gateway/DNS/DHCP, Wi-Fi with spectrum chart</li>
+</ul>
+
+<b>Devices on the network</b>
+<ul>
+<li>Finds devices in your subnet (ping, TCP, mDNS) and marks the router and this device</li>
+<li>Device details with open ports and a rough guess of the device type</li>
+<li>History: new and vanished devices since the last scan</li>
+<li>Public IP and provider on demand (ipify + RDAP)</li>
+</ul>
+
+<b>Security check for your own servers</b>
+<ul>
+<li>Open ports, rated differently for LAN and internet exposure</li>
+<li>TLS: certificate, chain, hostname, key size, cipher, protocol versions</li>
+<li>Only after you confirm authorization (owner or written permission). The check only reads, it attacks nothing.</li>
+</ul>
+
+<b>Calculators & reference</b>
+<ul>
+<li>IPv4/IPv6 subnet calculator, VLSM planner, subnetting trainer</li>
+<li>Windows/Linux command reference, Wi-Fi QR code</li>
+</ul>
+
+<b>Credentials & certificates</b>
+<ul>
+<li>Password generator and password vault (Android Keystore, encrypted database, passphrase backup)</li>
+<li>Certificate generator with your own root CA, SANs and PKCS#12 export</li>
+</ul>
+
+<b>Document scanner</b>
+<ul>
+<li>Camera: edge detection, corner adjustment, filters</li>
+<li>Printers/MFPs on your Wi-Fi (eSCL/AirScan), flatbed and feeder</li>
+<li>On-device OCR (Tesseract) with searchable PDFs, printing, sharing</li>
+</ul>
+
+Every result can be shared as a PDF report. A detailed, exportable log helps with diagnostics; passwords and keys are redacted.

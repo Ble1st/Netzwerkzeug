@@ -53,6 +53,7 @@ fun TracerouteScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Traceroute ${uiState.host}", enabled = uiState.hops.isNotEmpty() && !uiState.isRunning) { tracerouteReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

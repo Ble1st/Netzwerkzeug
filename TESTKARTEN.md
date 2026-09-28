@@ -1,6 +1,6 @@
 # Testkarten – Netzwerkzeug
 
-Stand 2026-09-28: Phasen 0–6 gebaut (Build, 49 Unit-Tests, Lint ohne Fehler). Noch **nichts auf dem Gerät getestet**.
+Stand 2026-09-28: Phasen 0–7 gebaut (Build, 53 Unit-Tests, Lint nur mit den AGP/Gradle-Hinweisen, keine Compiler-Warnungen). Noch **nichts auf dem Gerät getestet**.
 Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ die Testschritte im Log markieren.
 
 | # | Aktion | Erwartet | Log-Zeilen |
@@ -25,3 +25,8 @@ Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ 
 | 6.1 | Dokumentenscanner → Neuer Scan (Kamera) | Erst die Seitenliste, dann Kamera → Ecken → Filter; es gibt keinen ML-Kit-Dialog | `DocumentEdgeDetector: …` |
 | 6.2 | Fertig drücken, App schließen, später Verlauf öffnen | OCR läuft im Hintergrund weiter, das PDF ist durchsuchbar | `OCR-Job startet für Dokument …`, `OCR-Job fertig … in … ms` |
 | 6.3 | Drucker-Scan am HP MFP (Flachbett, dann Einzug) | Scan klappt, der Drucker bleibt stabil (Fixes aus Connectias) | `Pre-Flight: Gerät=…`, `eSCL-Job erstellt`, `eSCL-Job freigegeben` |
+| 7.1 | In jedem Werkzeug nach einem Lauf auf das PDF-Symbol tippen (z. B. Ping, Traceroute, WLAN, Subnetz, VLSM, Geräte-Detail) | Teilen-Menü; im PDF stehen Titel, „Erstellt mit Netzwerkzeug am …“, umbrochene lange Zeilen (nichts abgeschnitten) und „Seite x/y“ | `PDF „…“: N Zeilen → M umbrochen, K Seiten` |
+| 7.2 | Geräte-Scan in einem Netz mit vielen mDNS-Geräten (Drucker, Chromecast, NAS) | Hostnamen erscheinen zuverlässiger als in Connectias (neue Auflösung, kein „already active“) | `mDNS: <name> (<typ>) → <ip>` |
+| 7.3 | Druckerscan → Scanner suchen | HP-MFP wird gefunden und aufgelöst | `eSCL-Gerät aufgelöst: … → <ip>:<port>` |
+| 7.4 | Passwort-Generator: Länge mit dem Slider ändern | Länge springt in ganzen Schritten 8–64, das Passwort passt sich an | – |
+| 7.5 | Scanner: Dokument mit 1 bzw. 3 Seiten | „1 Seite“ bzw. „3 Seiten“ (Plural korrekt) | – |

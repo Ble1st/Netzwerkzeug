@@ -45,6 +45,7 @@ fun NetworkConfigScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("Netzwerk-Konfiguration", enabled = true) { networkConfigReportLines(uiState) }
                     IconButton(onClick = viewModel::refresh) {
                         Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.fisi_action_refresh))
                     }

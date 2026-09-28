@@ -52,23 +52,18 @@ class MdnsHostResolver constructor(
         }
 
         val activeListeners = mutableListOf<NsdManager.DiscoveryListener>()
+        val resolver = NsdResolveSession(nsdManager, LOG_TAG)
 
         fun startFor(serviceType: String) {
             val listener = object : NsdManager.DiscoveryListener {
                 override fun onDiscoveryStarted(regType: String) = Unit
 
                 override fun onServiceFound(serviceInfo: NsdServiceInfo) {
-                    nsdManager.resolveService(
-                        serviceInfo,
-                        object : NsdManager.ResolveListener {
-                            override fun onResolveFailed(info: NsdServiceInfo, errorCode: Int) = Unit
-
-                            override fun onServiceResolved(info: NsdServiceInfo) {
-                                val address = info.host?.hostAddress ?: return
-                                trySend(MdnsHost(address, info.serviceName))
-                            }
-                        },
-                    )
+                    resolver.resolve(serviceInfo) { info, host ->
+                        val address = host.hostAddress ?: return@resolve
+                        TLog.d(LOG_TAG, "mDNS: ${info.serviceName} (${info.serviceType}) → $address")
+                        trySend(MdnsHost(address, info.serviceName))
+                    }
                 }
 
                 override fun onServiceLost(serviceInfo: NsdServiceInfo) = Unit
@@ -90,6 +85,7 @@ class MdnsHostResolver constructor(
 
         awaitClose {
             timeoutJob.cancel()
+            resolver.close()
             activeListeners.forEach { listener ->
                 runCatching { nsdManager.stopServiceDiscovery(listener) }
                     .onFailure { TLog.w(LOG_TAG, "Fehler beim Stoppen der mDNS-Discovery", it) }

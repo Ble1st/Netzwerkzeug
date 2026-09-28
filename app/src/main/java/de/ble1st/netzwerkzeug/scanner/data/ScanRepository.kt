@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.data
 
+import androidx.core.graphics.scale
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -109,7 +110,7 @@ class ScanRepository constructor(
         val scale = maxDimensionPx.toFloat() / longestSide
         val targetWidth = (bitmap.width * scale).toInt().coerceAtLeast(1)
         val targetHeight = (bitmap.height * scale).toInt().coerceAtLeast(1)
-        return Bitmap.createScaledBitmap(bitmap, targetWidth, targetHeight, true)
+        return bitmap.scale(targetWidth, targetHeight)
     }
 
     /**

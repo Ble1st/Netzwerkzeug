@@ -51,6 +51,7 @@ fun SubnetCalculatorScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Subnetz ${uiState.ip}", enabled = uiState.result != null || uiState.ipv6Result != null) { subnetReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

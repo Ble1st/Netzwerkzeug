@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.ble1st.netzwerkzeug.R
 import de.ble1st.netzwerkzeug.devices.DeviceHints
+import de.ble1st.netzwerkzeug.tools.ui.ReportPdfAction
 import de.ble1st.netzwerkzeug.ui.appViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -50,6 +51,23 @@ fun DeviceDetailScreen(
             TopAppBar(
                 title = { Text(s.reverseDns ?: s.hostname ?: s.ip) },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.action_back)) } },
+                actions = {
+                    ReportPdfAction("Gerät ${s.ip}", enabled = s.scanned) {
+                        buildList {
+                            add("IP: ${s.ip}")
+                            (s.reverseDns ?: s.hostname)?.let { add("Name: $it") }
+                            add("Einordnung: ${s.guess} (Hinweis, keine sichere Erkennung)")
+                            add("")
+                            add("Offene Ports:")
+                            if (s.openPorts.isEmpty()) add("  keine")
+                            s.openPorts.forEach { add("  %5d  %s".format(it, DeviceHints.serviceName(it))) }
+                            if (s.pingOutput.isNotEmpty()) {
+                                add("")
+                                addAll(s.pingOutput)
+                            }
+                        }
+                    }
+                },
             )
         },
     ) { padding ->

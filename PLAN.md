@@ -10,7 +10,7 @@ Grundlage ist der Code aus `../referenzen alte projekte/Connectias` (`:fisi`, `:
 - **Sicherheits-Check nur mit Erlaubnis.**
   - Vor jedem Scan eines Servers muss bestätigt werden, dass man Eigentümer ist oder eine schriftliche Erlaubnis hat. Ohne diese Bestätigung startet kein Scan.
   - Die Bestätigung wird mit Ziel und Zeit im Log vermerkt und steht im Bericht.
-  - Die Checks sind rein **prüfend** (Konfiguration, Versionen, Header, Protokolle). Keine Exploits, kein Brute-Force, keine Umgehung von Schutzmaßnahmen, kein DoS. Die Zahl paralleler Verbindungen ist begrenzt.
+  - Die Checks sind rein **prüfend** (offene Ports, passive Banner, TLS-Konfiguration). Keine Exploits, kein Brute-Force, keine Umgehung von Schutzmaßnahmen, kein DoS. Die Zahl paralleler Verbindungen ist begrenzt.
 - **Kein FLAG_SECURE.** Das ist bewusst so gewollt: Screenshots und Recents-Vorschau bleiben erlaubt. `SECURE_WINDOW` gibt es deshalb nicht.
 - **Kein eigener nativer Code.** Alles ist in Kotlin geschrieben. Native Bibliotheken kommen nur von Dritten (OpenCV, Tesseract, SQLCipher).
 - **Ausführliches Logging** nach dem Muster von Telefon. Geheimnisse (Passwörter, Vault-Inhalte, Passphrasen, private Schlüssel) gelangen **nie** ins Log. Hosts und IPs werden geloggt, denn sie sind der Kern der Diagnose.
@@ -43,7 +43,7 @@ Grundlage ist der Code aus `../referenzen alte projekte/Connectias` (`:fisi`, `:
 | 4 | Zugangsdaten & Zertifikate: Passwort-Generator, Vault (Keystore-AES-GCM je Eintrag, zusätzlich in der SQLCipher-DB), Backup mit Passphrase, Zertifikat-Generator mit eigener Root-CA und PKCS#12 | gebaut, Gerätetest offen |
 | 5 | Server-Sicherheits-Check: Ports & TLS, mit Erlaubnis-Dialog und Bericht | gebaut, Gerätetest offen |
 | 6 | Dokumentenscanner: Kamera (CameraX, OpenCV-Kanten, Ecken, Perspektive, Filter), eSCL-Druckerscan, OCR im Hintergrund (WorkManager), durchsuchbares PDF, Drucken, Teilen, Verlauf | gebaut, Gerätetest offen |
-| 7 | Feinschliff: PDF-Berichte für alle Werkzeuge, fastlane-Metadaten, Lint sauber | offen |
+| 7 | Feinschliff: PDF-Berichte für alle Werkzeuge (Umbruch, Kopf-/Fußzeile), NSD-Auflösung auf API 34, Plurals, KTX, Deprecations, Lint bis auf AGP/Gradle-Hinweise sauber, fastlane de/en | gebaut, Gerätetest offen |
 
 ## Phase 5 – Server-Sicherheits-Check (bewusst schmal)
 

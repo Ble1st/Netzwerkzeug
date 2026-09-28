@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.cv
 
+import androidx.core.graphics.createBitmap
 import android.graphics.Bitmap
 import android.graphics.PointF
 import kotlin.math.hypot
@@ -49,7 +50,7 @@ object PerspectiveCorrector {
         val warped = Mat()
         Imgproc.warpPerspective(source, warped, transform, Size(outputWidth.toDouble(), outputHeight.toDouble()))
 
-        val result = Bitmap.createBitmap(outputWidth, outputHeight, Bitmap.Config.ARGB_8888)
+        val result = createBitmap(outputWidth, outputHeight)
         Utils.matToBitmap(warped, result)
 
         source.release()

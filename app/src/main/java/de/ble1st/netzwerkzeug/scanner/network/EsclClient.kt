@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.network
 
+import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import java.io.IOException
@@ -412,6 +413,8 @@ class EsclClient {
      * elsewhere in the app (e.g. `:fisi`'s `HttpChecker`, which still validates normally).
      */
     private val permissiveSslContext: SSLContext by lazy {
+        // Bewusst: eSCL-Drucker im LAN haben selbstsignierte Zertifikate (siehe KDoc oben).
+        @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
         val trustAll = object : X509TrustManager {
             override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
             override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit

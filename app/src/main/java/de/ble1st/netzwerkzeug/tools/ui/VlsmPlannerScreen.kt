@@ -52,6 +52,7 @@ fun VlsmPlannerScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("VLSM ${uiState.baseIp}/${uiState.basePrefixText}", enabled = uiState.allocations != null) { vlsmReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

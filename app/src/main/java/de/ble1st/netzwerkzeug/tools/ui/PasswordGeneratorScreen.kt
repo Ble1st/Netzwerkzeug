@@ -30,6 +30,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
+import androidx.compose.runtime.remember
+import androidx.compose.material3.SliderState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -97,11 +99,14 @@ fun PasswordGeneratorScreen(
                 "${stringResource(R.string.fisi_passwordgen_length)}: ${uiState.options.length}",
                 style = MaterialTheme.typography.bodyMedium,
             )
+            // 8…64 in ganzen Schritten: 55 Zwischenschritte.
+            val lengthSlider = remember { SliderState(uiState.options.length.toFloat(), 55, 8f..64f) }
             Slider(
-                value = uiState.options.length.toFloat(),
-                onValueChange = { viewModel.setLength(it.toInt()) },
-                valueRange = 8f..64f,
-                steps = 55,
+                state = lengthSlider,
+                onValueChange = {
+                    lengthSlider.value = it
+                    viewModel.setLength(it.toInt())
+                },
             )
 
             CheckboxRow(

@@ -51,6 +51,7 @@ fun DnsLookupScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("DNS ${uiState.input}", enabled = uiState.result != null) { dnsReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

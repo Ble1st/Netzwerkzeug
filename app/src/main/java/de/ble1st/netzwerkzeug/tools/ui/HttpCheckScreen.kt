@@ -51,6 +51,7 @@ fun HttpCheckScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("HTTP-Check ${uiState.url}", enabled = uiState.result != null) { httpCheckReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

@@ -38,6 +38,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import de.ble1st.netzwerkzeug.R
@@ -245,7 +246,7 @@ private fun ScanConfiguration(
                     if (uiState.isCancelling) {
                         stringResource(R.string.scanner_network_cancelling)
                     } else {
-                        stringResource(R.string.scanner_network_scanning_progress, uiState.pagesScanned)
+                        pluralStringResource(R.plurals.scanner_network_scanning_progress, uiState.pagesScanned, uiState.pagesScanned)
                     },
                     modifier = Modifier.padding(start = 12.dp),
                 )

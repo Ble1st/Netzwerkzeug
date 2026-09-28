@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.scanner.cv
 
+import androidx.core.graphics.createBitmap
 import android.graphics.Bitmap
 import org.opencv.android.Utils
 import org.opencv.core.Core
@@ -30,7 +31,7 @@ object ImageFilters {
             FilterMode.PHOTO -> gray // unreachable, handled by the early return above
         }
 
-        val result = Bitmap.createBitmap(output.cols(), output.rows(), Bitmap.Config.ARGB_8888)
+        val result = createBitmap(output.cols(), output.rows())
         Utils.matToBitmap(output, result)
 
         source.release()

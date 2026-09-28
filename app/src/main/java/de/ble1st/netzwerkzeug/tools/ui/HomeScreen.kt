@@ -26,7 +26,7 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Calculate
-import androidx.compose.material.icons.filled.CallSplit
+import androidx.compose.material.icons.automirrored.filled.CallSplit
 import androidx.compose.material.icons.filled.DeviceHub
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Https
@@ -271,7 +271,7 @@ fun HomeScreen(
                     onClick = onOpenWifiQr,
                 ),
                 FisiTool(
-                    icon = Icons.Filled.CallSplit,
+                    icon = Icons.AutoMirrored.Filled.CallSplit,
                     title = stringResource(R.string.fisi_tool_vlsm_title),
                     subtitle = stringResource(R.string.fisi_tool_vlsm_subtitle),
                     onClick = onOpenVlsmPlanner,

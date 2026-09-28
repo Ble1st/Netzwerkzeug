@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.tools.net
 
+import android.annotation.SuppressLint
 import java.net.InetSocketAddress
 import java.security.SecureRandom
 import java.security.cert.X509Certificate
@@ -229,6 +230,8 @@ class TlsInspector {
      * reasoning as `EsclClient`'s printer-connection trust-all context.
      */
     private val trustAllSslContext: SSLContext by lazy {
+        // Bewusst: nur zum Abholen der Kette; Vertrauen prüft validateTrust() separat.
+        @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
         val trustAll = object : X509TrustManager {
             override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
             override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit

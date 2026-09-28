@@ -49,6 +49,7 @@ fun PingMonitorScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Ping-Monitoring ${uiState.host}", enabled = uiState.samples.isNotEmpty()) { pingMonitorReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

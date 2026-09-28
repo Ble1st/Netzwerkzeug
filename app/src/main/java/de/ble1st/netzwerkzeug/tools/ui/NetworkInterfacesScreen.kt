@@ -60,6 +60,7 @@ fun NetworkInterfacesScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("Netzwerkschnittstellen", enabled = uiState.interfaces.isNotEmpty()) { interfacesReportLines(uiState) }
                     IconButton(onClick = viewModel::refresh) {
                         Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.fisi_wifi_refresh_action))
                     }

@@ -55,6 +55,7 @@ fun LanThroughputScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("LAN-Durchsatz", enabled = uiState.latestSample != null) { lanThroughputReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

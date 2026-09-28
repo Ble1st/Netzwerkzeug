@@ -54,6 +54,7 @@ fun NtpCheckScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("NTP ${uiState.server}", enabled = uiState.result != null || uiState.failed) { ntpReportLines(uiState) } },
             )
         },
     ) { innerPadding ->

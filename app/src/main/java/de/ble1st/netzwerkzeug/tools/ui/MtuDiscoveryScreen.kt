@@ -50,6 +50,7 @@ fun MtuDiscoveryScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = { ReportPdfAction("Path-MTU ${uiState.host}", enabled = uiState.finished) { mtuReportLines(uiState) } },
             )
         },
     ) { innerPadding ->
