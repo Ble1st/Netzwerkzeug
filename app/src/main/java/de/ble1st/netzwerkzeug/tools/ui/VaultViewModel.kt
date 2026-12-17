@@ -57,6 +57,8 @@ class VaultViewModel constructor(
         _backupError.value = null
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun exportBackup(passphrase: String, onExported: (ByteArray) -> Unit) {
         viewModelScope.launch {
             try {

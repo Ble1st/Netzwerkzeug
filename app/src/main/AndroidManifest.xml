@@ -21,6 +21,9 @@
     <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
     <uses-feature android:name="android.hardware.wifi" android:required="false" />
 
+    <!-- Klartext-HTTP ist Teil des Zwecks: HTTP-Checker und der LAN-Durchsatztest sprechen
+         bewusst unverschluesselt mit Zielen im eigenen Netz. Bewusst explizit statt implizit.
+         NOSONAR (xml:S5332). -->
     <application
         android:name=".NetzwerkzeugApp"
         android:allowBackup="false"
@@ -33,6 +36,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:supportsRtl="true"
         android:theme="@style/Theme.Netzwerkzeug"
+        android:usesCleartextTraffic="true"
         tools:targetApi="36">
         <activity
             android:name=".MainActivity"

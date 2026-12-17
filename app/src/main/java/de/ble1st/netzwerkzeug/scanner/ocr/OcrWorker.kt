@@ -24,6 +24,8 @@ class OcrWorker(
     // auf, das Repository kommt aus dem AppGraph.
     private val scanRepository: ScanRepository get() = AppGraph.get().scanRepository
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     override suspend fun doWork(): Result {
         val documentId = inputData.getLong(KEY_DOCUMENT_ID, -1L)
         if (documentId < 0) return Result.failure()

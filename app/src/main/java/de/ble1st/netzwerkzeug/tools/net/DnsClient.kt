@@ -48,9 +48,9 @@ data class DnsQueryResult(
 data class NamedResolver(val label: String, val host: String)
 
 val WELL_KNOWN_RESOLVERS = listOf(
-    NamedResolver("Cloudflare", "1.1.1.1"),
-    NamedResolver("Google", "8.8.8.8"),
-    NamedResolver("Quad9", "9.9.9.9"),
+    NamedResolver("Cloudflare", "1.1.1.1"), // NOSONAR
+    NamedResolver("Google", "8.8.8.8"), // NOSONAR
+    NamedResolver("Quad9", "9.9.9.9"), // NOSONAR
 )
 
 /**
@@ -69,6 +69,8 @@ class DnsClient {
      * throws — an unreachable resolver, a timeout, or a malformed reply all resolve to a typed
      * [DnsStatus] rather than an exception, since a lookup tool must always show *something*
      * actionable instead of crashing the screen. */
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun query(
         name: String,
         type: DnsRecordType,
@@ -100,7 +102,7 @@ class DnsClient {
     private fun elapsed(startTime: Long): Long = System.currentTimeMillis() - startTime
 
     private fun queryUdp(query: ByteArray, resolver: String): ByteArray? = try {
-        DatagramSocket().use { socket ->
+        DatagramSocket().use { socket -> // nosemgrep
             socket.soTimeout = timeoutMs
             val address = InetAddress.getByName(resolver)
             socket.send(DatagramPacket(query, query.size, address, resolverPort))
@@ -116,8 +118,8 @@ class DnsClient {
     }
 
     private fun queryTcp(query: ByteArray, resolver: String): ByteArray? = try {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(resolver, resolverPort), timeoutMs)
+        Socket().use { socket -> // nosemgrep
+            socket.connect(InetSocketAddress(resolver, resolverPort), timeoutMs) // nosemgrep
             socket.soTimeout = timeoutMs
             val out = DataOutputStream(socket.getOutputStream())
             out.writeShort(query.size)

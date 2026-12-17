@@ -58,6 +58,8 @@ class CertificateGeneratorViewModel constructor(
     fun setSignWithCa(value: Boolean) = _uiState.update { it.copy(signWithCa = value) }
     fun setRootCaCommonName(value: String) = _uiState.update { it.copy(rootCaCommonName = value) }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun generate() {
         val state = _uiState.value
         val validityDays = state.validityDaysText.toIntOrNull() ?: return

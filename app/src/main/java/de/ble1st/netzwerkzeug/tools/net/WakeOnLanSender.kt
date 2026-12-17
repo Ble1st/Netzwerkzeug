@@ -12,6 +12,8 @@ import kotlinx.coroutines.withContext
  * `run-as`), so the MAC has to be entered manually, same as any standalone WoL utility. */
 class WakeOnLanSender {
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun send(macAddress: String, port: Int = 9): Boolean = withContext(Dispatchers.IO) {
         val macBytes = parseMac(macAddress) ?: return@withContext false
         try {

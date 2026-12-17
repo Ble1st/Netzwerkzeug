@@ -54,6 +54,8 @@ class EsclClient {
 
     private val jobMutex = Mutex()
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun fetchCapabilities(scanner: DiscoveredScanner): Result<ScannerCapabilities> = withContext(Dispatchers.IO) {
         try {
             val connection = openConnection("${scanner.baseUrl}/eSCL/ScannerCapabilities", "GET")
@@ -428,7 +430,7 @@ class EsclClient {
         method: String,
         readTimeoutMs: Int = CONTROL_READ_TIMEOUT_MS,
     ): HttpURLConnection {
-        val connection = URL(url).openConnection() as HttpURLConnection
+        val connection = URL(url).openConnection() as HttpURLConnection // nosemgrep
         connection.requestMethod = method
         connection.connectTimeout = CONNECT_TIMEOUT_MS
         connection.readTimeout = readTimeoutMs

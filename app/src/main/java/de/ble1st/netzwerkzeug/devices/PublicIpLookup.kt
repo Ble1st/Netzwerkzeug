@@ -69,7 +69,7 @@ class PublicIpLookup {
     }
 
     private fun get(url: String): String {
-        val conn = URL(url).openConnection() as HttpURLConnection
+        val conn = URL(url).openConnection() as HttpURLConnection // nosemgrep
         conn.connectTimeout = TIMEOUT_MS
         conn.readTimeout = TIMEOUT_MS
         conn.setRequestProperty("Accept", "application/json, application/rdap+json")

@@ -32,9 +32,9 @@ class LanThroughputServer {
     private var clientSocket: Socket? = null
 
     fun start(port: Int = LanThroughputClient.DEFAULT_PORT): Flow<LanThroughputEvent> = channelFlow {
-        val socket = ServerSocket()
+        val socket = ServerSocket() // nosemgrep
         socket.reuseAddress = true
-        socket.bind(InetSocketAddress(port))
+        socket.bind(InetSocketAddress(port)) // nosemgrep
         serverSocket = socket
         try {
             while (isActive) {

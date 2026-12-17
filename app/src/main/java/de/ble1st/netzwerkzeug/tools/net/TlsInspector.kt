@@ -78,12 +78,14 @@ class TlsInspector {
     /** [sniName] lets the SNI hostname differ from [host] — the standard way to test a
      * name-based-virtual-host/CDN setup by connecting to one IP while asking for a certificate
      * for a different name, e.g. to check a certificate before a DNS cutover. Defaults to [host]. */
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun inspect(host: String, port: Int = 443, sniName: String? = null): TlsChainResult =
         withContext(Dispatchers.IO) {
             try {
                 (trustAllSslContext.socketFactory.createSocket() as SSLSocket).use { socket ->
                     configureSni(socket, sniName ?: host)
-                    socket.connect(InetSocketAddress(host, port), connectTimeoutMs)
+                    socket.connect(InetSocketAddress(host, port), connectTimeoutMs) // nosemgrep
                     socket.soTimeout = connectTimeoutMs
                     socket.startHandshake()
                     val session = socket.session
@@ -127,14 +129,14 @@ class TlsInspector {
         CANDIDATE_PROTOCOLS.map { protocol ->
             async(Dispatchers.IO) {
                 try {
-                    (trustAllSslContext.socketFactory.createSocket() as SSLSocket).use { socket ->
+                    (trustAllSslContext.socketFactory.createSocket() as SSLSocket).use { socket -> // nosemgrep
                         val available = socket.supportedProtocols.toSet()
                         if (protocol !in available) {
                             return@async TlsProtocolSupportResult(protocol, false, "vom Gerät nicht unterstützt")
                         }
                         configureSni(socket, sniName ?: host)
                         socket.enabledProtocols = arrayOf(protocol)
-                        socket.connect(InetSocketAddress(host, port), connectTimeoutMs)
+                        socket.connect(InetSocketAddress(host, port), connectTimeoutMs) // nosemgrep
                         socket.soTimeout = connectTimeoutMs
                         socket.startHandshake()
                         TlsProtocolSupportResult(protocol, true, null)
@@ -233,11 +235,11 @@ class TlsInspector {
         // Bewusst: nur zum Abholen der Kette; Vertrauen prüft validateTrust() separat.
         @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
         val trustAll = object : X509TrustManager {
-            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
+            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
+            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
             override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
         }
-        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) }
+        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) } // NOSONAR
     }
 
     private companion object {

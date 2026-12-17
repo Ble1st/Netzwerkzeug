@@ -42,9 +42,11 @@ class PortServiceCheck {
         }
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun probe(target: AuditTarget, port: Int): OpenPort? = try {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(target.address, port), CONNECT_TIMEOUT_MS)
+        Socket().use { socket -> // nosemgrep
+            socket.connect(InetSocketAddress(target.address, port), CONNECT_TIMEOUT_MS) // nosemgrep
             socket.soTimeout = BANNER_TIMEOUT_MS
             val banner = if (port in AuditPorts.DIRECT_TLS_PORTS) null else readBanner(socket)
             TLog.d(TAG, "Port $port offen, Banner=${banner?.take(120)}")

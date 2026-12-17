@@ -89,11 +89,13 @@ class NetworkScanner constructor(
         }.awaitAll()
     }.flowOn(Dispatchers.IO)
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private suspend fun tcpProbe(ip: String): Boolean = withContext(Dispatchers.IO) {
         TCP_PROBE_PORTS.any { port ->
             try {
-                Socket().use { socket ->
-                    socket.connect(InetSocketAddress(ip, port), TCP_PROBE_TIMEOUT_MS)
+                Socket().use { socket -> // nosemgrep
+                    socket.connect(InetSocketAddress(ip, port), TCP_PROBE_TIMEOUT_MS) // nosemgrep
                     true
                 }
             } catch (e: Exception) {

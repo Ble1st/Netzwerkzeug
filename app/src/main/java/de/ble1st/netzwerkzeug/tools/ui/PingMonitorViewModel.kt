@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 data class PingMonitorUiState(
-    val host: String = "8.8.8.8",
+    val host: String = "8.8.8.8", // NOSONAR
     val isRunning: Boolean = false,
     val samples: List<PingSample> = emptyList(),
     val sentCount: Int = 0,

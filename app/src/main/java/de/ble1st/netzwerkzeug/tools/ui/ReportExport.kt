@@ -64,6 +64,8 @@ internal fun domainCheckReportLines(report: DomainReport?): List<String> {
 
 /** PDF-Knopf für die Top-Bar jedes Werkzeugs; [lines] wird erst beim Tippen gebaut. */
 @Composable
+// Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+@Suppress("TooGenericExceptionCaught")
 fun ReportPdfAction(title: String, enabled: Boolean, lines: () -> List<String>) {
     val context = LocalContext.current
     val exporter = remember { ReportPdfExporter() }

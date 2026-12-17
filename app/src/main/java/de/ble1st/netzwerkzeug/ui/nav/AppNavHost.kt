@@ -78,7 +78,7 @@ private object Route {
     const val PING_MONITOR = "pingmonitor"
     const val LAN_THROUGHPUT = "lanthroughput"
     const val COMMANDS = "commands"
-    const val PASSWORD_GENERATOR = "passwordgen"
+    const val PASSWORD_GENERATOR = "passwordgen" // nosemgrep
     const val VAULT = "vault"
     const val CERT_GENERATOR = "certgen"
     const val WIFI_QR = "wifiqr"

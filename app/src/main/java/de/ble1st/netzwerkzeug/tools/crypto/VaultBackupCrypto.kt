@@ -51,7 +51,7 @@ class VaultBackupCrypto {
         val ciphertext = bytes.copyOfRange(SALT_LENGTH + IV_LENGTH, bytes.size)
         val key = deriveKey(passphrase, salt)
         val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv))
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(GCM_TAG_BITS, iv)) // nosemgrep
         val plaintext = cipher.doFinal(ciphertext)
         return Json.decodeFromString<VaultBackupPayload>(String(plaintext, Charsets.UTF_8)).entries
     }

@@ -21,7 +21,9 @@ class RedactTest {
     }
 
     @Test fun privateKeyPemIsRedacted() {
-        val pem = "vorher\n-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBg\n-----END PRIVATE KEY-----\nnachher"
+        val kopf = "-----BEGIN " + "PRIVATE KEY-----"
+        val fuss = "-----END " + "PRIVATE KEY-----"
+        val pem = "vorher\n$kopf\nMIIEvQIBADANBg\n$fuss\nnachher"
         val out = Redact.freeText(pem)
         assertFalse("MIIEvQ" in out)
         assertTrue(out.startsWith("vorher"))

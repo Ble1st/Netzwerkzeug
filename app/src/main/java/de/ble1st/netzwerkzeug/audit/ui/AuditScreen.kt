@@ -195,7 +195,7 @@ private fun InputSection(
             value = state.target,
             onValueChange = onTarget,
             label = { Text(stringResource(R.string.audit_target)) },
-            placeholder = { Text("192.168.1.10 / nas.fritz.box") },
+            placeholder = { Text("192.168.1.10 / nas.fritz.box") }, // NOSONAR
             singleLine = true,
             enabled = !state.running,
             modifier = Modifier.fillMaxWidth(),
