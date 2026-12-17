@@ -6,6 +6,12 @@
     <string name="action_cancel">Abbrechen</string>
     <string name="action_more">Mehr</string>
 
+    <!-- Einstellungen -->
+    <string name="settings_title">Einstellungen</string>
+    <string name="lizenzen_title">Lizenzen</string>
+    <string name="lizenzen_eigene">Lizenz</string>
+    <string name="lizenzen_drittanbieter">Drittanbieter-Hinweise</string>
+
     <!-- Startseite -->
     <string name="home_category_devices">Geräte &amp; Sicherheit</string>
     <string name="home_category_documents">Dokumente</string>
