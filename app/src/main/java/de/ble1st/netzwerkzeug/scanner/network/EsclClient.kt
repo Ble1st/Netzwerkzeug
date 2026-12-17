@@ -418,8 +418,10 @@ class EsclClient {
         // Bewusst: eSCL-Drucker im LAN haben selbstsignierte Zertifikate (siehe KDoc oben).
         @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
         val trustAll = object : X509TrustManager {
-            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
-            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
+            // Bewusst: selbstsignierte eSCL-Drucker im LAN; das Vertrauen ist auf diesen einen
+            // Kontext beschraenkt, der Rest der App prueft normal (siehe KDoc oben).
+            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
+            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
             override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
         }
         // Bewusst: eSCL-Drucker im LAN koennen nur alte TLS-Versionen aushandeln (siehe KDoc oben);
