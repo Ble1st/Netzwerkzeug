@@ -50,10 +50,14 @@ import de.ble1st.netzwerkzeug.tools.ui.WhoisScreen
 import de.ble1st.netzwerkzeug.tools.ui.WifiInfoScreen
 import de.ble1st.netzwerkzeug.tools.ui.WifiQrScreen
 import de.ble1st.netzwerkzeug.ui.logs.LogsScreen
+import de.ble1st.netzwerkzeug.ui.settings.LizenzScreen
+import de.ble1st.netzwerkzeug.ui.settings.SettingsScreen
 
 private object Route {
     const val HOME = "home"
     const val LOGS = "logs"
+    const val SETTINGS = "settings"
+    const val LIZENZEN = "lizenzen"
     const val PING = "ping"
     const val PORT_SCAN = "portscan"
     const val DNS = "dns"
@@ -115,6 +119,7 @@ fun AppNavHost(
         composable(Route.HOME) {
             HomeScreen(
                 onOpenLogs = go(Route.LOGS),
+                onOpenSettings = go(Route.SETTINGS),
                 onOpenAudit = go(Route.audit()),
                 onOpenDocumentScanner = go(Route.SCANNER_HOME),
                 onOpenPing = go(Route.PING),
@@ -145,6 +150,8 @@ fun AppNavHost(
             )
         }
         composable(Route.LOGS) { LogsScreen(onBack = back) }
+        composable(Route.SETTINGS) { SettingsScreen(onBack = back, onOpenLizenzen = go(Route.LIZENZEN)) }
+        composable(Route.LIZENZEN) { LizenzScreen(onBack = back) }
         composable(Route.PING) { PingScreen(onBack = back) }
         composable(Route.PORT_SCAN) { PortScanScreen(onBack = back) }
         composable(Route.DNS) { DnsLookupScreen(onBack = back) }

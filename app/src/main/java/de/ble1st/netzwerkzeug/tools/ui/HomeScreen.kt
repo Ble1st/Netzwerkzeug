@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.Router
 import androidx.compose.material.icons.filled.School
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsEthernet
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Speed
@@ -84,6 +85,7 @@ private data class FisiCategory(
 @Composable
 fun HomeScreen(
     onOpenLogs: () -> Unit,
+    onOpenSettings: () -> Unit,
     onOpenAudit: () -> Unit,
     onOpenDocumentScanner: () -> Unit,
     onOpenPing: () -> Unit,
@@ -320,6 +322,9 @@ fun HomeScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.app_name)) },
                 actions = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings_title))
+                    }
                     IconButton(onClick = onOpenLogs) {
                         Icon(Icons.AutoMirrored.Filled.ReceiptLong, contentDescription = stringResource(R.string.logs_title))
                     }
