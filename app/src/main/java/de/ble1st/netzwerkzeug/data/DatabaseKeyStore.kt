@@ -105,7 +105,9 @@ class DatabaseKeyStore(context: Context) {
         val combined = Base64.decode(encoded, Base64.NO_WRAP)
         require(combined.size > IV_BYTES) { "Chiffrat zu kurz" }
         val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), GCMParameterSpec(GCM_TAG_BITS, combined, 0, IV_BYTES)) // nosemgrep
+        // IV kommt aus dem Chiffrat selbst (siehe encrypt), nicht aus einer Konstante.
+        val gcmSpec = GCMParameterSpec(GCM_TAG_BITS, combined, 0, IV_BYTES) // nosemgrep
+        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), gcmSpec)
         return cipher.doFinal(combined, IV_BYTES, combined.size - IV_BYTES)
     }
 
