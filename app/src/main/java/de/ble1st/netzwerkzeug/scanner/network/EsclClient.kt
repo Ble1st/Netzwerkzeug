@@ -422,7 +422,10 @@ class EsclClient {
             override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit
             override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
         }
-        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) }
+        // Bewusst: eSCL-Drucker im LAN koennen nur alte TLS-Versionen aushandeln (siehe KDoc oben);
+        // das Vertrauen ist auf diesen Kontext beschraenkt.
+        // nosemgrep: kotlin_crypto_rule-WeakTLSProtocolVersion
+        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) } // NOSONAR
     }
 
     private fun openConnection(

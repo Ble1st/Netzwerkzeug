@@ -239,6 +239,10 @@ class TlsInspector {
             override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
             override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
         }
+        // Bewusst: TLS als Familienname, damit auch die alten Versionen aus CANDIDATE_PROTOCOLS
+        // ausgehandelt werden koennen (das ist der Zweck des Pruefers); das Vertrauen der Kette
+        // bewertet validateTrust() separat.
+        // nosemgrep: kotlin_crypto_rule-WeakTLSProtocolVersion
         SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) } // NOSONAR
     }
 
