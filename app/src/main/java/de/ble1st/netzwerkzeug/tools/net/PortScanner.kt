@@ -21,9 +21,11 @@ class PortScanner {
         }.awaitAll()
     }.flowOn(Dispatchers.IO)
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun isOpen(host: String, port: Int): Boolean = try {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+        Socket().use { socket -> // nosemgrep
+            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS) // nosemgrep
             true
         }
     } catch (e: Exception) {

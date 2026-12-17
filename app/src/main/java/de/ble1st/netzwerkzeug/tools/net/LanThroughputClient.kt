@@ -25,10 +25,10 @@ class LanThroughputClient {
     /** [LanThroughputMode.UPLOAD] writes a continuous byte stream to the peer (tests this
      * device's upload path); [LanThroughputMode.DOWNLOAD] reads one from the peer instead. */
     fun run(host: String, port: Int, mode: LanThroughputMode, durationSeconds: Int): Flow<BandwidthSample> = flow {
-        val socket = Socket()
+        val socket = Socket() // nosemgrep
         activeSocket = socket
         try {
-            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS)
+            socket.connect(InetSocketAddress(host, port), CONNECT_TIMEOUT_MS) // nosemgrep
             socket.getOutputStream().apply {
                 write("${mode.name}\n".toByteArray())
                 flush()

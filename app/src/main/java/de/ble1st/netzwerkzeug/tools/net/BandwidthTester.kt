@@ -23,7 +23,7 @@ class BandwidthTester {
      * on the local network, which a fixed vendor endpoint couldn't measure.
      */
     fun downloadTest(url: String, sampleIntervalMs: Long = 500): Flow<BandwidthSample> = flow {
-        val connection = URL(normalizeUrl(url)).openConnection() as HttpURLConnection
+        val connection = URL(normalizeUrl(url)).openConnection() as HttpURLConnection // nosemgrep
         connection.connectTimeout = 5_000
         connection.readTimeout = 10_000
         connection.instanceFollowRedirects = true

@@ -7,6 +7,7 @@ import android.security.keystore.KeyProperties
 import android.util.Base64
 import de.ble1st.netzwerkzeug.log.TLog
 import java.io.File
+import java.security.GeneralSecurityException
 import java.security.KeyStore
 import java.security.SecureRandom
 import javax.crypto.Cipher
@@ -49,8 +50,14 @@ class DatabaseKeyStore(context: Context) {
         val encoded = prefs.getString(KEY_PASSPHRASE_ENCRYPTED, null) ?: return null
         return try {
             decrypt(encoded)
-        } catch (e: Exception) {
+        } catch (e: GeneralSecurityException) {
             TLog.e(TAG, "Gespeicherte Passphrase nicht entschlüsselbar (${e.javaClass.simpleName})", e)
+            null
+        } catch (e: IllegalStateException) {
+            TLog.e(TAG, "Keystore-Schlüssel nicht nutzbar (${e.javaClass.simpleName})", e)
+            null
+        } catch (e: IllegalArgumentException) {
+            TLog.e(TAG, "Gespeicherte Passphrase ist beschädigt (${e.javaClass.simpleName})", e)
             null
         }
     }
@@ -98,7 +105,9 @@ class DatabaseKeyStore(context: Context) {
         val combined = Base64.decode(encoded, Base64.NO_WRAP)
         require(combined.size > IV_BYTES) { "Chiffrat zu kurz" }
         val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), GCMParameterSpec(GCM_TAG_BITS, combined, 0, IV_BYTES))
+        // IV kommt aus dem Chiffrat selbst (siehe encrypt), nicht aus einer Konstante.
+        val gcmSpec = GCMParameterSpec(GCM_TAG_BITS, combined, 0, IV_BYTES) // nosemgrep
+        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), gcmSpec)
         return cipher.doFinal(combined, IV_BYTES, combined.size - IV_BYTES)
     }
 

@@ -4,7 +4,7 @@ Anleitung für Claude Code in diesem Repository.
 
 ## Projekt
 
-Netzwerkzeug ist eine FOSS-Werkzeugkiste für Fachinformatiker Systemintegration: Netzwerk-Diagnose, Geräte-Scan im LAN (Vernet-Vorbild), ein schmaler Server-Sicherheits-Check (nur Ports & TLS), IT-Rechner, Vault und Zertifikate sowie ein Dokumentenscanner (Kamera und eSCL-Drucker). Das Projekt ist ein eigenständiges Gradle-Projekt der App-Suite. Umsetzungsplan und Stand stehen in **`PLAN.md`**, die Gerätetests in **`TESTKARTEN.md`**. Der Code stammt aus `../referenzen alte projekte/Connectias` (`:fisi`, `:scanner`), ohne DVD und USB.
+Netzwerkzeug ist eine FOSS-Werkzeugkiste für Fachinformatiker Systemintegration: Netzwerk-Diagnose, Geräte-Scan im LAN (Vernet-Vorbild), ein schmaler Server-Sicherheits-Check (nur Ports & TLS), IT-Rechner, Vault und Zertifikate sowie ein Dokumentenscanner (Kamera und eSCL-Drucker). Das Projekt ist ein eigenständiges Gradle-Projekt der App-Suite. Umsetzungsplan und Stand stehen in [PLAN.md](PLAN.md), die Gerätetests in [TESTKARTEN.md](TESTKARTEN.md). Der Code stammt aus `../referenzen alte projekte/Connectias` (`:fisi`, `:scanner`), ohne DVD und USB.
 
 ## Arbeitsregeln
 

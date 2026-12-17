@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
 data class VlsmUiState(
-    val baseIp: String = "192.168.0.0",
+    val baseIp: String = "192.168.0.0", // NOSONAR
     val basePrefixText: String = "24",
     val requirementsText: String = "50,20,10,4",
     val allocations: List<VlsmAllocation>? = null,

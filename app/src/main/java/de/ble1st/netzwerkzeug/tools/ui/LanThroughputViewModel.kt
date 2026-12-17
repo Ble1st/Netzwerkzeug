@@ -67,6 +67,8 @@ class LanThroughputViewModel constructor(
         _uiState.update { it.copy(durationSeconds = duration) }
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun start() {
         val state = _uiState.value
         if (state.isRunning) return

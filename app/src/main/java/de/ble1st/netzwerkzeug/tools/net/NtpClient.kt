@@ -23,6 +23,8 @@ class NtpClient {
     // NTP timestamps are seconds since 1900-01-01; Unix time is seconds since 1970-01-01.
     private val ntpEpochOffsetSeconds = 2_208_988_800L
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun query(server: String, port: Int = 123, timeoutMs: Int = 5_000): NtpResult? =
         withContext(Dispatchers.IO) {
             try {

@@ -78,6 +78,8 @@ class LogWriter(private val dir: File, private val sessionId: String) {
         }
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun loop() {
         while (true) {
             val entry = queue.poll(1, TimeUnit.SECONDS) ?: continue

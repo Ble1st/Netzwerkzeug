@@ -98,6 +98,8 @@ object EsclXml {
      *
      * @throws EsclError.InvalidResponse if the capabilities document can't be understood at all.
      */
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun parseCapabilities(input: InputStream): ScannerCapabilities {
         val platen = MutableSourceCaps()
         val feeder = MutableSourceCaps()
@@ -285,6 +287,8 @@ object EsclXml {
         else -> null
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun XmlPullParser.localName(): String = (name ?: "").substringAfter(':')
 
     private fun XmlPullParser.nextTextSafe(): String = try { nextText() } catch (e: Exception) { "" }

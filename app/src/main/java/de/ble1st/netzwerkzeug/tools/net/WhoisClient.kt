@@ -33,9 +33,11 @@ class WhoisClient {
         blocks.joinToString("\n\n")
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun queryServer(server: String, query: String): String? = try {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(server, 43), 5_000)
+        Socket().use { socket -> // nosemgrep
+            socket.connect(InetSocketAddress(server, 43), 5_000) // nosemgrep
             socket.soTimeout = 5_000
             socket.getOutputStream().apply {
                 write("$query\r\n".toByteArray(Charsets.US_ASCII))

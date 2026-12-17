@@ -47,6 +47,8 @@ class MtuDiscovery constructor(
         emit(MtuDiscoveryEvent.Result(best?.plus(overheadBytes)))
     }.flowOn(Dispatchers.IO)
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     private fun probe(host: String, payloadSize: Int): Boolean = try {
         val process = ProcessBuilder(
             "/system/bin/ping",

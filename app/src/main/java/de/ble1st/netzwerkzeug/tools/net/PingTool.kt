@@ -45,6 +45,8 @@ class PingTool {
      * 2 = usage/resolution error) — the output is only parsed for the round-trip time, not to
      * determine reachability. Not `suspend`+`flowOn` since callers (e.g. a bounded-parallelism
      * sweep) already run this off the main thread. */
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun checkHost(host: String, timeoutSeconds: Int = 1): HostCheckResult = try {
         val process = ProcessBuilder(
             "/system/bin/ping",

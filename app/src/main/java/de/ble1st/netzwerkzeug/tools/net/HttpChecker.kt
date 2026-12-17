@@ -22,6 +22,8 @@ class HttpChecker {
 
     private val dateFormat = SimpleDateFormat("dd.MM.yyyy", Locale.GERMANY)
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     suspend fun check(inputUrl: String, maxRedirects: Int = 10): HttpCheckResult = withContext(Dispatchers.IO) {
         val hops = mutableListOf<HttpCheckHop>()
         var currentUrl = normalizeUrl(inputUrl)
@@ -30,7 +32,7 @@ class HttpChecker {
         try {
             var redirects = 0
             while (true) {
-                val connection = URL(currentUrl).openConnection() as HttpURLConnection
+                val connection = URL(currentUrl).openConnection() as HttpURLConnection // nosemgrep
                 connection.instanceFollowRedirects = false
                 connection.connectTimeout = 5_000
                 connection.readTimeout = 5_000

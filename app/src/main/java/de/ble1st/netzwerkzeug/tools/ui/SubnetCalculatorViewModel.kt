@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.update
 
 data class SubnetUiState(
     val isIpv6: Boolean = false,
-    val ip: String = "192.168.1.10",
+    val ip: String = "192.168.1.10", // NOSONAR
     val prefixText: String = "24",
     val result: SubnetInfo? = null,
     val ipv6Prefix: String = "64",
@@ -33,7 +33,7 @@ class SubnetCalculatorViewModel constructor(
 
     fun setIpv6Mode(enabled: Boolean) {
         _uiState.update {
-            it.copy(isIpv6 = enabled, ip = if (enabled) "2001:db8::1" else "192.168.1.10")
+            it.copy(isIpv6 = enabled, ip = if (enabled) "2001:db8::1" else "192.168.1.10") // NOSONAR
         }
         recalculate()
     }

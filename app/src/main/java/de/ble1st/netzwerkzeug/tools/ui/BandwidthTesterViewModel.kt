@@ -42,6 +42,8 @@ class BandwidthTesterViewModel constructor(
         _uiState.update { it.copy(url = url) }
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     fun start() {
         val url = _uiState.value.url.trim()
         if (url.isEmpty() || _uiState.value.isRunning) return

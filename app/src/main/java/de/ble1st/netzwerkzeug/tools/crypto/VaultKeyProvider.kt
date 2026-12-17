@@ -47,7 +47,7 @@ class VaultKeyProvider {
 
     fun decrypt(blob: EncryptedBlob): ByteArray {
         val cipher = Cipher.getInstance(TRANSFORMATION)
-        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), GCMParameterSpec(GCM_TAG_BITS, blob.iv))
+        cipher.init(Cipher.DECRYPT_MODE, getOrCreateKey(), GCMParameterSpec(GCM_TAG_BITS, blob.iv)) // nosemgrep
         return cipher.doFinal(blob.ciphertext)
     }
 

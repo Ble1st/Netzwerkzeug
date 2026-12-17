@@ -46,6 +46,8 @@ class ScanPrintDocumentAdapter(
         callback.onLayoutFinished(info, oldAttributes != newAttributes)
     }
 
+    // Absicht: ein Fehler aus Netzwerk-Stack oder Geraet darf das Werkzeug nie abbrechen.
+    @Suppress("TooGenericExceptionCaught")
     override fun onWrite(
         pages: Array<out PageRange>?,
         destination: ParcelFileDescriptor,
