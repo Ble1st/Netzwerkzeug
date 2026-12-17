@@ -30,3 +30,4 @@ Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ 
 | 7.3 | Druckerscan → Scanner suchen | HP-MFP wird gefunden und aufgelöst | `eSCL-Gerät aufgelöst: … → <ip>:<port>` |
 | 7.4 | Passwort-Generator: Länge mit dem Slider ändern | Länge springt in ganzen Schritten 8–64, das Passwort passt sich an | – |
 | 7.5 | Scanner: Dokument mit 1 bzw. 3 Seiten | „1 Seite“ bzw. „3 Seiten“ (Plural korrekt) | – |
+| 8.1 | Startseite → Einstellungen (Zahnrad-Symbol) → „Lizenzen“ | Bildschirm zeigt unter „Lizenz“ den Apache-2.0-Text und darunter die Drittanbieter-Hinweise; Text lässt sich markieren und kopieren; Zurück kehrt zu den Einstellungen zurück | – |
