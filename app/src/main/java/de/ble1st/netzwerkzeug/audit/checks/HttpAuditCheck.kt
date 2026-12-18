@@ -7,9 +7,15 @@ import de.ble1st.netzwerkzeug.audit.Severity
 import de.ble1st.netzwerkzeug.log.TLog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import android.annotation.SuppressLint
 import java.net.HttpURLConnection
 import java.net.URL
+import java.security.SecureRandom
+import java.security.cert.X509Certificate
 import javax.net.ssl.HttpsURLConnection
+import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLSocketFactory
+import javax.net.ssl.X509TrustManager
 
 /**
  * Bewertet die Weboberfläche eines Ziels: ein einziger HEAD-/GET-Request je Web-Port, keine
@@ -36,8 +42,9 @@ class HttpAuditCheck {
                 if (this is HttpsURLConnection) {
                     // Bewusst ohne Zertifikatsprüfung: die Bewertung der Kette macht
                     // [TlsAuditCheck], hier geht es nur um Header und Antwortverhalten.
-                    sslSocketFactory = permissiveSocketFactory()
-                    hostnameVerifier = { _, _ -> true }
+                    sslSocketFactory = permissiveSocketFactory
+                    // Bewusst: Header-Prüfung; der Hostname wird von TlsAuditCheck bewertet.
+                    hostnameVerifier = { _, _ -> true } // NOSONAR
                 }
             }
         } catch (e: Exception) {
@@ -139,14 +146,23 @@ class HttpAuditCheck {
         findings
     }
 
-    private fun permissiveSocketFactory(): javax.net.ssl.SSLSocketFactory {
-        val context = javax.net.ssl.SSLContext.getInstance("TLS")
-        context.init(null, arrayOf(object : javax.net.ssl.X509TrustManager {
-            override fun checkClientTrusted(chain: Array<out java.security.cert.X509Certificate>?, authType: String?) = Unit
-            override fun checkServerTrusted(chain: Array<out java.security.cert.X509Certificate>?, authType: String?) = Unit
-            override fun getAcceptedIssuers(): Array<java.security.cert.X509Certificate> = emptyArray()
-        }), java.security.SecureRandom())
-        return context.socketFactory
+    /**
+     * Bewusst ohne Zertifikatsprüfung: hier werden nur Status, Header und Cookies gelesen. Die
+     * Bewertung der Kette, des Hostnamens und der Protokollversion macht [TlsAuditCheck] auf
+     * demselben Port – mit vollständiger Prüfung. Ein ungültiges Zertifikat darf den HTTP-Befund
+     * nicht verhindern, sonst bliebe die Weboberfläche ungeprüft.
+     */
+    private val permissiveSocketFactory: SSLSocketFactory by lazy {
+        @SuppressLint("CustomX509TrustManager", "TrustAllX509TrustManager")
+        val trustAll = object : X509TrustManager {
+            // Bewusst: nur lesende Header-Prüfung, Zertifikate bewertet TlsAuditCheck.
+            override fun checkClientTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
+            override fun checkServerTrusted(chain: Array<out X509Certificate>?, authType: String?) = Unit // NOSONAR
+            override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
+        }
+        // Bewusst: der Kontext gilt nur für diese eine Prüfverbindung (siehe KDoc oben).
+        // nosemgrep: kotlin_crypto_rule-WeakTLSProtocolVersion
+        SSLContext.getInstance("TLS").apply { init(null, arrayOf(trustAll), SecureRandom()) }.socketFactory // NOSONAR
     }
 
     private companion object {
