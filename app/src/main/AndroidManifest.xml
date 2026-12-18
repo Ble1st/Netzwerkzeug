@@ -13,6 +13,10 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <!-- mDNS (Hostnamen im Geräte-Scan, eSCL-Scanner-Suche) braucht einen MulticastLock. -->
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <!-- Lokaler Netzwerkzugriff: ab Android 17 (API 37) bei targetSdk 37 Pflicht. Ohne die
+         Runtime-Permission blockt das OS alle LAN-Zugriffe – der Geräte-Scan fände dann nichts,
+         nicht einmal das Gateway. Wird im Netzwerk-Scanner zur Laufzeit angefordert. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
 
     <!-- Dokumentenscanner -->
     <uses-permission android:name="android.permission.CAMERA" />

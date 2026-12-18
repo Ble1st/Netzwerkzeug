@@ -260,6 +260,8 @@
     <string name="fisi_scanner_scanning">Scanne…</string>
     <string name="fisi_scanner_view_list">Listenansicht</string>
     <string name="fisi_scanner_view_diagram">Topologie-Diagramm</string>
+    <string name="fisi_scanner_permission_rationale">Ab Android 17 verlangt das System für die Geräte-Suche im lokalen Netz die Freigabe „Lokales Netzwerk“. Ohne sie blockt Android alle Zugriffe ins LAN – der Scan findet dann keine Geräte.</string>
+    <string name="fisi_scanner_permission_action">Zugriff erlauben</string>
 
     <string name="fisi_tool_ntp_title">NTP-Zeitcheck</string>
     <string name="fisi_tool_ntp_subtitle">Systemzeit gegen einen NTP-Server vergleichen</string>
