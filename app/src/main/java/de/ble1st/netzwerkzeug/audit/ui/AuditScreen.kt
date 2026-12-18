@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import de.ble1st.netzwerkzeug.R
 import de.ble1st.netzwerkzeug.audit.AuditCheck
+import de.ble1st.netzwerkzeug.audit.AuditPorts
 import de.ble1st.netzwerkzeug.audit.AuditReport
 import de.ble1st.netzwerkzeug.audit.AuditReportFormatter
 import de.ble1st.netzwerkzeug.audit.Finding
@@ -206,7 +207,7 @@ private fun InputSection(
                     selected = check in state.checks,
                     onClick = { onToggle(check) },
                     enabled = !state.running,
-                    label = { Text(check.label) },
+                    label = { Text(stringResource(check.labelRes)) },
                 )
             }
         }
@@ -217,7 +218,7 @@ private fun InputSection(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 RadioButton(selected = state.profile == profile, onClick = null, enabled = !state.running)
-                Text(profile.label, modifier = Modifier.padding(start = 8.dp))
+                Text(stringResource(profile.labelRes, AuditPorts.SERVER_PORTS.size), modifier = Modifier.padding(start = 8.dp))
             }
         }
         if (state.profile == PortProfile.CUSTOM) {
@@ -294,10 +295,20 @@ private fun ReportHeader(report: AuditReport) {
             GradeBadge(report.grade, big = true)
             Column(Modifier.padding(start = 16.dp)) {
                 Text(report.target, style = MaterialTheme.typography.titleMedium)
-                Text("${report.resolvedAddress ?: ""} · ${if (report.isPrivateTarget) "lokales Netz" else "öffentlich"}", style = MaterialTheme.typography.bodySmall)
-                Text("${report.score}/100 Punkte · ${report.openPorts.size} offene Ports · ${report.durationMs / 1000} s", style = MaterialTheme.typography.bodySmall)
-                val counts = Severity.entries.filter { it.penalty > 0 }.map { sev -> sev to report.findings.count { it.severity == sev } }.filter { it.second > 0 }
-                if (counts.isNotEmpty()) Text(counts.joinToString { "${it.second}× ${it.first.label}" }, style = MaterialTheme.typography.bodySmall)
+                val scope = stringResource(
+                    if (report.isPrivateTarget) R.string.audit_report_scope_private else R.string.audit_report_scope_public,
+                )
+                Text("${report.resolvedAddress ?: ""} · $scope", style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(R.string.audit_report_summary, report.score, report.openPorts.size, report.durationMs / 1000),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                val counts = Severity.entries.filter { it.penalty > 0 }
+                    .map { sev -> stringResource(sev.labelRes) to report.findings.count { it.severity == sev } }
+                    .filter { it.second > 0 }
+                if (counts.isNotEmpty()) {
+                    Text(counts.joinToString { "${it.second}× ${it.first}" }, style = MaterialTheme.typography.bodySmall)
+                }
             }
         }
     }
@@ -332,9 +343,9 @@ private fun FindingCard(finding: Finding) {
         Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Surface(color = color, shape = MaterialTheme.shapes.small) {
-                    Text(finding.severity.label, color = Color.White, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+                    Text(stringResource(finding.severity.labelRes), color = Color.White, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
                 }
-                Text(finding.check.label, style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 8.dp))
+                Text(stringResource(finding.check.labelRes), style = MaterialTheme.typography.labelSmall, modifier = Modifier.padding(start = 8.dp))
             }
             Text(finding.title, style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))
             Text(finding.detail, style = MaterialTheme.typography.bodySmall)

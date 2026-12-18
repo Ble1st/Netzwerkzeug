@@ -46,7 +46,7 @@
     <!-- Security check -->
     <string name="audit_title">Security check</string>
     <string name="audit_subtitle">Assess open ports and TLS of your own server – permission required</string>
-    <string name="audit_notice">Only check systems you own or have written permission for. Checking other people\'s systems without permission can be a criminal offence. The check only connects to ports and reads certificates – it does not attack anything.</string>
+    <string name="audit_notice">Only check systems you own or have written permission for. Checking other people\'s systems without permission can be a criminal offence. The check only connects to ports and reads banners, certificates, HTTP headers and DNS records – it does not attack anything, guess passwords or run exploits.</string>
     <string name="audit_target">Target (host or IP)</string>
     <string name="audit_port_profile">Port profile</string>
     <string name="audit_custom_ports">Ports</string>
@@ -61,6 +61,27 @@
     <string name="audit_auth_written">Written permission is available</string>
     <string name="audit_auth_from">Permission from (name/company)</string>
     <string name="audit_auth_confirm">I confirm that I may check this target. Target, basis and time are logged.</string>
+    <string name="audit_report_scope_private">local network</string>
+    <string name="audit_report_scope_public">public</string>
+    <string name="audit_report_summary">%1$d/100 points · %2$d open ports · %3$d s</string>
+    <string name="audit_severity_high">High</string>
+    <string name="audit_severity_medium">Medium</string>
+    <string name="audit_severity_low">Low</string>
+    <string name="audit_severity_info">Info</string>
+    <string name="audit_severity_ok">OK</string>
+    <string name="audit_check_ports">Ports &amp; services</string>
+    <string name="audit_check_ports_description">TCP connect to the profile ports, service banners (read only), classed by LAN/Internet</string>
+    <string name="audit_check_tls">TLS</string>
+    <string name="audit_check_tls_description">Protocol versions, certificate and negotiated cipher on TLS ports</string>
+    <string name="audit_check_http">HTTP headers</string>
+    <string name="audit_check_http_description">One request per web port: HTTPS, security headers, cookie flags, server version</string>
+    <string name="audit_check_ssh">SSH</string>
+    <string name="audit_check_ssh_description">Reads only the SSH identification: protocol version and disclosed software version, no login</string>
+    <string name="audit_check_dns">DNS</string>
+    <string name="audit_check_dns_description">Queries MX, SPF, DMARC and CAA of the domain</string>
+    <string name="audit_profile_server">Typical server ports (%1$d)</string>
+    <string name="audit_profile_web">Web only (80, 443, 8080, 8443)</string>
+    <string name="audit_profile_custom">Custom list</string>
 
     <!-- Log -->
     <string name="logs_title">Log</string>

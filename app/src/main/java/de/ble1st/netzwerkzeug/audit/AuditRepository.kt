@@ -74,14 +74,14 @@ object AuditReportFormatter {
         add("Ziel: ${report.target}${report.resolvedAddress?.let { " ($it)" } ?: ""} – ${if (report.isPrivateTarget) "lokales Netz" else "öffentlich"}")
         add("Zeitpunkt: ${fmt.format(java.util.Date(report.startedAtMillis))}, Dauer ${report.durationMs / 1000} s")
         add("Erlaubnis: ${report.authorization.basis} (bestätigt ${fmt.format(java.util.Date(report.authorization.confirmedAtMillis))})")
-        add("Prüfbereiche: ${report.checks.joinToString { it.label }}")
+        add("Prüfbereiche: ${report.checks.joinToString { it.name }}")
         add("Ergebnis: Note ${report.grade}, ${report.score}/100 Punkte")
         add("")
         add("Offene Ports: ${report.openPorts.ifEmpty { null }?.joinToString { "${it.port}/${it.service}" } ?: "keine"}")
         report.openPorts.filter { it.banner != null }.forEach { add("  Banner ${it.port}: ${it.banner}") }
         add("")
         report.findings.forEach { f ->
-            add("[${f.severity.label}] ${f.check.label}: ${f.title}")
+            add("[${f.severity.name}] ${f.check.name}: ${f.title}")
             add("  ${f.detail}")
             f.recommendation?.let { add("  Empfehlung: $it") }
         }

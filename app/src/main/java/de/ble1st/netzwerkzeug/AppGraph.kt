@@ -4,7 +4,10 @@ import android.annotation.SuppressLint
 import android.content.Context
 import de.ble1st.netzwerkzeug.audit.AuditEngine
 import de.ble1st.netzwerkzeug.audit.AuditRepository
+import de.ble1st.netzwerkzeug.audit.checks.DnsAuditCheck
+import de.ble1st.netzwerkzeug.audit.checks.HttpAuditCheck
 import de.ble1st.netzwerkzeug.audit.checks.PortServiceCheck
+import de.ble1st.netzwerkzeug.audit.checks.SshAuditCheck
 import de.ble1st.netzwerkzeug.audit.checks.TlsAuditCheck
 import de.ble1st.netzwerkzeug.data.AppDatabase
 import de.ble1st.netzwerkzeug.devices.PublicIpLookup
@@ -99,7 +102,15 @@ class AppGraph private constructor(val context: Context) {
     val publicIpLookup by lazy { PublicIpLookup() }
 
     // --- Sicherheits-Check (Ports & TLS) ---
-    val auditEngine by lazy { AuditEngine(PortServiceCheck(), TlsAuditCheck(tlsInspector)) }
+    val auditEngine by lazy {
+        AuditEngine(
+            PortServiceCheck(),
+            TlsAuditCheck(tlsInspector),
+            HttpAuditCheck(),
+            SshAuditCheck(),
+            DnsAuditCheck(dnsClient),
+        )
+    }
     val auditRepository by lazy { AuditRepository(database.auditDao()) }
 
     // --- Referenz ---

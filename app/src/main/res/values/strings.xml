@@ -46,7 +46,7 @@
     <!-- Sicherheits-Check -->
     <string name="audit_title">Sicherheits-Check</string>
     <string name="audit_subtitle">Offene Ports und TLS eines eigenen Servers bewerten – nur mit Erlaubnis</string>
-    <string name="audit_notice">Nur Systeme prüfen, die dir gehören oder für die du eine schriftliche Erlaubnis hast. Unerlaubtes Prüfen fremder Systeme kann strafbar sein (§§ 202a–c StGB). Der Check verbindet sich nur mit Ports und liest Zertifikate – er greift nichts an.</string>
+    <string name="audit_notice">Nur Systeme prüfen, die dir gehören oder für die du eine schriftliche Erlaubnis hast. Unerlaubtes Prüfen fremder Systeme kann strafbar sein (§§ 202a–c StGB). Der Check verbindet sich nur mit Ports, liest Banner, Zertifikate, HTTP-Header und DNS-Einträge – er greift nichts an, probiert keine Passwörter und führt keine Exploits aus.</string>
     <string name="audit_target">Ziel (Host oder IP)</string>
     <string name="audit_port_profile">Port-Profil</string>
     <string name="audit_custom_ports">Ports</string>
@@ -61,6 +61,27 @@
     <string name="audit_auth_written">Schriftliche Erlaubnis liegt vor</string>
     <string name="audit_auth_from">Erlaubnis von (Name/Firma)</string>
     <string name="audit_auth_confirm">Ich bestätige, dass ich dieses Ziel prüfen darf. Ziel, Grundlage und Zeitpunkt werden protokolliert.</string>
+    <string name="audit_report_scope_private">lokales Netz</string>
+    <string name="audit_report_scope_public">öffentlich</string>
+    <string name="audit_report_summary">%1$d/100 Punkte · %2$d offene Ports · %3$d s</string>
+    <string name="audit_severity_high">Hoch</string>
+    <string name="audit_severity_medium">Mittel</string>
+    <string name="audit_severity_low">Niedrig</string>
+    <string name="audit_severity_info">Info</string>
+    <string name="audit_severity_ok">OK</string>
+    <string name="audit_check_ports">Ports &amp; Dienste</string>
+    <string name="audit_check_ports_description">TCP-Connect auf die Profil-Ports, Dienst-Banner (nur lesen), Einordnung nach LAN/Internet</string>
+    <string name="audit_check_tls">TLS</string>
+    <string name="audit_check_tls_description">Protokollversionen, Zertifikat, ausgehandelte Cipher auf TLS-Ports</string>
+    <string name="audit_check_http">HTTP-Header</string>
+    <string name="audit_check_http_description">Ein Request je Web-Port: HTTPS, Sicherheits-Header, Cookie-Flags, Server-Version</string>
+    <string name="audit_check_ssh">SSH</string>
+    <string name="audit_check_ssh_description">Nur die SSH-Kennung lesen: Protokollversion und Preisgabe der Softwareversion, keine Anmeldung</string>
+    <string name="audit_check_dns">DNS</string>
+    <string name="audit_check_dns_description">MX, SPF, DMARC und CAA der Domain abfragen</string>
+    <string name="audit_profile_server">Typische Server-Ports (%1$d)</string>
+    <string name="audit_profile_web">Nur Web (80, 443, 8080, 8443)</string>
+    <string name="audit_profile_custom">Eigene Liste</string>
 
     <!-- Protokoll (aus Telefon übernommen) -->
     <string name="logs_title">Protokoll</string>
