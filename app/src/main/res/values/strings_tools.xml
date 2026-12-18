@@ -55,6 +55,11 @@
     <string name="fisi_vault_delete_confirm">Löschen</string>
     <string name="fisi_vault_edit_title">Eintrag bearbeiten</string>
     <string name="fisi_vault_edit_password_hint">Neues Passwort (leer lassen = unverändert)</string>
+    <string name="fisi_vault_url">URL / Host</string>
+    <string name="fisi_vault_category">Kategorie</string>
+    <string name="fisi_vault_expires_days">Ablauf in Tagen (leer = nie)</string>
+    <string name="fisi_vault_notes">Notizen</string>
+    <string name="fisi_vault_expired">abgelaufen</string>
     <string name="fisi_vault_backup_export">Sichern</string>
     <string name="fisi_vault_backup_import">Wiederherstellen</string>
     <string name="fisi_vault_backup_passphrase">Passphrase</string>
@@ -81,6 +86,24 @@
     <string name="fisi_certgen_ca_sign_toggle">Mit dieser CA signieren</string>
     <string name="fisi_certgen_ca_export">Root-CA exportieren</string>
     <string name="fisi_certgen_ca_delete">Root-CA löschen</string>
+    <string name="fisi_certgen_csr_title">Zertifikatsantrag (CSR)</string>
+    <string name="fisi_certgen_csr_hint">PKCS#10-Antrag für eine fremde CA erzeugen. Der Antrag enthält nur den öffentlichen Schlüssel; der private Schlüssel bleibt zum Herunterladen hier.</string>
+    <string name="fisi_certgen_csr_generate">Antrag erzeugen</string>
+    <string name="fisi_certgen_csr_share">Antrag teilen</string>
+    <string name="fisi_certgen_import_title">Vorhandenes Zertifikat importieren</string>
+    <string name="fisi_certgen_import_hint">PEM-Text einfügen (Zertifikat, optional mit Schlüssel) oder eine PKCS#12-Datei wählen. Nichts wird gespeichert.</string>
+    <string name="fisi_certgen_import_pem_label">PEM-Inhalt</string>
+    <string name="fisi_certgen_import_pem_action">PEM einlesen</string>
+    <string name="fisi_certgen_import_p12_action">PKCS#12-Datei …</string>
+    <string name="fisi_certgen_import_issuer">Ausgestellt von: %1$s</string>
+    <string name="fisi_certgen_import_validity">Gültig: %1$s – %2$s</string>
+    <string name="fisi_certgen_import_key">Schlüssel: %1$s, Signatur: %2$s</string>
+    <string name="fisi_certgen_import_san">Alternative Namen: %1$s</string>
+    <string name="fisi_certgen_import_sha256">SHA-256: %1$s</string>
+    <string name="fisi_certgen_status_title">Zurückziehung prüfen</string>
+    <string name="fisi_certgen_status_hint">Fragt OCSP (AIA-Eintrag) und sonst die CRL ab. Als Aussteller dient die eigene Root-CA, wenn eine angelegt ist.</string>
+    <string name="fisi_certgen_status_action">Status abfragen</string>
+    <string name="fisi_certgen_status_result">%1$s: %2$s</string>
 
     <string name="fisi_portscan_ports_label">Ports (z. B. 22,80,1000–1010)</string>
     <string name="fisi_portscan_open">offen</string>
@@ -159,7 +182,7 @@
     <string name="fisi_httpcheck_error">Fehler</string>
 
     <string name="fisi_tool_bandwidth_title">Bandbreitentest</string>
-    <string name="fisi_tool_bandwidth_subtitle_disabled">Vorübergehend deaktiviert (Provider-seitige Störungen bei Speedtest-Mustern)</string>
+    <string name="fisi_tool_bandwidth_subtitle">Download-Geschwindigkeit gegen eine große Datei messen</string>
     <string name="fisi_bandwidth_url_label">URL einer Datei (z. B. eigener Server)</string>
     <string name="fisi_bandwidth_current">Aktuell</string>
     <string name="fisi_bandwidth_average">Durchschnitt</string>
@@ -227,6 +250,8 @@
     <string name="fisi_tool_scanner_subtitle">Erreichbare Geräte im eigenen Subnetz finden</string>
     <string name="fisi_scanner_own_ip">Eigene IP</string>
     <string name="fisi_scanner_range">Bereich</string>
+    <string name="fisi_scanner_ipv6_linklocal">link-local</string>
+    <string name="fisi_scanner_ipv6_hint">Ein IPv6-Präfix lässt sich nicht durchsuchen (2^64 Adressen). IPv6-Ziele trägst du direkt ein, z. B. im Port-Scan, Ping, Traceroute, HTTP- oder Sicherheits-Check.</string>
     <string name="fisi_scanner_no_subnet">Kein aktives Netzwerk gefunden</string>
     <string name="fisi_scanner_too_large">Subnetz zu groß zum Scannen</string>
     <string name="fisi_scanner_found_count">Gefundene Geräte</string>

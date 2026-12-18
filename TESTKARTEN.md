@@ -1,6 +1,6 @@
 # Testkarten – Netzwerkzeug
 
-Stand 2026-09-28: Phasen 0–7 gebaut (Build, 53 Unit-Tests, Lint nur mit den AGP/Gradle-Hinweisen, keine Compiler-Warnungen). Noch **nichts auf dem Gerät getestet**.
+Stand 2026-12-18: Phasen 0–7 gebaut (Build, 53 Unit-Tests, Lint nur mit den AGP/Gradle-Hinweisen, keine Compiler-Warnungen). Noch **nichts auf dem Gerät getestet**.
 Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ die Testschritte im Log markieren.
 
 | # | Aktion | Erwartet | Log-Zeilen |
@@ -31,3 +31,16 @@ Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ 
 | 7.4 | Passwort-Generator: Länge mit dem Slider ändern | Länge springt in ganzen Schritten 8–64, das Passwort passt sich an | – |
 | 7.5 | Scanner: Dokument mit 1 bzw. 3 Seiten | „1 Seite“ bzw. „3 Seiten“ (Plural korrekt) | – |
 | 8.1 | Startseite → Einstellungen (Zahnrad-Symbol) → „Lizenzen“ | Bildschirm zeigt unter „Lizenz“ den Apache-2.0-Text und darunter die Drittanbieter-Hinweise; Text lässt sich markieren und kopieren; Zurück kehrt zu den Einstellungen zurück | – |
+| 9.1 | Einstellungen → Sprache „Englisch“, App neu öffnen | Oberfläche komplett englisch, auch Home-Kategorien und PDF-Knopf-Beschriftung; Systemsprache stellt zurück | `Nav: → settings` |
+| 9.2 | Einstellungen → Design „Dunkel“ / „Hell“ | Theme wechselt sofort, App startet damit neu | – |
+| 9.3 | Bandbreitentest öffnen und starten | Werkzeug ist erreichbar (nicht mehr deaktiviert), Live-Werte und Durchschnitt erscheinen | `BandwidthTesterViewModel`, PDF-Knopf aktiv |
+| 9.4 | Wake-on-LAN: MAC senden, dann PDF-Symbol | PDF mit MAC und Ergebnis, kein Passwort im Bericht | `PDF „Wake-on-LAN“: …` |
+| 9.5 | Vault: Eintrag bearbeiten, URL/Kategorie/Notizen/Ablauf setzen, App neu starten | Felder bleiben erhalten, Karte zeigt URL/Kategorie/„läuft in N Tagen ab“ | `Datenbank bereit in … ms` (Migration 1 → 2 ohne Fehler) |
+| 9.6 | Vault: Backup exportieren und wieder importieren | Neue Felder überstehen den Umweg, Anzahl stimmt | – |
+| 9.7 | Sicherheits-Check gegen eigenen Webserver, alle fünf Bereiche | Befunde zu HTTP-Headern, TLS, Ports, DNS; SSH-Bereich meldet „Kein SSH-Port offen“, wenn keiner offen ist | `AuditHttp …`, `AuditSsh …`, `AuditDns …`, `Sicherheits-Check ENDE` |
+| 9.8 | Sicherheits-Check gegen Google/Heise o. Ä. **ohne** Erlaubnis-Häkchen | Start bleibt gesperrt | `Erlaubnis-Dialog für …` |
+| 9.9 | Zertifikat-Generator: „Antrag erzeugen“ (CSR) | Antrag und Schlüssel lassen sich teilen; `openssl req -in antrag.csr -noout -text` zeigt CN und SANs | kein `BEGIN PRIVATE KEY` im Log |
+| 9.10 | Zertifikat-Generator: PEM einfügen bzw. PKCS#12 importieren | Details (Subjekt, Aussteller, Gültigkeit, SANs, SHA-256) erscheinen | – |
+| 9.11 | Zertifikat-Generator: „Status abfragen“ bei einem öffentlichen Zertifikat | OCSP- oder CRL-Antwort mit Klartext-Ergebnis | – |
+| 9.12 | Netzwerk-Scanner öffnen | Neben IPv4 erscheinen die IPv6-Adressen des Geräts mit Präfix, link-local gekennzeichnet, plus Hinweis zur /64-Grenze | `IPv6 am Gerät: […]` |
+| 9.13 | Port-Scan gegen `[2001:db8::1]` oder eine echte IPv6-Adresse | Scan läuft über IPv6, Ergebniszeilen wie bei IPv4 | `Port-Scan …` |

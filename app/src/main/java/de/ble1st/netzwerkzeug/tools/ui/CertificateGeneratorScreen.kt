@@ -69,6 +69,12 @@ fun CertificateGeneratorScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction(
+                        "Zertifikat ${uiState.commonName}",
+                        enabled = uiState.commonName.isNotBlank(),
+                    ) { certificateGeneratorReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->
@@ -115,6 +121,7 @@ fun CertificateGeneratorScreen(
             }
             Spacer(Modifier.height(16.dp))
             RootCaSection(uiState = uiState, viewModel = viewModel, context = context)
+            CertificateToolsSection(uiState = uiState, viewModel = viewModel)
 
             Spacer(Modifier.height(16.dp))
             Button(onClick = { viewModel.generate() }, enabled = uiState.canGenerate) {
@@ -142,7 +149,7 @@ fun CertificateGeneratorScreen(
                             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                         )
                         Spacer(Modifier.height(8.dp))
-                        OutlinedButton(onClick = { sharePem(context, "certificate.crt", result.certPem) }) {
+                        OutlinedButton(onClick = { sharePemFile(context, "certificate.crt", result.certPem) }) {
                             Text(stringResource(R.string.fisi_certgen_share_cert))
                         }
                     }
@@ -156,7 +163,7 @@ fun CertificateGeneratorScreen(
                             style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
                         )
                         Spacer(Modifier.height(8.dp))
-                        OutlinedButton(onClick = { sharePem(context, "private.key", result.privateKeyPem) }) {
+                        OutlinedButton(onClick = { sharePemFile(context, "private.key", result.privateKeyPem) }) {
                             Text(stringResource(R.string.fisi_certgen_share_key))
                         }
                     }
@@ -216,7 +223,7 @@ private fun RootCaSection(
                     Switch(checked = uiState.signWithCa, onCheckedChange = viewModel::setSignWithCa)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = { sharePem(context, "root-ca.crt", caRoot.certPem) }) {
+                    OutlinedButton(onClick = { sharePemFile(context, "root-ca.crt", caRoot.certPem) }) {
                         Text(stringResource(R.string.fisi_certgen_ca_export))
                     }
                     OutlinedButton(onClick = viewModel::deleteRootCa) {
@@ -229,7 +236,7 @@ private fun RootCaSection(
 }
 
 @Composable
-private fun Pkcs12PasswordDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
+internal fun Pkcs12PasswordDialog(onDismiss: () -> Unit, onConfirm: (String) -> Unit) {
     var password by remember { mutableStateOf("") }
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -259,7 +266,7 @@ private fun Pkcs12PasswordDialog(onDismiss: () -> Unit, onConfirm: (String) -> U
  * via the app FileProvider — the private-key PEM
  * necessarily sits in plaintext in this cache file until the user shares or the app clears its
  * cache, same tradeoff the scanner module accepts for its PDF exports. */
-private fun sharePem(context: Context, fileName: String, content: String) {
+internal fun sharePemFile(context: Context, fileName: String, content: String) {
     val dir = File(context.cacheDir, "fisi-certs").apply { mkdirs() }
     val file = File(dir, fileName)
     file.writeText(content)

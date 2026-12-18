@@ -48,6 +48,12 @@ fun WakeOnLanScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction(
+                        "Wake-on-LAN",
+                        enabled = uiState.lastResult != null,
+                    ) { wakeOnLanReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

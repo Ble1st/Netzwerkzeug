@@ -77,6 +77,13 @@ android {
             signingConfig = if (hasReleaseSigningSecrets) signingConfigs.getByName("release") else null
         }
     }
+    // Sprache ist in der App umschaltbar: ein App Bundle darf die Sprachen deshalb nicht in
+    // getrennte Splits legen, sonst fehlt die nicht installierte Sprache zur Laufzeit.
+    bundle {
+        language {
+            enableSplit = false
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

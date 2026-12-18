@@ -50,6 +50,12 @@ fun SubnettingTrainerScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction(
+                        "Subnetting-Trainer",
+                        enabled = uiState.attempts > 0,
+                    ) { subnettingTrainerReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

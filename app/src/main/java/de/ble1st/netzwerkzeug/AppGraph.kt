@@ -4,12 +4,16 @@ import android.annotation.SuppressLint
 import android.content.Context
 import de.ble1st.netzwerkzeug.audit.AuditEngine
 import de.ble1st.netzwerkzeug.audit.AuditRepository
+import de.ble1st.netzwerkzeug.audit.checks.DnsAuditCheck
+import de.ble1st.netzwerkzeug.audit.checks.HttpAuditCheck
 import de.ble1st.netzwerkzeug.audit.checks.PortServiceCheck
+import de.ble1st.netzwerkzeug.audit.checks.SshAuditCheck
 import de.ble1st.netzwerkzeug.audit.checks.TlsAuditCheck
 import de.ble1st.netzwerkzeug.data.AppDatabase
 import de.ble1st.netzwerkzeug.devices.PublicIpLookup
 import de.ble1st.netzwerkzeug.scanner.data.ScanRepository
 import de.ble1st.netzwerkzeug.scanner.data.ScannerSettingsRepository
+import de.ble1st.netzwerkzeug.ui.settings.AppSettingsRepository
 import de.ble1st.netzwerkzeug.scanner.network.EsclClient
 import de.ble1st.netzwerkzeug.scanner.network.EsclDiscovery
 import de.ble1st.netzwerkzeug.scanner.ocr.TesseractEngine
@@ -18,6 +22,9 @@ import de.ble1st.netzwerkzeug.scanner.pdf.PdfExporter
 import de.ble1st.netzwerkzeug.scanner.print.PrintLauncher
 import de.ble1st.netzwerkzeug.scanner.session.ScanSessionStore
 import de.ble1st.netzwerkzeug.tools.crypto.CertificateGenerator
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateImporter
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateStatusChecker
+import de.ble1st.netzwerkzeug.tools.crypto.CsrGenerator
 import de.ble1st.netzwerkzeug.tools.crypto.PasswordGenerator
 import de.ble1st.netzwerkzeug.tools.crypto.VaultBackupCrypto
 import de.ble1st.netzwerkzeug.tools.crypto.VaultKeyProvider
@@ -63,6 +70,9 @@ import de.ble1st.netzwerkzeug.tools.reference.SubnettingTrainerRepository
 class AppGraph private constructor(val context: Context) {
     val database: AppDatabase get() = AppDatabase.get(context)
 
+    // --- Einstellungen ---
+    val appSettings by lazy { AppSettingsRepository(context) }
+
     // --- Netzwerk ---
     val pingTool by lazy { PingTool() }
     val pingMonitor by lazy { PingMonitor(pingTool) }
@@ -95,7 +105,15 @@ class AppGraph private constructor(val context: Context) {
     val publicIpLookup by lazy { PublicIpLookup() }
 
     // --- Sicherheits-Check (Ports & TLS) ---
-    val auditEngine by lazy { AuditEngine(PortServiceCheck(), TlsAuditCheck(tlsInspector)) }
+    val auditEngine by lazy {
+        AuditEngine(
+            PortServiceCheck(),
+            TlsAuditCheck(tlsInspector),
+            HttpAuditCheck(),
+            SshAuditCheck(),
+            DnsAuditCheck(dnsClient),
+        )
+    }
     val auditRepository by lazy { AuditRepository(database.auditDao()) }
 
     // --- Referenz ---
@@ -106,6 +124,9 @@ class AppGraph private constructor(val context: Context) {
     val passwordGenerator by lazy { PasswordGenerator() }
     val vaultRepository by lazy { VaultRepository(database.vaultDao(), VaultKeyProvider(), VaultBackupCrypto()) }
     val certificateGenerator by lazy { CertificateGenerator() }
+    val csrGenerator by lazy { CsrGenerator() }
+    val certificateImporter by lazy { CertificateImporter() }
+    val certificateStatusChecker by lazy { CertificateStatusChecker() }
     val caRootRepository by lazy { CaRootRepository(database.caRootDao(), certificateGenerator) }
 
     // --- Dokumentenscanner ---

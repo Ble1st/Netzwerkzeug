@@ -16,4 +16,12 @@
         <item quantity="one">%d Eintrag wiederhergestellt.</item>
         <item quantity="other">%d Einträge wiederhergestellt.</item>
     </plurals>
+    <plurals name="fisi_vault_expires_in_days">
+        <item quantity="one">läuft in %1$d Tag ab</item>
+        <item quantity="other">läuft in %1$d Tagen ab</item>
+    </plurals>
+    <plurals name="audit_report_summary">
+        <item quantity="one">%1$d/100 Punkte · %2$d offenes Port · %3$d s</item>
+        <item quantity="other">%1$d/100 Punkte · %2$d offene Ports · %3$d s</item>
+    </plurals>
 </resources>

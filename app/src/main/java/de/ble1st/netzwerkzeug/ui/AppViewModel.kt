@@ -41,6 +41,7 @@ import de.ble1st.netzwerkzeug.tools.ui.WakeOnLanViewModel
 import de.ble1st.netzwerkzeug.tools.ui.WhoisViewModel
 import de.ble1st.netzwerkzeug.tools.ui.WifiInfoViewModel
 import de.ble1st.netzwerkzeug.tools.ui.WifiQrViewModel
+import de.ble1st.netzwerkzeug.ui.settings.SettingsViewModel
 import de.ble1st.netzwerkzeug.audit.ui.AuditViewModel
 import de.ble1st.netzwerkzeug.devices.ui.DeviceDetailViewModel
 import de.ble1st.netzwerkzeug.devices.ui.PublicIpViewModel
@@ -84,10 +85,18 @@ object AppViewModelFactory : ViewModelProvider.Factory {
             SubnettingTrainerViewModel::class.java -> SubnettingTrainerViewModel(g.subnettingTrainer)
             CommandReferenceViewModel::class.java -> CommandReferenceViewModel(g.commandReference)
             WifiQrViewModel::class.java -> WifiQrViewModel(g.qrCodeGenerator)
+            // Einstellungen
+            SettingsViewModel::class.java -> SettingsViewModel(g.appSettings)
             // Zugangsdaten & Zertifikate
             PasswordGeneratorViewModel::class.java -> PasswordGeneratorViewModel(g.passwordGenerator, g.vaultRepository)
             VaultViewModel::class.java -> VaultViewModel(g.vaultRepository)
-            CertificateGeneratorViewModel::class.java -> CertificateGeneratorViewModel(g.certificateGenerator, g.caRootRepository)
+            CertificateGeneratorViewModel::class.java -> CertificateGeneratorViewModel(
+                g.certificateGenerator,
+                g.caRootRepository,
+                g.csrGenerator,
+                g.certificateImporter,
+                g.certificateStatusChecker,
+            )
             // Sicherheits-Check
             AuditViewModel::class.java -> AuditViewModel(g.auditEngine, g.auditRepository)
             // Dokumentenscanner

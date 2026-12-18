@@ -9,6 +9,9 @@ object AuditPorts {
     )
     val WEB_PORTS = listOf(80, 443, 8080, 8443)
 
+    /** Ports, auf denen eine SSH-Kennung erwartet wird. */
+    val SSH_PORTS = setOf(22, 2222)
+
     /** Ports, auf denen direkt TLS gesprochen wird (kein STARTTLS). */
     val DIRECT_TLS_PORTS = setOf(443, 465, 636, 993, 995, 2376, 6443, 8443)
 

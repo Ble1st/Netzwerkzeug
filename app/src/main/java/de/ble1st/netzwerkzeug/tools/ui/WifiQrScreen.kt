@@ -60,6 +60,12 @@ fun WifiQrScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction(
+                        "WLAN-QR ${uiState.ssid}",
+                        enabled = uiState.ssid.isNotBlank(),
+                    ) { wifiQrReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

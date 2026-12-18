@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import de.ble1st.netzwerkzeug.R
 import de.ble1st.netzwerkzeug.tools.data.VaultEntry
+import de.ble1st.netzwerkzeug.tools.data.VaultFields
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -84,6 +86,7 @@ fun VaultScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("Passwort-Vault", enabled = true) { vaultReportLines(entries) }
                     IconButton(onClick = { showExportDialog = true }) {
                         Icon(Icons.Filled.CloudUpload, contentDescription = stringResource(R.string.fisi_vault_backup_export))
                     }
@@ -148,8 +151,8 @@ fun VaultScreen(
         EditEntryDialog(
             entry = entry,
             onDismiss = { pendingEdit = null },
-            onConfirm = { label, username, password ->
-                viewModel.update(entry.id, label, username, password.ifBlank { null })
+            onConfirm = { label, username, password, fields ->
+                viewModel.update(entry.id, label, username, password.ifBlank { null }, fields)
                 pendingEdit = null
             },
         )
@@ -242,47 +245,116 @@ private fun BackupPassphraseDialog(titleRes: Int, onDismiss: () -> Unit, onConfi
 }
 
 @Composable
-private fun EditEntryDialog(entry: VaultEntry, onDismiss: () -> Unit, onConfirm: (label: String, username: String, password: String) -> Unit) {
-    var label by remember { mutableStateOf(entry.label) }
-    var username by remember { mutableStateOf(entry.username) }
-    var password by remember { mutableStateOf("") }
+private fun EditEntryDialog(
+    entry: VaultEntry,
+    onDismiss: () -> Unit,
+    onConfirm: (label: String, username: String, password: String, fields: VaultFields) -> Unit,
+) {
+    val form = remember(entry) { VaultFormState(entry) }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.fisi_vault_edit_title)) },
         text = {
             Column {
-                OutlinedTextField(
-                    value = label,
-                    onValueChange = { label = it },
-                    label = { Text(stringResource(R.string.fisi_vault_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    label = { Text(stringResource(R.string.fisi_vault_username)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text(stringResource(R.string.fisi_vault_edit_password_hint)) },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                CredentialFields(form)
+                DetailFields(form)
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(label, username, password) }, enabled = label.isNotBlank()) {
+            TextButton(
+                onClick = { onConfirm(form.label, form.username, form.password, form.fields()) },
+                enabled = form.label.isNotBlank(),
+            ) {
                 Text(stringResource(R.string.fisi_action_save))
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.fisi_action_cancel)) }
         },
+    )
+}
+
+/** Restlaufzeit in Tagen als Text für das Feld; leer, wenn kein Ablaufdatum gesetzt ist. */
+private fun remainingDaysText(expiresAtMillis: Long): String = if (expiresAtMillis <= 0L) {
+    ""
+} else {
+    ((expiresAtMillis - System.currentTimeMillis()) / MILLIS_PER_DAY).coerceAtLeast(0).toString()
+}
+
+private const val MILLIS_PER_DAY = 86_400_000L
+
+/** Eingaben des Bearbeiten-Dialogs an einer Stelle, damit die Composables wenige Parameter haben. */
+private class VaultFormState(entry: VaultEntry) {
+    var label by mutableStateOf(entry.label)
+    var username by mutableStateOf(entry.username)
+    var password by mutableStateOf("")
+    var url by mutableStateOf(entry.url)
+    var notes by mutableStateOf(entry.notes)
+    var category by mutableStateOf(entry.category)
+    var expiresDays by mutableStateOf(remainingDaysText(entry.expiresAtMillis))
+
+    fun expiresAtMillis(): Long = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
+        ?.let { System.currentTimeMillis() + it * MILLIS_PER_DAY } ?: 0L
+
+    fun fields(): VaultFields = VaultFields(url, notes, category, expiresAtMillis())
+}
+
+@Composable
+private fun CredentialFields(form: VaultFormState) {
+    OutlinedTextField(
+        value = form.label,
+        onValueChange = { form.label = it },
+        label = { Text(stringResource(R.string.fisi_vault_label)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.username,
+        onValueChange = { form.username = it },
+        label = { Text(stringResource(R.string.fisi_vault_username)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.password,
+        onValueChange = { form.password = it },
+        label = { Text(stringResource(R.string.fisi_vault_edit_password_hint)) },
+        singleLine = true,
+        visualTransformation = PasswordVisualTransformation(),
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun DetailFields(form: VaultFormState) {
+    OutlinedTextField(
+        value = form.url,
+        onValueChange = { form.url = it },
+        label = { Text(stringResource(R.string.fisi_vault_url)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.category,
+        onValueChange = { form.category = it },
+        label = { Text(stringResource(R.string.fisi_vault_category)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.expiresDays,
+        onValueChange = { form.expiresDays = it },
+        label = { Text(stringResource(R.string.fisi_vault_expires_days)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = form.notes,
+        onValueChange = { form.notes = it },
+        label = { Text(stringResource(R.string.fisi_vault_notes)) },
+        minLines = 2,
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -306,6 +378,31 @@ private fun VaultEntryCard(
                     if (entry.username.isNotBlank()) {
                         Text(
                             entry.username,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (entry.url.isNotBlank()) {
+                        Text(
+                            entry.url,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    val details = listOfNotNull(
+                        entry.category.ifBlank { null },
+                        expiryLabel(entry.expiresAtMillis),
+                    )
+                    if (details.isNotEmpty()) {
+                        Text(
+                            details.joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (entry.notes.isNotBlank()) {
+                        Text(
+                            entry.notes,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -340,5 +437,17 @@ private fun VaultEntryCard(
                 }
             }
         }
+    }
+}
+
+/** Ablaufzeile für die Karte; `null`, wenn kein Ablaufdatum gesetzt ist. */
+@Composable
+private fun expiryLabel(expiresAtMillis: Long): String? {
+    if (expiresAtMillis <= 0L) return null
+    val days = (expiresAtMillis - System.currentTimeMillis()) / 86_400_000L
+    return if (days < 0) {
+        stringResource(R.string.fisi_vault_expired)
+    } else {
+        pluralStringResource(R.plurals.fisi_vault_expires_in_days, days.toInt(), days)
     }
 }

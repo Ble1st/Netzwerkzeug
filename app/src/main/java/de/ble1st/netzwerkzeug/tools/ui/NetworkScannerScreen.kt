@@ -113,6 +113,21 @@ fun NetworkScannerScreen(
                         "${subnet.info.firstUsableHost} – ${subnet.info.lastUsableHost}",
                 )
                 uiState.gateway?.let { Text("${stringResource(R.string.devices_gateway)}: $it") }
+                if (uiState.ipv6Addresses.isNotEmpty()) {
+                    uiState.ipv6Addresses.forEach { v6 ->
+                        val scope = if (v6.linkLocal) {
+                            " (${stringResource(R.string.fisi_scanner_ipv6_linklocal)})"
+                        } else {
+                            ""
+                        }
+                        Text("IPv6: ${v6.address}/${v6.prefixLength}$scope")
+                    }
+                    Text(
+                        stringResource(R.string.fisi_scanner_ipv6_hint),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
                 Spacer(Modifier.height(8.dp))
                 PublicIpCard()
                 Spacer(Modifier.height(8.dp))

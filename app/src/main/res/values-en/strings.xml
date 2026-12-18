@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Netzwerkzeug</string>
+
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_more">More</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="lizenzen_title">Licences</string>
+    <string name="settings_section_appearance">Appearance and language</string>
+    <string name="settings_language_system">System language</string>
+    <string name="settings_language_german">German</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_section_info">About</string>
+    <string name="settings_version">Version %1$s (%2$d)</string>
+    <string name="settings_privacy_body">Netzwerkzeug never sends anything on its own: no analytics, ads or crash reports, no Play Services, no Google account. Traffic leaves the device only when you trigger it — the public IP lookup asks ipify and rdap.org, Whois asks the registry, and diagnostics contact the targets you enter.</string>
+    <string name="lizenzen_eigene">Licence</string>
+    <string name="lizenzen_drittanbieter">Third-party notices</string>
+
+    <!-- Home -->
+    <string name="home_category_devices">Devices &amp; security</string>
+    <string name="home_category_documents">Documents</string>
+    <string name="home_scanner_title">Document scanner</string>
+    <string name="home_scanner_subtitle">Scan with the camera or a printer/MFP (eSCL), OCR, PDF</string>
+
+    <!-- Devices on the LAN -->
+    <string name="devices_gateway">Gateway</string>
+    <string name="devices_label_gateway">Router</string>
+    <string name="devices_label_self">This device</string>
+    <string name="devices_guess">Classification</string>
+    <string name="devices_guess_hint">Only a hint from open ports and names – not reliable detection.</string>
+    <string name="devices_ports">Open ports</string>
+    <string name="devices_no_open_ports">None of the checked ports is open.</string>
+    <string name="devices_rescan">Check ports again</string>
+    <string name="devices_ping">Ping</string>
+    <string name="devices_open_security_check">Security check for this device …</string>
+    <string name="devices_public_ip_hint">Public IP and provider – asks ipify and RDAP (rdap.org)</string>
+    <string name="devices_public_ip_load">Look up</string>
+
+    <!-- Security check -->
+    <string name="audit_title">Security check</string>
+    <string name="audit_subtitle">Assess open ports and TLS of your own server – permission required</string>
+    <string name="audit_notice">Only check systems you own or have written permission for. Checking other people\'s systems without permission can be a criminal offence. The check only connects to ports and reads banners, certificates, HTTP headers and DNS records – it does not attack anything, guess passwords or run exploits.</string>
+    <string name="audit_target">Target (host or IP)</string>
+    <string name="audit_port_profile">Port profile</string>
+    <string name="audit_custom_ports">Ports</string>
+    <string name="audit_start">Start check</string>
+    <string name="audit_history">Previous reports</string>
+    <string name="audit_delete">Delete report</string>
+    <string name="audit_export_pdf">Share as PDF</string>
+    <string name="audit_close_report">Close report</string>
+    <string name="audit_auth_title">Confirm permission</string>
+    <string name="audit_auth_body">Target: %1$s\n\nWhat is your basis for checking this system?</string>
+    <string name="audit_auth_owner">I am the owner/administrator</string>
+    <string name="audit_auth_written">Written permission is available</string>
+    <string name="audit_auth_from">Permission from (name/company)</string>
+    <string name="audit_auth_confirm">I confirm that I may check this target. Target, basis and time are logged.</string>
+    <string name="audit_report_scope_private">local network</string>
+    <string name="audit_report_scope_public">public</string>
+    <string name="audit_severity_high">High</string>
+    <string name="audit_severity_medium">Medium</string>
+    <string name="audit_severity_low">Low</string>
+    <string name="audit_severity_info">Info</string>
+    <string name="audit_severity_ok">OK</string>
+    <string name="audit_check_ports">Ports &amp; services</string>
+    <string name="audit_check_ports_description">TCP connect to the profile ports, service banners (read only), classed by LAN/Internet</string>
+    <string name="audit_check_tls">TLS</string>
+    <string name="audit_check_tls_description">Protocol versions, certificate and negotiated cipher on TLS ports</string>
+    <string name="audit_check_http">HTTP headers</string>
+    <string name="audit_check_http_description">One request per web port: HTTPS, security headers, cookie flags, server version</string>
+    <string name="audit_check_ssh">SSH</string>
+    <string name="audit_check_ssh_description">Reads only the SSH identification: protocol version and disclosed software version, no login</string>
+    <string name="audit_check_dns">DNS</string>
+    <string name="audit_check_dns_description">Queries MX, SPF, DMARC and CAA of the domain</string>
+    <string name="audit_profile_server">Typical server ports (%1$d)</string>
+    <string name="audit_profile_web">Web only (80, 443, 8080, 8443)</string>
+    <string name="audit_profile_custom">Custom list</string>
+
+    <!-- Log -->
+    <string name="logs_title">Log</string>
+    <string name="logs_share">Share logs</string>
+    <string name="logs_export_failed">Export failed: %1$s</string>
+    <string name="logs_marker_set">Set marker</string>
+    <string name="logs_marker_confirm">Set</string>
+    <string name="logs_marker_explanation">Written to the log as USER MARK, e.g. “the printer scan starts now”. Passwords in the text are redacted.</string>
+    <string name="logs_recording_level">Recording level</string>
+    <string name="logs_crash_tests">Crash tests</string>
+    <string name="logs_crash_confirm">Crash the app</string>
+    <string name="logs_crash_confirm_body">%1$s\n\nThe app will terminate. Restart it afterwards and check the log.</string>
+    <string name="logs_crash_confirm_title">Trigger %1$s?</string>
+    <string name="logs_file_entry">%1$s  (%2$d KiB)</string>
+    <string name="logs_file_entry_current">%1$s  • current</string>
+    <string name="logs_filter_level_description">Minimum level: %1$s</string>
+    <string name="logs_filter_level_from">from %1$s</string>
+    <string name="logs_filter_module">Module</string>
+    <string name="logs_filter_search">Search</string>
+    <string name="logs_follow">Follow live</string>
+    <string name="logs_no_file">No log file</string>
+    <string name="logs_no_matching_lines">No matching lines</string>
+    <string name="crash_kotlin_label">Kotlin crash</string>
+    <string name="crash_kotlin_explanation">Throws an exception on the main thread. Expected: UNCAUGHT EXCEPTION in the log, on the next start the process ends with CRASH.</string>
+</resources>
