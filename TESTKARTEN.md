@@ -14,6 +14,7 @@ Logs: Startseite → Protokoll-Symbol → Teilen (ZIP). Mit „Marker setzen“ 
 | 2.1 | Netzwerk-Scanner öffnen | Scan startet **automatisch**; Router mit Router-Symbol und Label, eigenes Handy als „Dieses Gerät“ | `Subnetz: …, Gateway=…`, `Geräte-Scan START`, `Host gefunden: …`, `Geräte-Scan ENDE` |
 | 2.2 | Auf den Drucker bzw. das NAS tippen | Detail mit offenen Ports, Dienstnamen und Einordnung („Drucker / Multifunktionsgerät“) | `Ports <ip>: offen=[…] → …` |
 | 2.3 | „Öffentliche IP → Abfragen“ | IP, Provider/Netzname, Land, Bereich | `Öffentliche IP: …`, `RDAP: netz=… org=…` |
+| 2.4 | Netzwerk-Scanner unter Android 17+ öffnen: „Lokales Netzwerk“ zuerst verweigern, dann über „Zugriff erlauben“ erteilen | Erst der System-Dialog. Bei Verweigerung erscheint der Hinweis mit Knopf, es läuft kein Scan. Nach dem Erteilen startet der Scan automatisch, Router und Geräte erscheinen | `Geräte-Scan START`, `Host gefunden: …`, `Geräte-Scan ENDE` |
 | 3.1 | Subnetzrechner, VLSM, Trainer, Befehlsreferenz, WLAN-QR | wie in Connectias; QR teilen öffnet das Teilen-Menü | – |
 | 4.1 | Vault: Eintrag anlegen, anzeigen, App beenden, wieder öffnen | Eintrag ist noch da, Passwort lässt sich anzeigen | **Kein** Passwort im Log (danach im Log-Export suchen!) |
 | 4.2 | Vault-Backup exportieren und importieren | Import mit richtiger Passphrase klappt, mit falscher kommt eine Fehlermeldung | – |

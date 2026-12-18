@@ -260,6 +260,8 @@
     <string name="fisi_scanner_scanning">Scanning…</string>
     <string name="fisi_scanner_view_list">List view</string>
     <string name="fisi_scanner_view_diagram">Topology diagram</string>
+    <string name="fisi_scanner_permission_rationale">On Android 17 and later, device discovery on the local network requires the “Local network” permission. Without it, Android blocks all LAN access – the scan finds no devices.</string>
+    <string name="fisi_scanner_permission_action">Allow access</string>
 
     <string name="fisi_tool_ntp_title">NTP time check</string>
     <string name="fisi_tool_ntp_subtitle">Compare the system time with an NTP server</string>

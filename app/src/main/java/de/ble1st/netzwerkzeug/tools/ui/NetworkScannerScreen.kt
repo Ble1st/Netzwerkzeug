@@ -2,6 +2,12 @@ package de.ble1st.netzwerkzeug.tools.ui
 
 import de.ble1st.netzwerkzeug.ui.appViewModel
 
+import android.Manifest
+import android.content.Context
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.width
@@ -34,13 +40,17 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import de.ble1st.netzwerkzeug.R
 import de.ble1st.netzwerkzeug.tools.net.ScannedHost
 import de.ble1st.netzwerkzeug.tools.pdf.ReportPdfExporter
@@ -56,6 +66,28 @@ fun NetworkScannerScreen(
     val uiState by viewModel.uiState.collectAsState()
     val context = LocalContext.current
     val reportExporter = remember { ReportPdfExporter() }
+
+    var permissionDenied by remember { mutableStateOf(false) }
+    val permissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted ->
+        permissionDenied = !granted
+        if (granted) viewModel.start()
+    }
+
+    fun startScan() {
+        if (hasLocalNetworkPermission(context)) {
+            viewModel.start()
+        } else {
+            permissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK)
+        }
+    }
+
+    // Wie Vernet: beim Öffnen gleich scannen, solange das Subnetz überschaubar ist – aber erst
+    // nach der Local-Network-Permission, sonst blockt Android 17 jeden LAN-Zugriff.
+    LaunchedEffect(Unit) {
+        if (!uiState.hasScanned && uiState.subnet != null && !uiState.subnetTooLarge) startScan()
+    }
 
     Scaffold(
         modifier = modifier.fillMaxSize(),
@@ -139,7 +171,18 @@ fun NetworkScannerScreen(
                         if (uiState.isScanning) {
                             Button(onClick = viewModel::cancel) { Text(stringResource(R.string.fisi_action_cancel)) }
                         } else {
-                            Button(onClick = viewModel::start) { Text(stringResource(R.string.fisi_action_start)) }
+                            Button(onClick = { startScan() }) { Text(stringResource(R.string.fisi_action_start)) }
+                        }
+                    }
+                    if (permissionDenied) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            stringResource(R.string.fisi_scanner_permission_rationale),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error,
+                        )
+                        Button(onClick = { permissionLauncher.launch(Manifest.permission.ACCESS_LOCAL_NETWORK) }) {
+                            Text(stringResource(R.string.fisi_scanner_permission_action))
                         }
                     }
                     Spacer(Modifier.height(16.dp))
@@ -193,6 +236,12 @@ fun NetworkScannerScreen(
         }
     }
 }
+
+/** Ab Android 17 (API 37) blockt das OS LAN-Zugriffe ohne ACCESS_LOCAL_NETWORK. Darunter kennt
+ *  das System die Permission nicht – dort gilt der Zugriff als erlaubt. */
+private fun hasLocalNetworkPermission(context: Context): Boolean =
+    Build.VERSION.SDK_INT < 37 ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED
 
 @Composable
 private fun HostCard(host: ScannedHost, isGateway: Boolean, isSelf: Boolean, onClick: () -> Unit) {

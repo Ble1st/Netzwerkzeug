@@ -49,8 +49,9 @@ class NetworkScannerViewModel constructor(
 
     init {
         refreshSubnet()
-        // Wie Vernet: beim Öffnen gleich scannen, solange das Subnetz überschaubar ist.
-        if (_uiState.value.subnet != null && !_uiState.value.subnetTooLarge) start()
+        // Der Auto-Start beim Öffnen sitzt im Screen: Der holt zuerst die Local-Network-Permission
+        // ein (ab Android 17 Pflicht, sonst blockt das OS jeden LAN-Zugriff), erst danach darf
+        // der Scan loslaufen.
     }
 
     fun refreshSubnet() {
