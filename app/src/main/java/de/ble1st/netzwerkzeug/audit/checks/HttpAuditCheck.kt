@@ -25,18 +25,20 @@ import javax.net.ssl.X509TrustManager
 class HttpAuditCheck {
 
     suspend fun check(target: AuditTarget, port: Int): List<Finding> = withContext(Dispatchers.IO) {
-        val scheme = if (port in TLS_PORTS) "https" else "http"
+        val scheme = if (port in TLS_PORTS) SCHEME_HTTPS else SCHEME_HTTP
         val url = URL("$scheme://${target.displayHost}:$port/")
         TLog.i(TAG, "HTTP ${target.ip}:$port → $url")
-        val connection = openConnection(url, scheme) ?: return@withContext listOf(
-            finding(port, Severity.INFO, "Kein HTTP-Zugriff", "Verbindung zu $url fehlgeschlagen."),
-        )
-        try {
-            val status = connection.responseCode
-            TLog.i(TAG, "HTTP $url → $status")
-            statusFindings(port, target, scheme, status, connection) + headerFindings(port, scheme, connection)
-        } finally {
-            connection.disconnect()
+        val connection = openConnection(url, scheme)
+        if (connection == null) {
+            listOf(finding(port, Severity.INFO, "Kein HTTP-Zugriff", "Verbindung zu $url fehlgeschlagen."))
+        } else {
+            try {
+                val status = connection.responseCode
+                TLog.i(TAG, "HTTP $url → $status")
+                statusFindings(port, target, scheme, status, connection) + headerFindings(port, scheme, connection)
+            } finally {
+                connection.disconnect()
+            }
         }
     }
 
@@ -55,7 +57,7 @@ class HttpAuditCheck {
         status in 500..599 -> listOf(
             finding(port, Severity.LOW, "Serverfehler $status", "Der Server antwortet mit $status."),
         )
-        scheme == "http" -> listOf(
+        scheme == SCHEME_HTTP -> listOf(
             finding(
                 port,
                 if (target.isPrivate) Severity.LOW else Severity.MEDIUM,
@@ -68,7 +70,7 @@ class HttpAuditCheck {
     }
 
     private fun redirectFindings(port: Int, location: String): List<Finding> = when {
-        location.startsWith("https://", ignoreCase = true) -> listOf(
+        location.startsWith("$SCHEME_HTTPS://", ignoreCase = true) -> listOf(
             finding(port, Severity.OK, "Weiterleitung auf HTTPS", "Der Server verweist auf $location."),
         )
         location.isNotBlank() -> listOf(
@@ -83,7 +85,7 @@ class HttpAuditCheck {
 
     /** Bewertet HSTS, Framing-Schutz, nosniff, Referrer-Policy, Server-Header und Cookies. */
     private fun headerFindings(port: Int, scheme: String, connection: HttpURLConnection): List<Finding> = buildList {
-        if (scheme == "https") {
+        if (scheme == SCHEME_HTTPS) {
             val hsts = connection.getHeaderField("Strict-Transport-Security")
             if (hsts.isNullOrBlank()) {
                 add(
@@ -170,7 +172,7 @@ class HttpAuditCheck {
             readTimeout = READ_TIMEOUT_MS
             instanceFollowRedirects = false
             setRequestProperty("User-Agent", "Netzwerkzeug-Sicherheits-Check")
-            if (this is HttpsURLConnection && scheme == "https") {
+            if (this is HttpsURLConnection && scheme == SCHEME_HTTPS) {
                 sslSocketFactory = permissiveSocketFactory
                 // Bewusst: Header-Prüfung; den Hostnamen bewertet TlsAuditCheck.
                 hostnameVerifier = { _, _ -> true } // NOSONAR
@@ -202,6 +204,8 @@ class HttpAuditCheck {
 
     private companion object {
         const val TAG = "AuditHttp"
+        const val SCHEME_HTTP = "http"
+        const val SCHEME_HTTPS = "https"
         const val CONNECT_TIMEOUT_MS = 4_000
         const val READ_TIMEOUT_MS = 5_000
         val TLS_PORTS = setOf(443, 8443)

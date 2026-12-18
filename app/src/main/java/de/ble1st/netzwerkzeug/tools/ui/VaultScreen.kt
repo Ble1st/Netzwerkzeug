@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -249,47 +250,21 @@ private fun EditEntryDialog(
     onDismiss: () -> Unit,
     onConfirm: (label: String, username: String, password: String, fields: VaultFields) -> Unit,
 ) {
-    var label by remember { mutableStateOf(entry.label) }
-    var username by remember { mutableStateOf(entry.username) }
-    var password by remember { mutableStateOf("") }
-    var url by remember { mutableStateOf(entry.url) }
-    var notes by remember { mutableStateOf(entry.notes) }
-    var category by remember { mutableStateOf(entry.category) }
-    var expiresDays by remember { mutableStateOf(remainingDaysText(entry.expiresAtMillis)) }
+    val form = remember(entry) { VaultFormState(entry) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.fisi_vault_edit_title)) },
         text = {
             Column {
-                CredentialFields(
-                    label = label,
-                    onLabelChange = { label = it },
-                    username = username,
-                    onUsernameChange = { username = it },
-                    password = password,
-                    onPasswordChange = { password = it },
-                )
-                DetailFields(
-                    url = url,
-                    onUrlChange = { url = it },
-                    category = category,
-                    onCategoryChange = { category = it },
-                    expiresDays = expiresDays,
-                    onExpiresDaysChange = { expiresDays = it },
-                    notes = notes,
-                    onNotesChange = { notes = it },
-                )
+                CredentialFields(form)
+                DetailFields(form)
             }
         },
         confirmButton = {
             TextButton(
-                onClick = {
-                    val expiresAt = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
-                        ?.let { System.currentTimeMillis() + it * MILLIS_PER_DAY } ?: 0L
-                    onConfirm(label, username, password, VaultFields(url, notes, category, expiresAt))
-                },
-                enabled = label.isNotBlank(),
+                onClick = { onConfirm(form.label, form.username, form.password, form.fields()) },
+                enabled = form.label.isNotBlank(),
             ) {
                 Text(stringResource(R.string.fisi_action_save))
             }
@@ -309,32 +284,41 @@ private fun remainingDaysText(expiresAtMillis: Long): String = if (expiresAtMill
 
 private const val MILLIS_PER_DAY = 86_400_000L
 
+/** Eingaben des Bearbeiten-Dialogs an einer Stelle, damit die Composables wenige Parameter haben. */
+private class VaultFormState(entry: VaultEntry) {
+    var label by mutableStateOf(entry.label)
+    var username by mutableStateOf(entry.username)
+    var password by mutableStateOf("")
+    var url by mutableStateOf(entry.url)
+    var notes by mutableStateOf(entry.notes)
+    var category by mutableStateOf(entry.category)
+    var expiresDays by mutableStateOf(remainingDaysText(entry.expiresAtMillis))
+
+    fun expiresAtMillis(): Long = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
+        ?.let { System.currentTimeMillis() + it * MILLIS_PER_DAY } ?: 0L
+
+    fun fields(): VaultFields = VaultFields(url, notes, category, expiresAtMillis())
+}
+
 @Composable
-private fun CredentialFields(
-    label: String,
-    onLabelChange: (String) -> Unit,
-    username: String,
-    onUsernameChange: (String) -> Unit,
-    password: String,
-    onPasswordChange: (String) -> Unit,
-) {
+private fun CredentialFields(form: VaultFormState) {
     OutlinedTextField(
-        value = label,
-        onValueChange = onLabelChange,
+        value = form.label,
+        onValueChange = { form.label = it },
         label = { Text(stringResource(R.string.fisi_vault_label)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = username,
-        onValueChange = onUsernameChange,
+        value = form.username,
+        onValueChange = { form.username = it },
         label = { Text(stringResource(R.string.fisi_vault_username)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = password,
-        onValueChange = onPasswordChange,
+        value = form.password,
+        onValueChange = { form.password = it },
         label = { Text(stringResource(R.string.fisi_vault_edit_password_hint)) },
         singleLine = true,
         visualTransformation = PasswordVisualTransformation(),
@@ -343,40 +327,31 @@ private fun CredentialFields(
 }
 
 @Composable
-private fun DetailFields(
-    url: String,
-    onUrlChange: (String) -> Unit,
-    category: String,
-    onCategoryChange: (String) -> Unit,
-    expiresDays: String,
-    onExpiresDaysChange: (String) -> Unit,
-    notes: String,
-    onNotesChange: (String) -> Unit,
-) {
+private fun DetailFields(form: VaultFormState) {
     OutlinedTextField(
-        value = url,
-        onValueChange = onUrlChange,
+        value = form.url,
+        onValueChange = { form.url = it },
         label = { Text(stringResource(R.string.fisi_vault_url)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = category,
-        onValueChange = onCategoryChange,
+        value = form.category,
+        onValueChange = { form.category = it },
         label = { Text(stringResource(R.string.fisi_vault_category)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = expiresDays,
-        onValueChange = onExpiresDaysChange,
+        value = form.expiresDays,
+        onValueChange = { form.expiresDays = it },
         label = { Text(stringResource(R.string.fisi_vault_expires_days)) },
         singleLine = true,
         modifier = Modifier.fillMaxWidth(),
     )
     OutlinedTextField(
-        value = notes,
-        onValueChange = onNotesChange,
+        value = form.notes,
+        onValueChange = { form.notes = it },
         label = { Text(stringResource(R.string.fisi_vault_notes)) },
         minLines = 2,
         modifier = Modifier.fillMaxWidth(),
