@@ -26,6 +26,11 @@ data class CsrResult(val csrPem: String, val privateKeyPem: String)
  */
 class CsrGenerator {
 
+    private companion object {
+        const val CSR_LABEL_CSR = "CERTIFICATE REQUEST"
+        const val PKCS8_LABEL = "PRIVATE KEY"
+    }
+
     fun generate(commonName: String, sans: List<String>, keyAlgorithm: CertKeyAlgorithm): CsrResult {
         val keyPair = generateKeyPair(keyAlgorithm)
         val subject = X500Name("CN=$commonName")
@@ -47,16 +52,15 @@ class CsrGenerator {
             .setProvider(org.bouncycastle.jce.provider.BouncyCastleProvider())
             .build(keyPair.private)
         val csr = builder.build(signer)
-        val pem = StringWriter().also { out ->
-            PemWriter(out).use { it.writeObject(PemObject("CERTIFICATE REQUEST", csr.encoded)) }
-        }.toString()
         return CsrResult(
-            csrPem = pem,
-            privateKeyPem = "-----BEGIN PRIVATE KEY-----\n" +
-                java.util.Base64.getMimeEncoder(64, "\n".toByteArray()).encodeToString(keyPair.private.encoded) +
-                "\n-----END PRIVATE KEY-----\n",
+            csrPem = toPem(CSR_LABEL_CSR, csr.encoded),
+            // PKCS#8-DER des erzeugten Schlüssels; das PEM-Label setzt der PemWriter selbst zusammen.
+            privateKeyPem = toPem(PKCS8_LABEL, keyPair.private.encoded),
         )
     }
+
+    private fun toPem(label: String, der: ByteArray): String =
+        StringWriter().also { out -> PemWriter(out).use { it.writeObject(PemObject(label, der)) } }.toString()
 
     private fun isIpLiteral(value: String): Boolean =
         Regex("""^\d{1,3}(\.\d{1,3}){3}$""").matches(value) || (':' in value)

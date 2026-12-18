@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import de.ble1st.netzwerkzeug.R
 import de.ble1st.netzwerkzeug.tools.data.VaultEntry
+import de.ble1st.netzwerkzeug.tools.data.VaultFields
 import java.io.File
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -149,17 +150,8 @@ fun VaultScreen(
         EditEntryDialog(
             entry = entry,
             onDismiss = { pendingEdit = null },
-            onConfirm = { label, username, password, url, notes, category, expiresAtMillis ->
-                viewModel.update(
-                    entry.id,
-                    label,
-                    username,
-                    password.ifBlank { null },
-                    url,
-                    notes,
-                    category,
-                    expiresAtMillis,
-                )
+            onConfirm = { label, username, password, fields ->
+                viewModel.update(entry.id, label, username, password.ifBlank { null }, fields)
                 pendingEdit = null
             },
         )
@@ -255,15 +247,7 @@ private fun BackupPassphraseDialog(titleRes: Int, onDismiss: () -> Unit, onConfi
 private fun EditEntryDialog(
     entry: VaultEntry,
     onDismiss: () -> Unit,
-    onConfirm: (
-        label: String,
-        username: String,
-        password: String,
-        url: String,
-        notes: String,
-        category: String,
-        expiresAtMillis: Long,
-    ) -> Unit,
+    onConfirm: (label: String, username: String, password: String, fields: VaultFields) -> Unit,
 ) {
     var label by remember { mutableStateOf(entry.label) }
     var username by remember { mutableStateOf(entry.username) }
@@ -271,76 +255,39 @@ private fun EditEntryDialog(
     var url by remember { mutableStateOf(entry.url) }
     var notes by remember { mutableStateOf(entry.notes) }
     var category by remember { mutableStateOf(entry.category) }
-    var expiresDays by remember {
-        mutableStateOf(
-            if (entry.expiresAtMillis <= 0L) "" else {
-                ((entry.expiresAtMillis - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0).toString()
-            },
-        )
-    }
+    var expiresDays by remember { mutableStateOf(remainingDaysText(entry.expiresAtMillis)) }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.fisi_vault_edit_title)) },
         text = {
             Column {
-                OutlinedTextField(
-                    value = label,
-                    onValueChange = { label = it },
-                    label = { Text(stringResource(R.string.fisi_vault_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                CredentialFields(
+                    label = label,
+                    onLabelChange = { label = it },
+                    username = username,
+                    onUsernameChange = { username = it },
+                    password = password,
+                    onPasswordChange = { password = it },
                 )
-                OutlinedTextField(
-                    value = username,
-                    onValueChange = { username = it },
-                    label = { Text(stringResource(R.string.fisi_vault_username)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = password,
-                    onValueChange = { password = it },
-                    label = { Text(stringResource(R.string.fisi_vault_edit_password_hint)) },
-                    singleLine = true,
-                    visualTransformation = PasswordVisualTransformation(),
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = url,
-                    onValueChange = { url = it },
-                    label = { Text(stringResource(R.string.fisi_vault_url)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = category,
-                    onValueChange = { category = it },
-                    label = { Text(stringResource(R.string.fisi_vault_category)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = expiresDays,
-                    onValueChange = { expiresDays = it },
-                    label = { Text(stringResource(R.string.fisi_vault_expires_days)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                OutlinedTextField(
-                    value = notes,
-                    onValueChange = { notes = it },
-                    label = { Text(stringResource(R.string.fisi_vault_notes)) },
-                    minLines = 2,
-                    modifier = Modifier.fillMaxWidth(),
+                DetailFields(
+                    url = url,
+                    onUrlChange = { url = it },
+                    category = category,
+                    onCategoryChange = { category = it },
+                    expiresDays = expiresDays,
+                    onExpiresDaysChange = { expiresDays = it },
+                    notes = notes,
+                    onNotesChange = { notes = it },
                 )
             }
         },
         confirmButton = {
             TextButton(
                 onClick = {
-                    val days = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
-                    val expiresAt = days?.let { System.currentTimeMillis() + it * 86_400_000L } ?: 0L
-                    onConfirm(label, username, password, url, notes, category, expiresAt)
+                    val expiresAt = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
+                        ?.let { System.currentTimeMillis() + it * MILLIS_PER_DAY } ?: 0L
+                    onConfirm(label, username, password, VaultFields(url, notes, category, expiresAt))
                 },
                 enabled = label.isNotBlank(),
             ) {
@@ -350,6 +297,89 @@ private fun EditEntryDialog(
         dismissButton = {
             TextButton(onClick = onDismiss) { Text(stringResource(R.string.fisi_action_cancel)) }
         },
+    )
+}
+
+/** Restlaufzeit in Tagen als Text für das Feld; leer, wenn kein Ablaufdatum gesetzt ist. */
+private fun remainingDaysText(expiresAtMillis: Long): String = if (expiresAtMillis <= 0L) {
+    ""
+} else {
+    ((expiresAtMillis - System.currentTimeMillis()) / MILLIS_PER_DAY).coerceAtLeast(0).toString()
+}
+
+private const val MILLIS_PER_DAY = 86_400_000L
+
+@Composable
+private fun CredentialFields(
+    label: String,
+    onLabelChange: (String) -> Unit,
+    username: String,
+    onUsernameChange: (String) -> Unit,
+    password: String,
+    onPasswordChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = label,
+        onValueChange = onLabelChange,
+        label = { Text(stringResource(R.string.fisi_vault_label)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = username,
+        onValueChange = onUsernameChange,
+        label = { Text(stringResource(R.string.fisi_vault_username)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = password,
+        onValueChange = onPasswordChange,
+        label = { Text(stringResource(R.string.fisi_vault_edit_password_hint)) },
+        singleLine = true,
+        visualTransformation = PasswordVisualTransformation(),
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun DetailFields(
+    url: String,
+    onUrlChange: (String) -> Unit,
+    category: String,
+    onCategoryChange: (String) -> Unit,
+    expiresDays: String,
+    onExpiresDaysChange: (String) -> Unit,
+    notes: String,
+    onNotesChange: (String) -> Unit,
+) {
+    OutlinedTextField(
+        value = url,
+        onValueChange = onUrlChange,
+        label = { Text(stringResource(R.string.fisi_vault_url)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = category,
+        onValueChange = onCategoryChange,
+        label = { Text(stringResource(R.string.fisi_vault_category)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = expiresDays,
+        onValueChange = onExpiresDaysChange,
+        label = { Text(stringResource(R.string.fisi_vault_expires_days)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+    OutlinedTextField(
+        value = notes,
+        onValueChange = onNotesChange,
+        label = { Text(stringResource(R.string.fisi_vault_notes)) },
+        minLines = 2,
+        modifier = Modifier.fillMaxWidth(),
     )
 }
 

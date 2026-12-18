@@ -2,6 +2,7 @@ package de.ble1st.netzwerkzeug.tools.net
 
 import android.content.Context
 import android.net.ConnectivityManager
+import android.net.LinkAddress
 import androidx.core.content.getSystemService
 import java.net.Inet4Address
 import java.net.Inet6Address
@@ -62,14 +63,15 @@ class NetworkScanner constructor(
     fun localIpv6Addresses(): List<LocalIpv6> {
         val network = connectivityManager.activeNetwork ?: return emptyList()
         val linkProperties = connectivityManager.getLinkProperties(network) ?: return emptyList()
-        return linkProperties.linkAddresses.mapNotNull { linkAddress ->
-            val address = linkAddress.address as? Inet6Address ?: return@mapNotNull null
-            LocalIpv6(
-                address = address.hostAddress ?: return@mapNotNull null,
-                prefixLength = linkAddress.prefixLength,
-                linkLocal = address.isLinkLocalAddress,
-            )
-        }
+        return linkProperties.linkAddresses
+            .filter { it.address is Inet6Address }
+            .mapNotNull { linkAddress -> linkAddress.toLocalIpv6() }
+    }
+
+    private fun LinkAddress.toLocalIpv6(): LocalIpv6? {
+        val address = address as? Inet6Address ?: return null
+        val host = address.hostAddress ?: return null
+        return LocalIpv6(host, prefixLength, address.isLinkLocalAddress)
     }
 
     /** Pings every usable address in [subnet] with bounded parallelism, emitting each host that

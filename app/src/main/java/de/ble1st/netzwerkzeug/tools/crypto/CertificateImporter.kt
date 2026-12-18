@@ -61,30 +61,45 @@ class CertificateImporter {
 
     /** Nimmt beliebigen PEM-Text und liest Zertifikate plus optional den ersten privaten Schlüssel. */
     fun importPem(text: String): ImportedCertificate {
+        val material = readPemObjects(text)
+        require(!material.encryptedKey) {
+            "Verschlüsselter Schlüssel: bitte die PKCS#12-Datei mit Passwort importieren"
+        }
+        val cert = material.certificate ?: error("Kein Zertifikat im Text gefunden")
+        return ImportedCertificate(
+            certPem = toPem(LABEL_CERT, cert.encoded),
+            privateKeyPem = material.privateKey?.let { toPem(LABEL_PKCS8, it.encoded) },
+            details = describe(cert),
+        )
+    }
+
+    private data class PemMaterial(
+        val certificate: X509Certificate?,
+        val privateKey: PrivateKey?,
+        val encryptedKey: Boolean,
+    )
+
+    /** Liest alle PEM-Blöcke; das erste Zertifikat und der erste Schlüssel zählen. */
+    private fun readPemObjects(text: String): PemMaterial {
         var certificate: X509Certificate? = null
         var privateKey: PrivateKey? = null
         var encryptedKey = false
         PEMParser(StringReader(text)).use { parser ->
-            while (true) {
-                when (val obj = parser.readObject() ?: break) {
-                    is X509CertificateHolder -> if (certificate == null) {
-                        certificate = JcaX509CertificateConverter().setProvider(bcProvider).getCertificate(obj)
-                    }
-                    is org.bouncycastle.asn1.pkcs.PrivateKeyInfo -> if (privateKey == null) {
-                        privateKey = JcaPEMKeyConverter().setProvider(bcProvider).getPrivateKey(obj)
-                    }
+            generateSequence { parser.readObject() }.forEach { obj ->
+                when (obj) {
+                    is X509CertificateHolder -> certificate = certificate ?: toCertificate(obj)
+                    is org.bouncycastle.asn1.pkcs.PrivateKeyInfo ->
+                        privateKey = privateKey ?: JcaPEMKeyConverter().setProvider(bcProvider).getPrivateKey(obj)
                     is PKCS8EncryptedPrivateKeyInfo -> encryptedKey = true
+                    else -> Unit
                 }
             }
         }
-        require(!encryptedKey) { "Verschlüsselter Schlüssel: bitte die PKCS#12-Datei mit Passwort importieren" }
-        val cert = certificate ?: error("Kein Zertifikat im Text gefunden")
-        return ImportedCertificate(
-            certPem = toPem("CERTIFICATE", cert.encoded),
-            privateKeyPem = privateKey?.let { toPem("PRIVATE KEY", it.encoded) },
-            details = describe(cert),
-        )
+        return PemMaterial(certificate, privateKey, encryptedKey)
     }
+
+    private fun toCertificate(holder: X509CertificateHolder): X509Certificate =
+        JcaX509CertificateConverter().setProvider(bcProvider).getCertificate(holder)
 
     /** Liest eine PKCS#12-Datei (Zertifikat, Kette und privater Schlüssel) mit Passwort. */
     fun importPkcs12(bytes: ByteArray, password: CharArray): ImportedCertificate {
@@ -96,8 +111,8 @@ class CertificateImporter {
             ?: error("Kein Zertifikat zum Schlüssel in der PKCS#12-Datei")
         val key = keyStore.getKey(alias, password) as? PrivateKey
         return ImportedCertificate(
-            certPem = toPem("CERTIFICATE", certificate.encoded),
-            privateKeyPem = key?.let { toPem("PRIVATE KEY", it.encoded) },
+            certPem = toPem(LABEL_CERT, certificate.encoded),
+            privateKeyPem = key?.let { toPem(LABEL_PKCS8, it.encoded) },
             details = describe(certificate),
         )
     }
@@ -157,6 +172,9 @@ class CertificateImporter {
     }
 
     companion object {
+        private const val LABEL_CERT = "CERTIFICATE"
+        private const val LABEL_PKCS8 = "PRIVATE KEY"
+
         /** Für [CertificateStatusChecker], damit beide denselben Parser nutzen. */
         fun parseCertificate(pem: String): X509Certificate =
             CertificateFactory.getInstance("X.509").generateCertificate(pem.byteInputStream()) as X509Certificate

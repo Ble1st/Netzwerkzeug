@@ -3,6 +3,7 @@ package de.ble1st.netzwerkzeug.tools.ui
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.ble1st.netzwerkzeug.tools.data.VaultEntry
+import de.ble1st.netzwerkzeug.tools.data.VaultFields
 import de.ble1st.netzwerkzeug.tools.data.VaultRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -48,13 +49,10 @@ class VaultViewModel constructor(
         label: String,
         username: String,
         password: String?,
-        url: String = "",
-        notes: String = "",
-        category: String = "",
-        expiresAtMillis: Long = 0,
+        fields: VaultFields = VaultFields(),
     ) {
         viewModelScope.launch {
-            repository.updateEntry(id, label, username, password, url, notes, category, expiresAtMillis)
+            repository.updateEntry(id, label, username, password, fields)
             if (_revealed.value?.entryId == id) _revealed.value = null
         }
     }

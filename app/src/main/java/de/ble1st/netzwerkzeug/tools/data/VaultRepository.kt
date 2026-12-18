@@ -11,6 +11,15 @@ import kotlinx.coroutines.withContext
 
 /** Never carries a decrypted password — only [VaultRepository.revealPassword] ever produces one,
  * on demand, for exactly as long as the caller needs it. */
+/** Die optionalen Felder eines Eintrags – gebündelt, damit die Signaturen kurz bleiben. */
+data class VaultFields(
+    val url: String = "",
+    val notes: String = "",
+    val category: String = "",
+    /** 0 bedeutet: kein Ablaufdatum. */
+    val expiresAtMillis: Long = 0,
+)
+
 data class VaultEntry(
     val id: Long,
     val label: String,
@@ -49,10 +58,7 @@ class VaultRepository constructor(
         label: String,
         username: String,
         password: String,
-        url: String = "",
-        notes: String = "",
-        category: String = "",
-        expiresAtMillis: Long = 0,
+        fields: VaultFields = VaultFields(),
     ) {
         withContext(Dispatchers.Default) {
             val blob = keyProvider.encrypt(password.toByteArray(Charsets.UTF_8))
@@ -63,10 +69,10 @@ class VaultRepository constructor(
                     encryptedPassword = blob.ciphertext,
                     iv = blob.iv,
                     createdAtMillis = System.currentTimeMillis(),
-                    url = url,
-                    notes = notes,
-                    category = category,
-                    expiresAtMillis = expiresAtMillis,
+                    url = fields.url,
+                    notes = fields.notes,
+                    category = fields.category,
+                    expiresAtMillis = fields.expiresAtMillis,
                 ),
             )
         }
@@ -79,10 +85,7 @@ class VaultRepository constructor(
         label: String,
         username: String,
         password: String?,
-        url: String = "",
-        notes: String = "",
-        category: String = "",
-        expiresAtMillis: Long = 0,
+        fields: VaultFields = VaultFields(),
     ) {
         withContext(Dispatchers.Default) {
             val existing = dao.getById(id) ?: return@withContext
@@ -98,10 +101,10 @@ class VaultRepository constructor(
                     username = username,
                     encryptedPassword = encryptedPassword,
                     iv = iv,
-                    url = url,
-                    notes = notes,
-                    category = category,
-                    expiresAtMillis = expiresAtMillis,
+                    url = fields.url,
+                    notes = fields.notes,
+                    category = fields.category,
+                    expiresAtMillis = fields.expiresAtMillis,
                 ),
             )
         }
@@ -145,10 +148,7 @@ class VaultRepository constructor(
                 label = entry.label,
                 username = entry.username,
                 password = entry.password,
-                url = entry.url,
-                notes = entry.notes,
-                category = entry.category,
-                expiresAtMillis = entry.expiresAtMillis,
+                fields = VaultFields(entry.url, entry.notes, entry.category, entry.expiresAtMillis),
             )
         }
         entries.size

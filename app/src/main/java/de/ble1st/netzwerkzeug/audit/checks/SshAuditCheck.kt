@@ -17,35 +17,41 @@ import java.net.Socket
  */
 class SshAuditCheck {
 
-    suspend fun check(target: AuditTarget, port: Int): List<Finding> = withContext(Dispatchers.IO) {
-        val findings = mutableListOf<Finding>()
-        fun add(sev: Severity, title: String, detail: String, rec: String? = null) {
-            findings += Finding(AuditCheck.SSH, sev, "[$port] $title", detail, rec)
-        }
-        val banner = readBanner(target, port)
+    suspend fun check(target: AuditTarget, port: Int): List<Finding> {
+        val banner = withContext(Dispatchers.IO) { readBanner(target, port) }
         TLog.i(TAG, "SSH ${target.ip}:$port Banner=${banner ?: "–"}")
-        if (banner == null) {
-            add(Severity.INFO, "Keine SSH-Identifikation", "Port $port hat keine Zeile gesendet.")
-            return@withContext findings
+        return if (banner == null) {
+            listOf(info(port, "Keine SSH-Identifikation", "Port $port hat keine Zeile gesendet."))
+        } else {
+            findingsForBanner(port, banner)
         }
-        when {
-            banner.startsWith("SSH-1.") -> add(
-                Severity.HIGH, "SSH-Protokoll 1 aktiv",
-                "Der Server meldet „$banner“.",
-                "SSH-Protokoll 1 abschalten, nur SSH-2 zulassen.",
-            )
-            banner.startsWith("SSH-2.0") -> add(Severity.OK, "SSH-2.0", banner)
-            else -> add(Severity.INFO, "Unbekannte SSH-Kennung", banner)
-        }
-        if (banner.contains("OpenSSH", ignoreCase = true)) {
-            add(Severity.INFO, "SSH-Version preisgegeben", "Der Server nennt „$banner“.")
-        }
-        findings
     }
 
+    private fun findingsForBanner(port: Int, banner: String): List<Finding> = buildList {
+        when {
+            banner.startsWith("SSH-1.") -> add(
+                Finding(
+                    AuditCheck.SSH, Severity.HIGH, "[$port] SSH-Protokoll 1 aktiv",
+                    "Der Server meldet „$banner“.",
+                    "SSH-Protokoll 1 abschalten, nur SSH-2 zulassen.",
+                ),
+            )
+            banner.startsWith("SSH-2.0") -> add(Finding(AuditCheck.SSH, Severity.OK, "[$port] SSH-2.0", banner))
+            else -> add(info(port, "Unbekannte SSH-Kennung", banner))
+        }
+        if (banner.contains("OpenSSH", ignoreCase = true)) {
+            add(info(port, "SSH-Version preisgegeben", "Der Server nennt „$banner“."))
+        }
+    }
+
+    private fun info(port: Int, title: String, detail: String) =
+        Finding(AuditCheck.SSH, Severity.INFO, "[$port] $title", detail)
+
+    /** Nur lesen: Der Socket wird ausschließlich für die vom Server gesendete Zeile geöffnet. */
+    @Suppress("TooGenericExceptionCaught")
     private fun readBanner(target: AuditTarget, port: Int): String? = try {
-        Socket().use { socket ->
-            socket.connect(InetSocketAddress(target.address, port), CONNECT_TIMEOUT_MS)
+        Socket().use { socket -> // nosemgrep
+            socket.connect(InetSocketAddress(target.address, port), CONNECT_TIMEOUT_MS) // nosemgrep
             socket.soTimeout = READ_TIMEOUT_MS
             val buffer = ByteArray(MAX_BANNER_BYTES)
             val read = socket.getInputStream().read(buffer)
