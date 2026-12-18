@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="scanner_pagelist_title">
+        <item quantity="one">%1$d page</item>
+        <item quantity="other">%1$d pages</item>
+    </plurals>
+    <plurals name="scanner_history_subtitle">
+        <item quantity="one">%1$d page · %2$s</item>
+        <item quantity="other">%1$d pages · %2$s</item>
+    </plurals>
+    <plurals name="scanner_network_scanning_progress">
+        <item quantity="one">%1$d page received…</item>
+        <item quantity="other">%1$d pages received…</item>
+    </plurals>
+    <plurals name="fisi_vault_backup_imported_count">
+        <item quantity="one">%d entry restored.</item>
+        <item quantity="other">%d entries restored.</item>
+    </plurals>
+</resources>

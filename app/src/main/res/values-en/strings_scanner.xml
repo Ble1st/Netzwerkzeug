@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scanner_home_title">Document scanner</string>
+    <string name="scanner_home_new_scan_title">New scan</string>
+    <string name="scanner_home_new_scan_subtitle">Scan a document with the camera</string>
+    <string name="scanner_home_network_scan_title">Printer scan</string>
+    <string name="scanner_home_network_scan_subtitle">Read from a network scanner/printer</string>
+    <string name="scanner_home_history_title">History</string>
+    <string name="scanner_home_history_subtitle">View previously scanned documents</string>
+    <string name="scanner_home_settings">Settings</string>
+    <string name="scanner_home_ocr_language">OCR language</string>
+
+    <string name="scanner_capture_title">Scan document</string>
+    <string name="scanner_camera_permission_rationale">The app needs camera access to scan documents.</string>
+    <string name="scanner_camera_permission_action">Allow access</string>
+    <string name="scanner_capture_shutter">Capture</string>
+
+    <string name="scanner_corner_adjust_title">Adjust corners</string>
+    <string name="scanner_corner_adjust_confirm">Apply</string>
+
+    <string name="scanner_filter_title">Choose filter</string>
+    <string name="scanner_filter_confirm">Apply</string>
+    <string name="scanner_filter_photo">Photo</string>
+    <string name="scanner_filter_document">Document</string>
+    <string name="scanner_filter_grayscale">Grayscale</string>
+    <string name="scanner_filter_whiteboard">Whiteboard</string>
+    <string name="scanner_pagelist_finish">Done</string>
+    <string name="scanner_pagelist_saving">Saving…</string>
+    <string name="scanner_pagelist_empty">No pages captured yet</string>
+    <string name="scanner_pagelist_add_page">Capture another page</string>
+    <string name="scanner_pagelist_add_network_scan">Add via network scanner</string>
+    <string name="scanner_pagelist_rotate">Rotate</string>
+    <string name="scanner_pagelist_quality_title">File size</string>
+    <string name="scanner_pagelist_quality_high">Large</string>
+    <string name="scanner_pagelist_quality_medium">Medium</string>
+    <string name="scanner_pagelist_quality_small">Small</string>
+    <string name="scanner_pagelist_page_number">Page %1$d</string>
+    <string name="scanner_pagelist_move_up">Move up</string>
+    <string name="scanner_pagelist_move_down">Move down</string>
+    <string name="scanner_pagelist_delete">Delete</string>
+
+    <string name="scanner_history_title">History</string>
+    <string name="scanner_history_empty">No scanned documents yet</string>
+    <string name="scanner_history_no_results">No matches</string>
+    <string name="scanner_history_search_hint">Search title and recognised text</string>
+
+    <string name="scanner_detail_rename">Rename</string>
+    <string name="scanner_detail_run_ocr">Recognise text (OCR)</string>
+    <string name="scanner_detail_print">Print</string>
+    <string name="scanner_detail_share">Share</string>
+    <string name="scanner_detail_share_chooser_title">Share document</string>
+    <string name="scanner_detail_delete">Delete</string>
+    <string name="scanner_detail_delete_confirm_title">Delete document?</string>
+    <string name="scanner_detail_delete_confirm_message">The document and all of its pages will be deleted permanently.</string>
+    <string name="scanner_detail_add_pages">Add pages</string>
+    <string name="scanner_detail_share_page">Share page</string>
+    <string name="scanner_detail_delete_page_confirm_title">Delete page?</string>
+    <string name="scanner_detail_delete_page_confirm_message">This page will be removed from the document permanently.</string>
+    <string name="scanner_action_cancel">Cancel</string>
+    <string name="scanner_action_confirm">Apply</string>
+
+    <string name="scanner_network_title">Network scanner</string>
+    <string name="scanner_network_searching">Searching the network…</string>
+    <string name="scanner_network_search_again">Search again</string>
+    <string name="scanner_network_empty">No scanner found</string>
+    <string name="scanner_network_manual_ip_hint">Enter IP address</string>
+    <string name="scanner_network_manual_port_hint">Port</string>
+    <string name="scanner_network_manual_add">Add</string>
+    <string name="scanner_network_source_flatbed">Flatbed</string>
+    <string name="scanner_network_source_feeder">Feeder</string>
+    <string name="scanner_network_color_color">Colour</string>
+    <string name="scanner_network_color_grayscale">Grayscale</string>
+    <string name="scanner_network_color_bw">B&amp;W</string>
+    <string name="scanner_network_start_scan">Start scan</string>
+    <string name="scanner_network_cancelling">Cancelling – waiting for the mechanism to stop…</string>
+    <string name="scanner_network_feeder_cancel_warning">Cancelling during feeding can cause a paper jam. The job only ends once the sheet has left the transport path.</string>
+    <string name="scanner_network_loading_capabilities">Loading device information…</string>
+</resources>

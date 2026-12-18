@@ -10,6 +10,7 @@ import de.ble1st.netzwerkzeug.data.AppDatabase
 import de.ble1st.netzwerkzeug.devices.PublicIpLookup
 import de.ble1st.netzwerkzeug.scanner.data.ScanRepository
 import de.ble1st.netzwerkzeug.scanner.data.ScannerSettingsRepository
+import de.ble1st.netzwerkzeug.ui.settings.AppSettingsRepository
 import de.ble1st.netzwerkzeug.scanner.network.EsclClient
 import de.ble1st.netzwerkzeug.scanner.network.EsclDiscovery
 import de.ble1st.netzwerkzeug.scanner.ocr.TesseractEngine
@@ -62,6 +63,9 @@ import de.ble1st.netzwerkzeug.tools.reference.SubnettingTrainerRepository
 @SuppressLint("StaticFieldLeak")
 class AppGraph private constructor(val context: Context) {
     val database: AppDatabase get() = AppDatabase.get(context)
+
+    // --- Einstellungen ---
+    val appSettings by lazy { AppSettingsRepository(context) }
 
     // --- Netzwerk ---
     val pingTool by lazy { PingTool() }
