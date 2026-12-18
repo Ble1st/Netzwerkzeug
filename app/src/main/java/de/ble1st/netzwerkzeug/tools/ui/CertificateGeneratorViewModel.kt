@@ -4,6 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import de.ble1st.netzwerkzeug.tools.crypto.CertKeyAlgorithm
 import de.ble1st.netzwerkzeug.tools.crypto.CertificateGenerator
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateImporter
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateStatusChecker
+import de.ble1st.netzwerkzeug.tools.crypto.CsrGenerator
+import de.ble1st.netzwerkzeug.tools.crypto.CsrResult
+import de.ble1st.netzwerkzeug.tools.crypto.ImportedCertificate
 import de.ble1st.netzwerkzeug.tools.crypto.SelfSignedCertResult
 import de.ble1st.netzwerkzeug.tools.data.CaRoot
 import de.ble1st.netzwerkzeug.tools.data.CaRootRepository
@@ -30,6 +35,11 @@ data class CertificateGeneratorUiState(
     val signWithCa: Boolean = false,
     val rootCaCommonName: String = "Connectias Root CA",
     val isCreatingRootCa: Boolean = false,
+    val csr: CsrResult? = null,
+    val imported: ImportedCertificate? = null,
+    val importError: String? = null,
+    val status: CertificateStatusChecker.Status? = null,
+    val isCheckingStatus: Boolean = false,
 ) {
     val canGenerate: Boolean
         get() = commonName.isNotBlank() && validityDaysText.toIntOrNull()?.let { it > 0 } == true
@@ -38,6 +48,9 @@ data class CertificateGeneratorUiState(
 class CertificateGeneratorViewModel constructor(
     private val generator: CertificateGenerator,
     private val caRootRepository: CaRootRepository,
+    private val csrGenerator: CsrGenerator = CsrGenerator(),
+    private val importer: CertificateImporter = CertificateImporter(),
+    private val statusChecker: CertificateStatusChecker = CertificateStatusChecker(),
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(CertificateGeneratorUiState())
@@ -98,6 +111,55 @@ class CertificateGeneratorViewModel constructor(
         viewModelScope.launch {
             caRootRepository.delete()
             _uiState.update { it.copy(signWithCa = false) }
+        }
+    }
+
+
+    /** Erzeugt einen PKCS#10-Antrag; der private Schlüssel bleibt passend dazu im Ergebnis. */
+    fun generateCsr() {
+        val state = _uiState.value
+        if (!state.canGenerate) return
+        val sans = state.sansText.split(",").map { it.trim() }.filter { it.isNotEmpty() }
+        runCatching { csrGenerator.generate(state.commonName, sans, state.keyAlgorithm) }
+            .onSuccess { _uiState.update { st -> st.copy(csr = it, error = null) } }
+            .onFailure { e -> _uiState.update { st -> st.copy(error = e.message ?: e.javaClass.simpleName) } }
+    }
+
+    fun importPemText(text: String) {
+        if (text.isBlank()) return
+        runCatching { importer.importPem(text) }
+            .onSuccess { imported ->
+                _uiState.update { it.copy(imported = imported, importError = null, status = null) }
+            }
+            .onFailure { e ->
+                _uiState.update { it.copy(imported = null, importError = e.message ?: e.javaClass.simpleName) }
+            }
+    }
+
+    fun importPkcs12(bytes: ByteArray, password: String) {
+        runCatching { importer.importPkcs12(bytes, password.toCharArray()) }
+            .onSuccess { imported ->
+                _uiState.update { it.copy(imported = imported, importError = null, status = null) }
+            }
+            .onFailure { e ->
+                _uiState.update { it.copy(imported = null, importError = e.message ?: e.javaClass.simpleName) }
+            }
+    }
+
+    fun clearImported() = _uiState.update { it.copy(imported = null, importError = null, status = null) }
+
+    /** Fragt OCSP bzw. die CRL ab; Aussteller ist die eigene Root-CA, falls vorhanden. */
+    fun checkStatus() {
+        val state = _uiState.value
+        val certPem = state.imported?.certPem ?: state.result?.certPem ?: return
+        val issuerPem = state.caRoot?.certPem
+        _uiState.update { it.copy(isCheckingStatus = true) }
+        viewModelScope.launch {
+            val status = runCatching { statusChecker.check(certPem, issuerPem) }
+                .getOrElse { e ->
+                    CertificateStatusChecker.Status(null, "–", e.message ?: e.javaClass.simpleName)
+                }
+            _uiState.update { it.copy(status = status, isCheckingStatus = false) }
         }
     }
 

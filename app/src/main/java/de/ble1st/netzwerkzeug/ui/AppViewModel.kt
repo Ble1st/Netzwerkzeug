@@ -90,7 +90,13 @@ object AppViewModelFactory : ViewModelProvider.Factory {
             // Zugangsdaten & Zertifikate
             PasswordGeneratorViewModel::class.java -> PasswordGeneratorViewModel(g.passwordGenerator, g.vaultRepository)
             VaultViewModel::class.java -> VaultViewModel(g.vaultRepository)
-            CertificateGeneratorViewModel::class.java -> CertificateGeneratorViewModel(g.certificateGenerator, g.caRootRepository)
+            CertificateGeneratorViewModel::class.java -> CertificateGeneratorViewModel(
+                g.certificateGenerator,
+                g.caRootRepository,
+                g.csrGenerator,
+                g.certificateImporter,
+                g.certificateStatusChecker,
+            )
             // Sicherheits-Check
             AuditViewModel::class.java -> AuditViewModel(g.auditEngine, g.auditRepository)
             // Dokumentenscanner

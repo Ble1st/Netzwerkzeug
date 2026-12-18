@@ -81,6 +81,24 @@
     <string name="fisi_certgen_ca_sign_toggle">Mit dieser CA signieren</string>
     <string name="fisi_certgen_ca_export">Root-CA exportieren</string>
     <string name="fisi_certgen_ca_delete">Root-CA löschen</string>
+    <string name="fisi_certgen_csr_title">Zertifikatsantrag (CSR)</string>
+    <string name="fisi_certgen_csr_hint">PKCS#10-Antrag für eine fremde CA erzeugen. Der Antrag enthält nur den öffentlichen Schlüssel; der private Schlüssel bleibt zum Herunterladen hier.</string>
+    <string name="fisi_certgen_csr_generate">Antrag erzeugen</string>
+    <string name="fisi_certgen_csr_share">Antrag teilen</string>
+    <string name="fisi_certgen_import_title">Vorhandenes Zertifikat importieren</string>
+    <string name="fisi_certgen_import_hint">PEM-Text einfügen (Zertifikat, optional mit Schlüssel) oder eine PKCS#12-Datei wählen. Nichts wird gespeichert.</string>
+    <string name="fisi_certgen_import_pem_label">PEM-Inhalt</string>
+    <string name="fisi_certgen_import_pem_action">PEM einlesen</string>
+    <string name="fisi_certgen_import_p12_action">PKCS#12-Datei …</string>
+    <string name="fisi_certgen_import_issuer">Ausgestellt von: %1$s</string>
+    <string name="fisi_certgen_import_validity">Gültig: %1$s – %2$s</string>
+    <string name="fisi_certgen_import_key">Schlüssel: %1$s, Signatur: %2$s</string>
+    <string name="fisi_certgen_import_san">Alternative Namen: %1$s</string>
+    <string name="fisi_certgen_import_sha256">SHA-256: %1$s</string>
+    <string name="fisi_certgen_status_title">Zurückziehung prüfen</string>
+    <string name="fisi_certgen_status_hint">Fragt OCSP (AIA-Eintrag) und sonst die CRL ab. Als Aussteller dient die eigene Root-CA, wenn eine angelegt ist.</string>
+    <string name="fisi_certgen_status_action">Status abfragen</string>
+    <string name="fisi_certgen_status_result">%1$s: %2$s</string>
 
     <string name="fisi_portscan_ports_label">Ports (z. B. 22,80,1000–1010)</string>
     <string name="fisi_portscan_open">offen</string>

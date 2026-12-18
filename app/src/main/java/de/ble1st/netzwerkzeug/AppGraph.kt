@@ -22,6 +22,9 @@ import de.ble1st.netzwerkzeug.scanner.pdf.PdfExporter
 import de.ble1st.netzwerkzeug.scanner.print.PrintLauncher
 import de.ble1st.netzwerkzeug.scanner.session.ScanSessionStore
 import de.ble1st.netzwerkzeug.tools.crypto.CertificateGenerator
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateImporter
+import de.ble1st.netzwerkzeug.tools.crypto.CertificateStatusChecker
+import de.ble1st.netzwerkzeug.tools.crypto.CsrGenerator
 import de.ble1st.netzwerkzeug.tools.crypto.PasswordGenerator
 import de.ble1st.netzwerkzeug.tools.crypto.VaultBackupCrypto
 import de.ble1st.netzwerkzeug.tools.crypto.VaultKeyProvider
@@ -121,6 +124,9 @@ class AppGraph private constructor(val context: Context) {
     val passwordGenerator by lazy { PasswordGenerator() }
     val vaultRepository by lazy { VaultRepository(database.vaultDao(), VaultKeyProvider(), VaultBackupCrypto()) }
     val certificateGenerator by lazy { CertificateGenerator() }
+    val csrGenerator by lazy { CsrGenerator() }
+    val certificateImporter by lazy { CertificateImporter() }
+    val certificateStatusChecker by lazy { CertificateStatusChecker() }
     val caRootRepository by lazy { CaRootRepository(database.caRootDao(), certificateGenerator) }
 
     // --- Dokumentenscanner ---

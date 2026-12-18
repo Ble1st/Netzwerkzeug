@@ -81,6 +81,24 @@
     <string name="fisi_certgen_ca_sign_toggle">Sign with this CA</string>
     <string name="fisi_certgen_ca_export">Export root CA</string>
     <string name="fisi_certgen_ca_delete">Delete root CA</string>
+    <string name="fisi_certgen_csr_title">Certificate request (CSR)</string>
+    <string name="fisi_certgen_csr_hint">Create a PKCS#10 request for an external CA. The request carries only the public key; the private key stays here for download.</string>
+    <string name="fisi_certgen_csr_generate">Create request</string>
+    <string name="fisi_certgen_csr_share">Share request</string>
+    <string name="fisi_certgen_import_title">Import an existing certificate</string>
+    <string name="fisi_certgen_import_hint">Paste PEM text (certificate, optionally with its key) or pick a PKCS#12 file. Nothing is stored.</string>
+    <string name="fisi_certgen_import_pem_label">PEM content</string>
+    <string name="fisi_certgen_import_pem_action">Read PEM</string>
+    <string name="fisi_certgen_import_p12_action">PKCS#12 file …</string>
+    <string name="fisi_certgen_import_issuer">Issued by: %1$s</string>
+    <string name="fisi_certgen_import_validity">Valid: %1$s – %2$s</string>
+    <string name="fisi_certgen_import_key">Key: %1$s, signature: %2$s</string>
+    <string name="fisi_certgen_import_san">Alternative names: %1$s</string>
+    <string name="fisi_certgen_import_sha256">SHA-256: %1$s</string>
+    <string name="fisi_certgen_status_title">Check revocation</string>
+    <string name="fisi_certgen_status_hint">Asks OCSP (AIA entry) first, otherwise the CRL. Your own root CA is used as issuer when one exists.</string>
+    <string name="fisi_certgen_status_action">Check status</string>
+    <string name="fisi_certgen_status_result">%1$s: %2$s</string>
 
     <string name="fisi_portscan_ports_label">Ports (e.g. 22,80,1000–1010)</string>
     <string name="fisi_portscan_open">open</string>
