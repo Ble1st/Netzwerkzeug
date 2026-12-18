@@ -60,7 +60,6 @@
     <string name="fisi_vault_expires_days">Expires in days (empty = never)</string>
     <string name="fisi_vault_notes">Notes</string>
     <string name="fisi_vault_expired">expired</string>
-    <string name="fisi_vault_expires_in_days">expires in %1$d days</string>
     <string name="fisi_vault_backup_export">Back up</string>
     <string name="fisi_vault_backup_import">Restore</string>
     <string name="fisi_vault_backup_passphrase">Passphrase</string>
@@ -251,6 +250,8 @@
     <string name="fisi_tool_scanner_subtitle">Find reachable devices in your own subnet</string>
     <string name="fisi_scanner_own_ip">Own IP</string>
     <string name="fisi_scanner_range">Range</string>
+    <string name="fisi_scanner_ipv6_linklocal">link-local</string>
+    <string name="fisi_scanner_ipv6_hint">An IPv6 prefix cannot be swept (2^64 addresses). Enter IPv6 targets directly, e.g. in the port scan, ping, traceroute, HTTP or security check.</string>
     <string name="fisi_scanner_no_subnet">No active network found</string>
     <string name="fisi_scanner_too_large">Subnet too large to scan</string>
     <string name="fisi_scanner_found_count">Devices found</string>

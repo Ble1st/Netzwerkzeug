@@ -435,6 +435,6 @@ private fun expiryLabel(expiresAtMillis: Long): String? {
     return if (days < 0) {
         stringResource(R.string.fisi_vault_expired)
     } else {
-        stringResource(R.string.fisi_vault_expires_in_days, days)
+        pluralStringResource(R.plurals.fisi_vault_expires_in_days, days.toInt(), days)
     }
 }

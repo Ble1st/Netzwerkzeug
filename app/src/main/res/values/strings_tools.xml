@@ -60,7 +60,6 @@
     <string name="fisi_vault_expires_days">Ablauf in Tagen (leer = nie)</string>
     <string name="fisi_vault_notes">Notizen</string>
     <string name="fisi_vault_expired">abgelaufen</string>
-    <string name="fisi_vault_expires_in_days">läuft in %1$d Tagen ab</string>
     <string name="fisi_vault_backup_export">Sichern</string>
     <string name="fisi_vault_backup_import">Wiederherstellen</string>
     <string name="fisi_vault_backup_passphrase">Passphrase</string>
@@ -251,6 +250,8 @@
     <string name="fisi_tool_scanner_subtitle">Erreichbare Geräte im eigenen Subnetz finden</string>
     <string name="fisi_scanner_own_ip">Eigene IP</string>
     <string name="fisi_scanner_range">Bereich</string>
+    <string name="fisi_scanner_ipv6_linklocal">link-local</string>
+    <string name="fisi_scanner_ipv6_hint">Ein IPv6-Präfix lässt sich nicht durchsuchen (2^64 Adressen). IPv6-Ziele trägst du direkt ein, z. B. im Port-Scan, Ping, Traceroute, HTTP- oder Sicherheits-Check.</string>
     <string name="fisi_scanner_no_subnet">Kein aktives Netzwerk gefunden</string>
     <string name="fisi_scanner_too_large">Subnetz zu groß zum Scannen</string>
     <string name="fisi_scanner_found_count">Gefundene Geräte</string>

@@ -50,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -300,7 +301,7 @@ private fun ReportHeader(report: AuditReport) {
                 )
                 Text("${report.resolvedAddress ?: ""} · $scope", style = MaterialTheme.typography.bodySmall)
                 Text(
-                    stringResource(R.string.audit_report_summary, report.score, report.openPorts.size, report.durationMs / 1000),
+                    pluralStringResource(R.plurals.audit_report_summary, report.openPorts.size, report.score, report.openPorts.size, report.durationMs / 1000),
                     style = MaterialTheme.typography.bodySmall,
                 )
                 val counts = Severity.entries.filter { it.penalty > 0 }

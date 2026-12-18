@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import de.ble1st.netzwerkzeug.log.TLog
 import de.ble1st.netzwerkzeug.tools.net.NetworkConfigInspector
 import androidx.lifecycle.viewModelScope
+import de.ble1st.netzwerkzeug.tools.net.LocalIpv6
 import de.ble1st.netzwerkzeug.tools.net.LocalSubnet
 import de.ble1st.netzwerkzeug.tools.net.NetworkScanHistoryRepository
 import de.ble1st.netzwerkzeug.tools.net.NetworkScanner
@@ -26,6 +27,7 @@ data class NetworkScannerUiState(
     val newSinceLastScan: List<String> = emptyList(),
     /** Standard-Gateway des aktiven Netzes – wird in der Liste als Router markiert. */
     val gateway: String? = null,
+    val ipv6Addresses: List<LocalIpv6> = emptyList(),
     /** Mindestens ein Scan in dieser Sitzung gelaufen (steuert den Auto-Start beim Öffnen). */
     val hasScanned: Boolean = false,
     val vanishedSinceLastScan: List<String> = emptyList(),
@@ -55,7 +57,9 @@ class NetworkScannerViewModel constructor(
         val subnet = networkScanner.currentSubnet()
         val gateway = runCatching { networkConfigInspector.current()?.gateway }.getOrNull()
         TLog.i(TAG, "Subnetz: ${subnet?.ownIp}/${subnet?.prefixLength}, Gateway=$gateway, Hosts=${subnet?.info?.usableHostCount}")
-        _uiState.update { it.copy(subnet = subnet, gateway = gateway) }
+        val ipv6 = runCatching { networkScanner.localIpv6Addresses() }.getOrDefault(emptyList())
+        TLog.i(TAG, "IPv6 am Gerät: ${ipv6.map { "${it.address}/${it.prefixLength}" }}")
+        _uiState.update { it.copy(subnet = subnet, gateway = gateway, ipv6Addresses = ipv6) }
     }
 
     fun start() {

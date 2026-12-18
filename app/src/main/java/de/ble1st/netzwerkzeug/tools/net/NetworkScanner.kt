@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import androidx.core.content.getSystemService
 import java.net.Inet4Address
+import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.net.Socket
@@ -17,6 +18,13 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.withContext
 
 data class LocalSubnet(val ownIp: String, val prefixLength: Int, val info: SubnetInfo)
+
+/**
+ * IPv6-Adresse des eigenen Geräts. Ein /64 lässt sich nicht durchpingen (2^64 Adressen), und
+ * Android-Apps dürfen keine ICMPv6-Echos an die All-Nodes-Gruppe senden — deshalb zeigt die App
+ * die Präfixe an und prüft gezielt eingegebene Adressen, statt ein Subnetz zu durchsuchen.
+ */
+data class LocalIpv6(val address: String, val prefixLength: Int, val linkLocal: Boolean)
 
 /** How a host was found — [TCP] covers the common case of an ICMP-firewalled host (Windows'
  * default firewall blocks ping but not incoming TCP to open ports); [MDNS] means the address was
@@ -48,6 +56,20 @@ class NetworkScanner constructor(
         val ownIp = linkAddress.address.hostAddress ?: return null
         val info = subnetCalculator.calculate(ownIp, linkAddress.prefixLength) ?: return null
         return LocalSubnet(ownIp, linkAddress.prefixLength, info)
+    }
+
+    /** Alle IPv6-Adressen (global, ULA, link-local) des aktiven Netzwerks samt Präfixlänge. */
+    fun localIpv6Addresses(): List<LocalIpv6> {
+        val network = connectivityManager.activeNetwork ?: return emptyList()
+        val linkProperties = connectivityManager.getLinkProperties(network) ?: return emptyList()
+        return linkProperties.linkAddresses.mapNotNull { linkAddress ->
+            val address = linkAddress.address as? Inet6Address ?: return@mapNotNull null
+            LocalIpv6(
+                address = address.hostAddress ?: return@mapNotNull null,
+                prefixLength = linkAddress.prefixLength,
+                linkLocal = address.isLinkLocalAddress,
+            )
+        }
     }
 
     /** Pings every usable address in [subnet] with bounded parallelism, emitting each host that

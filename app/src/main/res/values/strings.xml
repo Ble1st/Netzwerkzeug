@@ -63,7 +63,6 @@
     <string name="audit_auth_confirm">Ich bestätige, dass ich dieses Ziel prüfen darf. Ziel, Grundlage und Zeitpunkt werden protokolliert.</string>
     <string name="audit_report_scope_private">lokales Netz</string>
     <string name="audit_report_scope_public">öffentlich</string>
-    <string name="audit_report_summary">%1$d/100 Punkte · %2$d offene Ports · %3$d s</string>
     <string name="audit_severity_high">Hoch</string>
     <string name="audit_severity_medium">Mittel</string>
     <string name="audit_severity_low">Niedrig</string>

@@ -16,4 +16,12 @@
         <item quantity="one">%d entry restored.</item>
         <item quantity="other">%d entries restored.</item>
     </plurals>
+    <plurals name="fisi_vault_expires_in_days">
+        <item quantity="one">expires in %1$d day</item>
+        <item quantity="other">expires in %1$d days</item>
+    </plurals>
+    <plurals name="audit_report_summary">
+        <item quantity="one">%1$d/100 points · %2$d open port · %3$d s</item>
+        <item quantity="other">%1$d/100 points · %2$d open ports · %3$d s</item>
+    </plurals>
 </resources>

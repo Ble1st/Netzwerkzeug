@@ -63,7 +63,6 @@
     <string name="audit_auth_confirm">I confirm that I may check this target. Target, basis and time are logged.</string>
     <string name="audit_report_scope_private">local network</string>
     <string name="audit_report_scope_public">public</string>
-    <string name="audit_report_summary">%1$d/100 points · %2$d open ports · %3$d s</string>
     <string name="audit_severity_high">High</string>
     <string name="audit_severity_medium">Medium</string>
     <string name="audit_severity_low">Low</string>
