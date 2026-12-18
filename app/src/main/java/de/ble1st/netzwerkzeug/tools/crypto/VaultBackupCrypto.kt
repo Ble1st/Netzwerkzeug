@@ -13,7 +13,15 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 @Serializable
-data class VaultBackupEntry(val label: String, val username: String, val password: String)
+data class VaultBackupEntry(
+    val label: String,
+    val username: String,
+    val password: String,
+    val url: String = "",
+    val notes: String = "",
+    val category: String = "",
+    val expiresAtMillis: Long = 0,
+)
 
 @Serializable
 private data class VaultBackupPayload(val entries: List<VaultBackupEntry>)

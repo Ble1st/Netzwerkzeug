@@ -5,6 +5,7 @@ import android.os.Looper
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
 import de.ble1st.netzwerkzeug.audit.AuditDao
 import de.ble1st.netzwerkzeug.audit.AuditRunEntity
 import de.ble1st.netzwerkzeug.log.TLog
@@ -39,7 +40,7 @@ import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
         ScannedPageEntity::class,
         AuditRunEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -53,6 +54,16 @@ abstract class AppDatabase : RoomDatabase() {
     companion object {
         private const val TAG = "Database"
         private const val DATABASE_NAME = "netzwerkzeug.db"
+
+        /** Vault-Einträge bekommen URL, Notizen, Kategorie und Ablaufdatum dazu. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE vault_entries ADD COLUMN url TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE vault_entries ADD COLUMN notes TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE vault_entries ADD COLUMN category TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE vault_entries ADD COLUMN expiresAtMillis INTEGER NOT NULL DEFAULT 0")
+            }
+        }
 
         @Volatile
         private var instance: AppDatabase? = null
@@ -72,6 +83,7 @@ abstract class AppDatabase : RoomDatabase() {
             // Die Factory hält das Array für jede neue Verbindung – nicht nachträglich überschreiben.
             return Room.databaseBuilder(context, AppDatabase::class.java, DATABASE_NAME)
                 .openHelperFactory(SupportOpenHelperFactory(passphrase))
+                .addMigrations(MIGRATION_1_2)
                 .build()
                 .also { TLog.i(TAG, "Datenbank bereit in ${(System.nanoTime() - started) / 1_000_000} ms") }
         }

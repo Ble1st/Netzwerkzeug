@@ -14,4 +14,9 @@ data class VaultEntryEntity(
     val encryptedPassword: ByteArray,
     val iv: ByteArray,
     val createdAtMillis: Long,
+    val url: String = "",
+    val notes: String = "",
+    val category: String = "",
+    /** 0 bedeutet: kein Ablaufdatum. */
+    val expiresAtMillis: Long = 0,
 )

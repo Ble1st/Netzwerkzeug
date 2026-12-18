@@ -43,9 +43,18 @@ class VaultViewModel constructor(
         }
     }
 
-    fun update(id: Long, label: String, username: String, password: String?) {
+    fun update(
+        id: Long,
+        label: String,
+        username: String,
+        password: String?,
+        url: String = "",
+        notes: String = "",
+        category: String = "",
+        expiresAtMillis: Long = 0,
+    ) {
         viewModelScope.launch {
-            repository.updateEntry(id, label, username, password)
+            repository.updateEntry(id, label, username, password, url, notes, category, expiresAtMillis)
             if (_revealed.value?.entryId == id) _revealed.value = null
         }
     }

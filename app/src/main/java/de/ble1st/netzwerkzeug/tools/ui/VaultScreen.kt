@@ -149,8 +149,17 @@ fun VaultScreen(
         EditEntryDialog(
             entry = entry,
             onDismiss = { pendingEdit = null },
-            onConfirm = { label, username, password ->
-                viewModel.update(entry.id, label, username, password.ifBlank { null })
+            onConfirm = { label, username, password, url, notes, category, expiresAtMillis ->
+                viewModel.update(
+                    entry.id,
+                    label,
+                    username,
+                    password.ifBlank { null },
+                    url,
+                    notes,
+                    category,
+                    expiresAtMillis,
+                )
                 pendingEdit = null
             },
         )
@@ -243,10 +252,24 @@ private fun BackupPassphraseDialog(titleRes: Int, onDismiss: () -> Unit, onConfi
 }
 
 @Composable
-private fun EditEntryDialog(entry: VaultEntry, onDismiss: () -> Unit, onConfirm: (label: String, username: String, password: String) -> Unit) {
+private fun EditEntryDialog(
+    entry: VaultEntry,
+    onDismiss: () -> Unit,
+    onConfirm: (label: String, username: String, password: String, url: String, notes: String, category: String, expiresAtMillis: Long) -> Unit,
+) {
     var label by remember { mutableStateOf(entry.label) }
     var username by remember { mutableStateOf(entry.username) }
     var password by remember { mutableStateOf("") }
+    var url by remember { mutableStateOf(entry.url) }
+    var notes by remember { mutableStateOf(entry.notes) }
+    var category by remember { mutableStateOf(entry.category) }
+    var expiresDays by remember {
+        mutableStateOf(
+            if (entry.expiresAtMillis <= 0L) "" else {
+                ((entry.expiresAtMillis - System.currentTimeMillis()) / 86_400_000L).coerceAtLeast(0).toString()
+            },
+        )
+    }
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.fisi_vault_edit_title)) },
@@ -274,10 +297,45 @@ private fun EditEntryDialog(entry: VaultEntry, onDismiss: () -> Unit, onConfirm:
                     visualTransformation = PasswordVisualTransformation(),
                     modifier = Modifier.fillMaxWidth(),
                 )
+                OutlinedTextField(
+                    value = url,
+                    onValueChange = { url = it },
+                    label = { Text(stringResource(R.string.fisi_vault_url)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = category,
+                    onValueChange = { category = it },
+                    label = { Text(stringResource(R.string.fisi_vault_category)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = expiresDays,
+                    onValueChange = { expiresDays = it },
+                    label = { Text(stringResource(R.string.fisi_vault_expires_days)) },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                OutlinedTextField(
+                    value = notes,
+                    onValueChange = { notes = it },
+                    label = { Text(stringResource(R.string.fisi_vault_notes)) },
+                    minLines = 2,
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         },
         confirmButton = {
-            TextButton(onClick = { onConfirm(label, username, password) }, enabled = label.isNotBlank()) {
+            TextButton(
+                onClick = {
+                    val days = expiresDays.trim().toLongOrNull()?.takeIf { it > 0 }
+                    val expiresAt = days?.let { System.currentTimeMillis() + it * 86_400_000L } ?: 0L
+                    onConfirm(label, username, password, url, notes, category, expiresAt)
+                },
+                enabled = label.isNotBlank(),
+            ) {
                 Text(stringResource(R.string.fisi_action_save))
             }
         },
@@ -307,6 +365,31 @@ private fun VaultEntryCard(
                     if (entry.username.isNotBlank()) {
                         Text(
                             entry.username,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (entry.url.isNotBlank()) {
+                        Text(
+                            entry.url,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    val details = listOfNotNull(
+                        entry.category.ifBlank { null },
+                        expiryLabel(entry.expiresAtMillis),
+                    )
+                    if (details.isNotEmpty()) {
+                        Text(
+                            details.joinToString(" · "),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (entry.notes.isNotBlank()) {
+                        Text(
+                            entry.notes,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -341,5 +424,17 @@ private fun VaultEntryCard(
                 }
             }
         }
+    }
+}
+
+/** Ablaufzeile für die Karte; `null`, wenn kein Ablaufdatum gesetzt ist. */
+@Composable
+private fun expiryLabel(expiresAtMillis: Long): String? {
+    if (expiresAtMillis <= 0L) return null
+    val days = (expiresAtMillis - System.currentTimeMillis()) / 86_400_000L
+    return if (days < 0) {
+        stringResource(R.string.fisi_vault_expired)
+    } else {
+        stringResource(R.string.fisi_vault_expires_in_days, days)
     }
 }

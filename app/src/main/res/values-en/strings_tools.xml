@@ -55,6 +55,12 @@
     <string name="fisi_vault_delete_confirm">Delete</string>
     <string name="fisi_vault_edit_title">Edit entry</string>
     <string name="fisi_vault_edit_password_hint">New password (leave empty to keep)</string>
+    <string name="fisi_vault_url">URL / host</string>
+    <string name="fisi_vault_category">Category</string>
+    <string name="fisi_vault_expires_days">Expires in days (empty = never)</string>
+    <string name="fisi_vault_notes">Notes</string>
+    <string name="fisi_vault_expired">expired</string>
+    <string name="fisi_vault_expires_in_days">expires in %1$d days</string>
     <string name="fisi_vault_backup_export">Back up</string>
     <string name="fisi_vault_backup_import">Restore</string>
     <string name="fisi_vault_backup_passphrase">Passphrase</string>
