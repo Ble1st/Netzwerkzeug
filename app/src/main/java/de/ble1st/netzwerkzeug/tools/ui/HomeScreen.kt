@@ -174,9 +174,8 @@ fun HomeScreen(
                 FisiTool(
                     icon = Icons.Filled.Speed,
                     title = stringResource(R.string.fisi_tool_bandwidth_title),
-                    subtitle = stringResource(R.string.fisi_tool_bandwidth_subtitle_disabled),
+                    subtitle = stringResource(R.string.fisi_tool_bandwidth_subtitle),
                     onClick = onOpenBandwidthTester,
-                    enabled = false,
                 ),
                 FisiTool(
                     icon = Icons.Filled.MonitorHeart,

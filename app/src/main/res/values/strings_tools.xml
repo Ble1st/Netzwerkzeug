@@ -159,7 +159,7 @@
     <string name="fisi_httpcheck_error">Fehler</string>
 
     <string name="fisi_tool_bandwidth_title">Bandbreitentest</string>
-    <string name="fisi_tool_bandwidth_subtitle_disabled">Vorübergehend deaktiviert (Provider-seitige Störungen bei Speedtest-Mustern)</string>
+    <string name="fisi_tool_bandwidth_subtitle">Download-Geschwindigkeit gegen eine große Datei messen</string>
     <string name="fisi_bandwidth_url_label">URL einer Datei (z. B. eigener Server)</string>
     <string name="fisi_bandwidth_current">Aktuell</string>
     <string name="fisi_bandwidth_average">Durchschnitt</string>

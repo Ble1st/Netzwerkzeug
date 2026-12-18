@@ -67,6 +67,7 @@ fun PasswordGeneratorScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("Passwort-Generator", enabled = true) { passwordGeneratorReportLines(uiState) }
                     IconButton(onClick = onOpenVault) {
                         Icon(Icons.Filled.Key, contentDescription = stringResource(R.string.fisi_tool_vault_title))
                     }

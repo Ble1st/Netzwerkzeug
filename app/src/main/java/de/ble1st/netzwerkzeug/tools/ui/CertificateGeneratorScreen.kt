@@ -69,6 +69,9 @@ fun CertificateGeneratorScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction("Zertifikat ${uiState.commonName}", enabled = uiState.commonName.isNotBlank()) { certificateGeneratorReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

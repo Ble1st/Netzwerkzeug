@@ -50,6 +50,9 @@ fun BandwidthTesterScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction("Bandbreitentest", enabled = uiState.latestSample != null || uiState.error != null) { bandwidthReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

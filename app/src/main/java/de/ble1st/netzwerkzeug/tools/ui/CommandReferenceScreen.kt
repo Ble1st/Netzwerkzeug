@@ -57,6 +57,9 @@ fun CommandReferenceScreen(
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                     }
                 },
+                actions = {
+                    ReportPdfAction("Befehlsreferenz", enabled = uiState.results.isNotEmpty()) { commandReferenceReportLines(uiState) }
+                },
             )
         },
     ) { innerPadding ->

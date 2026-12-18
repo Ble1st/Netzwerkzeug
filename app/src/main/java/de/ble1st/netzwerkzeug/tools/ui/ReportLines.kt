@@ -1,5 +1,6 @@
 package de.ble1st.netzwerkzeug.tools.ui
 
+import de.ble1st.netzwerkzeug.tools.data.VaultEntry
 import de.ble1st.netzwerkzeug.tools.net.DnsLookupResult
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -136,4 +137,107 @@ internal fun vlsmReportLines(s: VlsmUiState): List<String> = buildList {
         add("%-10s %s/%d  %s – %s  (%d Hosts)".format(a.label, a.networkAddress, a.prefixLength, a.firstUsableHost ?: "–", a.lastUsableHost ?: "–", a.usableHostCount))
     }
     s.error?.let { add("Fehler: $it") }
+}
+
+internal fun bandwidthReportLines(s: BandwidthUiState): List<String> = buildList {
+    add("Quelle: ${s.url}")
+    val sample = s.latestSample
+    if (sample == null) {
+        add(if (s.error != null) "Fehler: ${s.error}" else "noch nicht gemessen")
+    } else {
+        add("Aktuell: ${"%.1f".format(Locale.GERMANY, sample.instantMbps)} Mbit/s")
+        add("Durchschnitt: ${"%.1f".format(Locale.GERMANY, sample.averageMbps)} Mbit/s")
+        add("Übertragen: ${sample.bytesTransferred / 1_048_576} MiB")
+        add("Dauer: ${sample.elapsedMs / 1000.0} s")
+    }
+}
+
+internal fun wakeOnLanReportLines(s: WakeOnLanUiState): List<String> = buildList {
+    add("MAC-Adresse: ${s.macAddress.ifBlank { "–" }}")
+    add(
+        "Ergebnis: " + when (s.lastResult) {
+            true -> "Magic Packet gesendet"
+            false -> "MAC-Adresse ungültig"
+            null -> "noch nicht gesendet"
+        },
+    )
+    if (s.savedTargets.isNotEmpty()) {
+        add("")
+        add("Gespeicherte Ziele: ${s.savedTargets.size}")
+    }
+}
+
+internal fun subnettingTrainerReportLines(s: SubnettingTrainerUiState): List<String> = buildList {
+    add("Punktestand: ${s.score} von ${s.attempts} Versuchen")
+    add("")
+    val question = s.question
+    if (question == null) {
+        add("Keine Aufgabe aktiv")
+    } else {
+        add("Letzte Aufgabe: ${question.prompt}")
+        add("Eingabe: ${s.userAnswer.ifBlank { "–" }}")
+        add("Lösung: ${question.correctAnswer}")
+        add(
+            "Ergebnis: " + when (s.lastAnswerCorrect) {
+                true -> "richtig"
+                false -> "falsch"
+                null -> "offen"
+            },
+        )
+    }
+}
+
+internal fun certificateGeneratorReportLines(s: CertificateGeneratorUiState): List<String> = buildList {
+    add("Common Name: ${s.commonName.ifBlank { "–" }}")
+    add("SANs: ${s.sansText.ifBlank { "–" }}")
+    add("Gültigkeit: ${s.validityDaysText} Tage")
+    add("Schlüssel: ${s.keyAlgorithm}")
+    add(
+        if (s.signWithCa) "Ausgestellt von: eigener Root-CA (${s.rootCaCommonName})"
+        else "Selbstsigniert (keine Kette)",
+    )
+    s.caRoot?.let { add("Vorhandene Root-CA: ${it.commonName}") }
+    add("")
+    add("Privater Schlüssel und Zertifikat sind nicht Teil dieses Berichts.")
+}
+
+internal fun passwordGeneratorReportLines(s: PasswordGeneratorUiState): List<String> = buildList {
+    val o = s.options
+    add("Länge: ${o.length} Zeichen")
+    val classes = buildList {
+        if (o.uppercase) add("Großbuchstaben")
+        if (o.lowercase) add("Kleinbuchstaben")
+        if (o.digits) add("Ziffern")
+        if (o.symbols) add("Sonderzeichen")
+    }
+    add("Zeichensätze: ${classes.joinToString(", ").ifBlank { "keine" }}")
+    add("")
+    add("Das erzeugte Passwort ist bewusst nicht Teil dieses Berichts.")
+}
+
+internal fun vaultReportLines(entries: List<VaultEntry>): List<String> = buildList {
+    add("Einträge: ${entries.size}")
+    add("")
+    entries.forEach { e ->
+        add("%-40s %-30s %s".format(e.label, e.username.ifBlank { "–" }, time(e.createdAtMillis)))
+    }
+    add("")
+    add("Passwörter sind bewusst nicht Teil dieses Berichts.")
+}
+
+internal fun commandReferenceReportLines(s: CommandReferenceUiState): List<String> = buildList {
+    add("Suche: ${s.query.ifBlank { "–" }}, Betriebssystem: ${s.osFilter?.name ?: "alle"}")
+    add("")
+    s.results.forEach { c ->
+        add("${c.command}  (${c.os.name})")
+        add("  ${c.purpose}")
+        add("  ${c.syntax}")
+    }
+}
+
+internal fun wifiQrReportLines(s: WifiQrUiState): List<String> = buildList {
+    add("SSID: ${s.ssid.ifBlank { "–" }}")
+    add("Verschlüsselung: ${s.security.name}")
+    add("")
+    add("Das WLAN-Passwort ist bewusst nicht Teil dieses Berichts.")
 }

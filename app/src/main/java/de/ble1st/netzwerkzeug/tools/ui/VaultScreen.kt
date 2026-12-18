@@ -84,6 +84,7 @@ fun VaultScreen(
                     }
                 },
                 actions = {
+                    ReportPdfAction("Passwort-Vault", enabled = true) { vaultReportLines(entries) }
                     IconButton(onClick = { showExportDialog = true }) {
                         Icon(Icons.Filled.CloudUpload, contentDescription = stringResource(R.string.fisi_vault_backup_export))
                     }
