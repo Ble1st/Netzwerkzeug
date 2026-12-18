@@ -58,7 +58,10 @@ fun CommandReferenceScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("Befehlsreferenz", enabled = uiState.results.isNotEmpty()) { commandReferenceReportLines(uiState) }
+                    ReportPdfAction(
+                        "Befehlsreferenz",
+                        enabled = uiState.results.isNotEmpty(),
+                    ) { commandReferenceReportLines(uiState) }
                 },
             )
         },

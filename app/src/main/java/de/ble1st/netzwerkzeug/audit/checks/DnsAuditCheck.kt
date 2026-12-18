@@ -24,7 +24,10 @@ class DnsAuditCheck(private val dnsClient: DnsClient) {
         }
         val domain = target.hostName
         if (domain.isNullOrBlank()) {
-            add(Severity.INFO, "Keine Domain zu prüfen", "Das Ziel ist eine IP-Adresse; DNS-Einträge gibt es nur für Namen.")
+            add(
+                Severity.INFO, "Keine Domain zu prüfen",
+                "Das Ziel ist eine IP-Adresse; DNS-Einträge gibt es nur für Namen.",
+            )
             return@withContext findings
         }
         TLog.i(TAG, "DNS-Prüfung für $domain")
@@ -62,7 +65,9 @@ class DnsAuditCheck(private val dnsClient: DnsClient) {
         }
 
         val dmarc = dnsClient.query("_dmarc.$domain", DnsRecordType.TXT)
-        val dmarcRecord = dmarc.records.map { it.text.removeSurrounding("\"") }.firstOrNull { it.startsWith("v=DMARC1") }
+        val dmarcRecord = dmarc.records
+            .map { it.text.removeSurrounding("\"") }
+            .firstOrNull { it.startsWith("v=DMARC1") }
         if (dmarcRecord == null) {
             add(
                 Severity.MEDIUM, "Kein DMARC-Eintrag",

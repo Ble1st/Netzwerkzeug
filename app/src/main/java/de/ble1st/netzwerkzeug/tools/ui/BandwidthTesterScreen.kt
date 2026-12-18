@@ -51,7 +51,10 @@ fun BandwidthTesterScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("Bandbreitentest", enabled = uiState.latestSample != null || uiState.error != null) { bandwidthReportLines(uiState) }
+                    ReportPdfAction(
+                        "Bandbreitentest",
+                        enabled = uiState.latestSample != null || uiState.error != null,
+                    ) { bandwidthReportLines(uiState) }
                 },
             )
         },

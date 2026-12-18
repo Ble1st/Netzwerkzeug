@@ -49,7 +49,10 @@ fun WakeOnLanScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("Wake-on-LAN", enabled = uiState.lastResult != null) { wakeOnLanReportLines(uiState) }
+                    ReportPdfAction(
+                        "Wake-on-LAN",
+                        enabled = uiState.lastResult != null,
+                    ) { wakeOnLanReportLines(uiState) }
                 },
             )
         },

@@ -61,7 +61,10 @@ fun WifiQrScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("WLAN-QR ${uiState.ssid}", enabled = uiState.ssid.isNotBlank()) { wifiQrReportLines(uiState) }
+                    ReportPdfAction(
+                        "WLAN-QR ${uiState.ssid}",
+                        enabled = uiState.ssid.isNotBlank(),
+                    ) { wifiQrReportLines(uiState) }
                 },
             )
         },

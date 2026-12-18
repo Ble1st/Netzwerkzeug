@@ -116,11 +116,26 @@ fun CertificateToolsSection(
             Column(modifier = Modifier.padding(12.dp)) {
                 val details = imported.details
                 Text(details.subject, style = MaterialTheme.typography.bodyMedium)
-                Text(stringResource(R.string.fisi_certgen_import_issuer, details.issuer), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.fisi_certgen_import_validity, details.validFrom, details.validUntil), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.fisi_certgen_import_key, details.keyInfo, details.signatureAlgorithm), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.fisi_certgen_import_san, details.sans.joinToString().ifBlank { "–" }), style = MaterialTheme.typography.bodySmall)
-                Text(stringResource(R.string.fisi_certgen_import_sha256, details.sha256Fingerprint), style = MaterialTheme.typography.bodySmall)
+                Text(
+                    stringResource(R.string.fisi_certgen_import_issuer, details.issuer),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    stringResource(R.string.fisi_certgen_import_validity, details.validFrom, details.validUntil),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    stringResource(R.string.fisi_certgen_import_key, details.keyInfo, details.signatureAlgorithm),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    stringResource(R.string.fisi_certgen_import_san, details.sans.joinToString().ifBlank { "–" }),
+                    style = MaterialTheme.typography.bodySmall,
+                )
+                Text(
+                    stringResource(R.string.fisi_certgen_import_sha256, details.sha256Fingerprint),
+                    style = MaterialTheme.typography.bodySmall,
+                )
                 if (imported.privateKeyPem != null) {
                     TextButton(onClick = {
                         sharePemFile(context, "zertifikat.key", imported.privateKeyPem)

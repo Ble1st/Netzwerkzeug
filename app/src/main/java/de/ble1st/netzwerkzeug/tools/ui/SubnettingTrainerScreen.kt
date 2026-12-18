@@ -51,7 +51,10 @@ fun SubnettingTrainerScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("Subnetting-Trainer", enabled = uiState.attempts > 0) { subnettingTrainerReportLines(uiState) }
+                    ReportPdfAction(
+                        "Subnetting-Trainer",
+                        enabled = uiState.attempts > 0,
+                    ) { subnettingTrainerReportLines(uiState) }
                 },
             )
         },

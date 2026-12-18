@@ -72,7 +72,14 @@ class AuditEngine(
             if (AuditCheck.HTTP in checks) {
                 val webPorts = openPorts.map { it.port }.filter { it in AuditPorts.WEB_PORTS }
                 if (webPorts.isEmpty()) {
-                    addAll(listOf(Finding(AuditCheck.HTTP, Severity.INFO, "Kein Web-Port offen", "Unter den offenen Ports ist keiner aus dem Web-Profil.")))
+                    addAll(
+                        listOf(
+                            Finding(
+                                AuditCheck.HTTP, Severity.INFO, "Kein Web-Port offen",
+                                "Unter den offenen Ports ist keiner aus dem Web-Profil.",
+                            ),
+                        ),
+                    )
                 }
                 for (port in webPorts) {
                     send(AuditEvent.Phase(AuditCheck.HTTP, "HTTP-Header auf Port $port …"))
@@ -82,7 +89,14 @@ class AuditEngine(
             if (AuditCheck.SSH in checks) {
                 val sshPorts = openPorts.map { it.port }.filter { it in AuditPorts.SSH_PORTS }
                 if (sshPorts.isEmpty()) {
-                    addAll(listOf(Finding(AuditCheck.SSH, Severity.INFO, "Kein SSH-Port offen", "Unter den offenen Ports ist keiner aus dem SSH-Profil.")))
+                    addAll(
+                        listOf(
+                            Finding(
+                                AuditCheck.SSH, Severity.INFO, "Kein SSH-Port offen",
+                                "Unter den offenen Ports ist keiner aus dem SSH-Profil.",
+                            ),
+                        ),
+                    )
                 }
                 for (port in sshPorts) {
                     send(AuditEvent.Phase(AuditCheck.SSH, "SSH-Kennung auf Port $port …"))

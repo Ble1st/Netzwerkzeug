@@ -255,7 +255,15 @@ private fun BackupPassphraseDialog(titleRes: Int, onDismiss: () -> Unit, onConfi
 private fun EditEntryDialog(
     entry: VaultEntry,
     onDismiss: () -> Unit,
-    onConfirm: (label: String, username: String, password: String, url: String, notes: String, category: String, expiresAtMillis: Long) -> Unit,
+    onConfirm: (
+        label: String,
+        username: String,
+        password: String,
+        url: String,
+        notes: String,
+        category: String,
+        expiresAtMillis: Long,
+    ) -> Unit,
 ) {
     var label by remember { mutableStateOf(entry.label) }
     var username by remember { mutableStateOf(entry.username) }

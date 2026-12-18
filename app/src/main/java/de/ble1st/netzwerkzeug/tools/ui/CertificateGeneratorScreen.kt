@@ -70,7 +70,10 @@ fun CertificateGeneratorScreen(
                     }
                 },
                 actions = {
-                    ReportPdfAction("Zertifikat ${uiState.commonName}", enabled = uiState.commonName.isNotBlank()) { certificateGeneratorReportLines(uiState) }
+                    ReportPdfAction(
+                        "Zertifikat ${uiState.commonName}",
+                        enabled = uiState.commonName.isNotBlank(),
+                    ) { certificateGeneratorReportLines(uiState) }
                 },
             )
         },

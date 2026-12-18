@@ -21,6 +21,7 @@ import java.io.StringReader
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.cert.CertificateFactory
+import java.security.cert.X509CRL
 import java.security.cert.X509Certificate
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -244,7 +245,8 @@ class CertificateStatusChecker {
             readTimeout = TIMEOUT_MS
             setRequestProperty("User-Agent", "Netzwerkzeug-Zertifikatspruefung")
         }.inputStream.use { it.readBytes() }
-        val crl = CertificateFactory.getInstance("X.509").generateCRL(ByteArrayInputStream(bytes)) as java.security.cert.X509CRL
+        val crl = CertificateFactory.getInstance("X.509")
+            .generateCRL(ByteArrayInputStream(bytes)) as X509CRL
         val verified = if (issuer == null) false else runCatching { crl.verify(issuer.publicKey) }.isSuccess
         val revoked = crl.isRevoked(leaf)
         val detail = if (revoked) {
